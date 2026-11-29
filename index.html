@@ -8,7 +8,7 @@
 <meta name="application-name" content="포항 영일대횟집">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "포항 영일대횟집", "alternateName": "영일대횟집", "url": "https://yeongildae.vercel.app/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"영일대횟집","url":"https://yeongildae.vercel.app/","telephone":"+82-54-242-0080","address":{"@type":"PostalAddress","streetAddress":"해안로 227-1","addressLocality":"포항시 북구","addressRegion":"경상북도","addressCountry":"KR"},"servesCuisine":"해산물, 횟집","image":"https://yeongildae.vercel.app/og-cover.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","@id":"https://yeongildae.vercel.app/#restaurant","name":"포항 영일대횟집","alternateName":"영일대횟집","description":"포항 영일대해수욕장 인근에서 대게, 자연산회, 참가자미 물회와 해산물 메뉴를 준비하는 횟집입니다.","url":"https://yeongildae.vercel.app/","telephone":"+82-54-242-0080","address":{"@type":"PostalAddress","streetAddress":"해안로 227-1","addressLocality":"포항시 북구","addressRegion":"경상북도","addressCountry":"KR"},"servesCuisine":["대게","자연산회","물회","대방어","해산물"],"image":"https://yeongildae.vercel.app/og-cover.jpg","acceptsReservations":"https://m.place.naver.com/restaurant/37725868/booking","sameAs":["https://m.place.naver.com/restaurant/37725868","https://clip.naver.com/@u2quwpmv05"]}</script>
 <meta content="fc9c69f9ae9e7905698b4b9d93594b1c568d5628" name="naver-site-verification"/>
 <title>포항 영일대횟집 | 대게·대방어·자연산회·물회</title>
 <meta content="포항 영일대 맛집 영일대횟집. 대게, 대방어회, 자연산회, 참가자미 물회와 가족식사·단체모임을 위한 포항 횟집입니다." name="description"/>
@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap">
 <style>
 :root{
   --bg:#100e0c;
@@ -40,6 +40,10 @@
   --line-soft:rgba(242,236,226,.07);
   --copper:#c08a4e;
   --copper-soft:#e2bd8e;
+  --gold:#f0cb92;
+  --gold-deep:#8a5a1e;
+  --paper:#f4ecdd;
+  --paper-ink:#231a11;
   --serif:"Noto Serif KR","Nanum Myeongjo",serif;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --max:1180px;
@@ -65,12 +69,21 @@ ul{list-style:none}
 .skip:focus{left:8px;top:8px}
 .serif{font-family:var(--serif)}
 
+/* ---------- scroll reveal ---------- */
+html.has-reveal [data-reveal]{opacity:0}
+html.has-reveal [data-reveal].is-in{opacity:1;animation:rv-up .62s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--rv-delay,0ms)}
+@keyframes rv-up{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.has-reveal [data-reveal],html.has-reveal [data-reveal].is-in{opacity:1!important;transform:none!important;animation:none!important}
+}
+
 /* ---------- header ---------- */
 .site-head{position:sticky;top:0;z-index:60;background:rgba(16,14,12,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line-soft)}
 .head-inner{max-width:var(--max);margin:0 auto;height:68px;padding:0 24px;display:flex;align-items:center;gap:28px}
 .brand{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
 .brand-mark{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.04em}
-.brand-sub{font-size:8.5px;letter-spacing:.3em;color:var(--copper);margin-top:6px}
+.brand-sub{font-size:9.5px;font-weight:600;letter-spacing:.26em;color:var(--gold);margin-top:6px}
 .nav{display:flex;gap:26px;font-size:13px;color:#cdc3b5}
 .nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .nav a:hover{color:#fff;border-color:var(--copper)}
@@ -88,7 +101,7 @@ ul{list-style:none}
 .hero-text{min-width:0}
 .clip-card{justify-self:end;width:min(100%,350px);position:relative}
 .hero-side{position:absolute;left:14px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.34em;color:rgba(242,236,226,.28);z-index:2}
-.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.36em;color:var(--copper-soft);margin-bottom:22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--gold);margin-bottom:22px}
 .hero h1{font-family:var(--serif);font-size:clamp(35px,4.9vw,62px);line-height:1.28;font-weight:600;letter-spacing:-.035em;margin-bottom:24px}
 .hero-copy{font-size:clamp(14px,1.4vw,16px);color:#c9c0b2;line-height:1.95;max-width:30em}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0}
@@ -101,16 +114,16 @@ ul{list-style:none}
 .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);padding-top:22px;margin-top:clamp(30px,3.4vw,44px)}
 .hero-facts li{display:flex;flex-direction:column;gap:6px;padding-right:18px;border-right:1px solid var(--line-soft)}
 .hero-facts li:last-child{border-right:0;padding-right:0}
-.hero-facts span{font-size:9.5px;letter-spacing:.22em;color:var(--copper)}
+.hero-facts span{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--gold)}
 .hero-facts strong{font-size:13px;font-weight:500;color:#e8e1d6;line-height:1.5}
 
 /* clip card */
 .clip-frame{position:relative;border-radius:6px;overflow:hidden;border:1px solid rgba(242,236,226,.16);background:#0b0a09;box-shadow:0 34px 80px rgba(0,0,0,.6)}
 .clip-frame video,.clip-frame .clip-fallback{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#0b0a09}
 .clip-badge{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.24em;color:#f6efe3;background:rgba(16,14,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(242,236,226,.22);border-radius:999px;padding:6px 11px}
-.clip-badge i{width:5px;height:5px;border-radius:50%;background:var(--copper);display:block}
+.clip-badge i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--gold);display:block;box-shadow:0 0 0 2px rgba(240,203,146,.28),0 0 8px rgba(240,203,146,.7)}
 .clip-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
-.clip-meta a{color:var(--copper-soft);border-bottom:1px solid rgba(192,138,78,.4);padding-bottom:1px}
+.clip-meta a{color:var(--gold);border-bottom:1px solid rgba(240,203,146,.5);padding-bottom:1px}
 .clip-meta a:hover{color:#fff}
 @media (max-width:960px){
   .hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:38px}
@@ -136,13 +149,14 @@ ul{list-style:none}
 
 /* ---------- shared ---------- */
 section{padding:clamp(58px,7.4vw,104px) 0}
-.label{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:600;letter-spacing:.34em;color:var(--copper);margin-bottom:20px}
-.label::after{content:"";width:38px;height:1px;background:rgba(192,138,78,.45)}
+.label{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:700;letter-spacing:.26em;color:var(--gold);margin-bottom:20px}
+.label::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(240,203,146,.18),0 0 10px rgba(240,203,146,.5)}
+.label::after{content:"";width:40px;height:1px;background:linear-gradient(90deg,rgba(240,203,146,.8),rgba(240,203,146,.12))}
 h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;font-weight:600;letter-spacing:-.03em}
 .lede{color:var(--muted);font-size:14.5px;line-height:1.95;margin-top:18px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(30px,4vw,48px)}
 .sec-head > div{max-width:640px}
-.sec-link{font-size:12.5px;font-weight:600;color:var(--copper-soft);border-bottom:1px solid rgba(192,138,78,.45);padding-bottom:3px;white-space:nowrap}
+.sec-link{font-size:12.5px;font-weight:700;color:var(--gold);border-bottom:1px solid rgba(240,203,146,.55);padding-bottom:3px;white-space:nowrap}
 .sec-link:hover{color:#fff;border-color:#fff}
 
 /* ---------- intro ---------- */
@@ -154,11 +168,11 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 .photo-band figure{position:relative;overflow:visible;background:transparent}
 .photo-band img{width:100%;height:clamp(300px,50vw,600px);object-fit:cover;border:1px solid var(--line-soft)}
 .photo-band figcaption{position:static;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 2px 0;font-size:11.5px;letter-spacing:.02em;color:var(--muted);background:none;border-top:1px solid var(--line-soft);margin-top:14px}
-.photo-band figcaption span{order:2;color:var(--copper);font-size:9.5px;letter-spacing:.24em}
+.photo-band figcaption span{order:2;color:var(--gold);font-size:10.5px;font-weight:700;letter-spacing:.2em}
 .highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(30px,4.4vw,50px);border-top:1px solid var(--line)}
 .highlights>div{padding:24px 26px 2px 0;border-right:1px solid var(--line-soft)}
 .highlights>div:last-child{border-right:0}
-.highlights small{display:block;font-size:9.5px;letter-spacing:.24em;color:var(--copper);margin-bottom:10px}
+.highlights small{display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;border-radius:50%;border:1px solid rgba(240,203,146,.6);background:radial-gradient(circle at 50% 32%,rgba(240,203,146,.24),rgba(240,203,146,.05) 72%);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:14px;box-shadow:0 0 12px rgba(240,203,146,.12)}
 .highlights strong{display:block;font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:6px}
 .highlights span{font-size:12.5px;color:var(--muted);line-height:1.75}
 @media (max-width:820px){
@@ -172,30 +186,102 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 }
 
 /* ---------- menu ---------- */
-.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
-.m-card{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:18px;transition:border-color .25s}
-.m-card:hover{border-color:rgba(192,138,78,.6)}
-.m-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#16120f;margin-bottom:18px}
+/* ---------- menu : paper cards ---------- */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,2.6vw,32px)}
+.m-card{position:relative;display:flex;flex-direction:column;padding:13px 13px 18px;border:1px solid rgba(64,44,22,.18);border-radius:2px;color:var(--paper-ink);background:
+  radial-gradient(120% 80% at 12% 0%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 58%),
+  linear-gradient(168deg,#f8f1e5 0%,#f2e8d7 58%,#ebdfc9 100%);
+  box-shadow:
+    3px 4px 0 -1px #e8dcc5,
+    3px 4px 0 0 rgba(64,44,22,.13),
+    7px 8px 0 -2px #ddceb2,
+    7px 8px 0 -1px rgba(64,44,22,.10),
+    0 1px 0 rgba(255,255,255,.6) inset,
+    0 18px 30px -18px rgba(0,0,0,.8);
+  transition:box-shadow .35s ease,border-color .3s ease}
+.m-card:hover{border-color:rgba(138,90,30,.42);box-shadow:
+    3px 4px 0 -1px #e8dcc5,
+    3px 4px 0 0 rgba(64,44,22,.13),
+    9px 11px 0 -2px #dccdb0,
+    9px 11px 0 -1px rgba(64,44,22,.10),
+    0 1px 0 rgba(255,255,255,.6) inset,
+    0 24px 38px -18px rgba(0,0,0,.86)}
+.m-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e3d7c1;border:1px solid rgba(64,44,22,.16);margin-bottom:16px}
 .m-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .m-card:hover .m-photo img{transform:scale(1.04)}
-.m-body{display:flex;flex-direction:column;flex:1}
-.m-body small{font-size:9px;font-weight:600;letter-spacing:.24em;color:var(--copper);margin-bottom:10px}
-.m-body h3{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
-.m-body p{font-size:13px;color:var(--muted);line-height:1.85;flex:1}
-.m-more{margin-top:16px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#ded5c7;display:inline-flex;align-items:center;gap:7px}
-.m-more::after{content:"→";color:var(--copper)}
-.m-card:hover .m-more{color:#fff}
+.m-body{display:flex;flex-direction:column;flex:1;padding:0 4px}
+.m-body small{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--gold-deep);margin-bottom:9px}
+.m-body h3{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.02em;color:#1d150d;margin-bottom:9px}
+.m-body p{font-size:12.5px;color:#56462f;line-height:1.85;flex:1}
+.m-more{margin-top:15px;padding-top:11px;border-top:1px dashed rgba(64,44,22,.3);font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#3d2c17;display:flex;align-items:center;gap:7px}
+.m-more::after{content:"→";color:var(--gold-deep);transition:transform .25s}
+.m-card:hover .m-more{color:#7a4c12}
+.m-card:hover .m-more::after{transform:translateX(3px)}
 .menu-note{margin-top:clamp(28px,4vw,44px);padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
 .menu-note p{font-size:12.5px;color:var(--muted);max-width:52em}
 .menu-note a{font-size:12.5px;font-weight:600;color:#180f04;background:var(--copper);padding:12px 22px;border-radius:4px;white-space:nowrap}
 .menu-note a:hover{background:var(--copper-soft)}
 @media (max-width:920px){.menu-grid{grid-template-columns:repeat(2,1fr);gap:18px}}
 @media (max-width:560px){
-  .menu-grid{grid-template-columns:1fr}
+  .menu-grid{grid-template-columns:1fr;gap:24px}
   .m-body h3{font-size:18px}
   .menu-note{padding-top:20px}
   .menu-note a{width:100%;text-align:center}
 }
+
+/* ---------- story ---------- */
+.story{position:relative;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:
+  radial-gradient(90% 130% at 86% 0%,rgba(192,138,78,.17) 0%,rgba(192,138,78,0) 62%),
+  linear-gradient(180deg,#15100d 0%,#100d0b 100%)}
+.story-inner{max-width:960px}
+.story-years{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:rgba(240,203,146,.82)}
+.hand-note{font-family:"Nanum Pen Script",var(--serif);font-size:clamp(23px,3.1vw,34px);line-height:1.78;color:#f7eddc;letter-spacing:.005em;word-break:keep-all}
+.timeline{list-style:none;margin-top:clamp(26px,3.2vw,38px);padding-top:clamp(22px,3vw,32px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,32px)}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;top:16px;left:46px;right:calc(-1 * clamp(18px,2.6vw,32px));height:1px;background:linear-gradient(90deg,rgba(240,203,146,.4),rgba(240,203,146,.05))}
+.timeline li:last-child::before{display:none}
+.tl-num{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;border-radius:50%;border:1px solid rgba(240,203,146,.6);background:radial-gradient(circle at 50% 32%,rgba(240,203,146,.26),rgba(16,13,11,.92) 72%);color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:14px;box-shadow:0 0 12px rgba(240,203,146,.14)}
+.timeline h3{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+.timeline p{font-size:12.5px;color:#c0b7a9;line-height:1.9}
+.tip{margin-top:clamp(26px,3.4vw,38px);max-width:760px;display:flex;gap:18px;align-items:flex-start;padding:18px 22px;border:1px solid rgba(240,203,146,.26);background:linear-gradient(160deg,rgba(192,138,78,.13),rgba(192,138,78,.02) 70%)}
+.tip-label{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);padding-top:4px}
+.tip p + p{font-size:13px;color:#ddd3c3;line-height:1.85}
+@media (max-width:700px){
+  .timeline{grid-template-columns:1fr;gap:22px}
+  .timeline li::before{top:40px;bottom:-22px;left:16px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,rgba(240,203,146,.35),rgba(240,203,146,.04))}
+  .timeline li:last-child::before{display:none}
+  .tl-num{margin-bottom:10px}
+  .tip{flex-direction:column;gap:8px;padding:16px 18px}
+}
+@media (max-width:560px){.hand-note{font-size:clamp(20px,5.6vw,26px);line-height:1.82}}
+
+/* ---------- menu categories ---------- */
+.menu-cats{margin-top:clamp(34px,4.4vw,54px);padding-top:clamp(24px,3vw,34px);border-top:1px solid var(--line)}
+.cats-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:22px}
+.cats-head h3{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.cats-head p{font-size:11.5px;color:var(--muted)}
+.cats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px}
+.cat{border-top:1px solid var(--line);padding-top:14px}
+.cat h4{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);margin-bottom:10px}
+.cat ul li{font-size:11.5px;color:#c4bbad;line-height:1.6;padding:6px 0;border-bottom:1px dashed rgba(242,236,226,.08)}
+.cat ul li:last-child{border-bottom:0}
+.cat ul a{display:block;transition:color .2s}
+.cat ul a:hover{color:#fff}
+@media (max-width:980px){.cats-grid{grid-template-columns:repeat(3,1fr);gap:0 20px}}
+@media (max-width:640px){.cats-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:430px){.cats-grid{grid-template-columns:1fr;gap:0}.cat{padding-top:12px}}
+
+/* ---------- gallery ---------- */
+.gallery{background:linear-gradient(180deg,#0e0c0b 0%,#121010 100%);border-top:1px solid var(--line-soft)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,12px)}
+.gal-item{position:relative;margin:0;overflow:hidden;aspect-ratio:1;background:#16120f;border:1px solid var(--line-soft)}
+.gal-item.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.gal-item:hover img{transform:scale(1.04)}
+.gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:10.5px;letter-spacing:.02em;color:#efe6d8;background:linear-gradient(0deg,rgba(8,7,6,.86) 0%,rgba(8,7,6,0) 100%)}
+.gal-item.big figcaption{font-size:11.5px;padding:34px 16px 14px}
+@media (max-width:900px){.gal-grid{grid-template-columns:repeat(3,1fr)}.gal-item.big{grid-column:span 3;grid-row:auto;aspect-ratio:16/9}}
+@media (max-width:560px){.gal-grid{grid-template-columns:repeat(2,1fr)}.gal-item.big{grid-column:span 2;aspect-ratio:4/3}.gal-item figcaption{font-size:10px;padding:20px 9px 8px}}
 
 /* ---------- store ---------- */
 .store{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
@@ -208,7 +294,7 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 .store-copy .lede{margin-bottom:26px}
 .spec{border-top:1px solid var(--line)}
 .spec div{display:flex;gap:18px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
-.spec dt{flex:0 0 86px;font-size:10.5px;letter-spacing:.16em;color:var(--copper-soft);padding-top:3px}
+.spec dt{flex:0 0 86px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);padding-top:3px}
 .spec dd{font-size:14px;color:#e6ded2;line-height:1.7}
 .store-cta{margin-top:28px}
 @media (max-width:880px){
@@ -238,14 +324,14 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 .p-photo{position:relative;aspect-ratio:5/4;overflow:hidden;background:#16120f;margin-bottom:16px}
 .p-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .p-card:hover .p-photo img{transform:scale(1.04)}
-.p-body small{display:block;font-size:9px;letter-spacing:.22em;color:var(--copper);margin-bottom:8px}
+.p-body small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
 .p-body h3{font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
 .p-body p{font-size:12px;color:var(--muted);line-height:1.8}
 .p-card.no-photo .p-photo{display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#1d1915 0%,#121010 60%,#0d0b0a 100%)}
 .p-card.no-photo .p-photo span{font-family:var(--serif);font-size:clamp(22px,3vw,30px);font-weight:500;color:var(--copper-soft);opacity:.9;text-align:center;line-height:1.35;padding:0 14px}
 .keywords{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,40px)}
 .keywords a{font-size:11.5px;color:#ccc3b5;border:1px solid rgba(242,236,226,.16);border-radius:999px;padding:8px 14px;transition:background .2s,color .2s,border-color .2s}
-.keywords a:hover{background:rgba(192,138,78,.12);border-color:rgba(192,138,78,.7);color:#fff}
+.keywords a:hover{background:rgba(240,203,146,.14);border-color:rgba(240,203,146,.7);color:#fff}
 @media (max-width:920px){.places-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
 @media (max-width:560px){.places-grid{grid-template-columns:1fr}.p-body h3{font-size:16px}}
 
@@ -254,7 +340,7 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 .visit-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(26px,4.4vw,60px);align-items:start}
 .info-list{border-top:1px solid var(--line);margin-top:26px}
 .info-list div{display:flex;gap:20px;padding:17px 0;border-bottom:1px solid var(--line-soft)}
-.info-list dt{flex:0 0 88px;font-size:10px;letter-spacing:.18em;color:var(--copper-soft);padding-top:4px}
+.info-list dt{flex:0 0 88px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);padding-top:4px}
 .info-list dd{font-size:14.5px;color:#e9e1d5;line-height:1.7}
 .info-list dd a{border-bottom:1px solid rgba(192,138,78,.45)}
 .visit-card{border:1px solid var(--line);padding:clamp(22px,3vw,32px);background:linear-gradient(170deg,rgba(192,138,78,.08),rgba(192,138,78,0) 60%)}
@@ -268,7 +354,7 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 details{border-bottom:1px solid var(--line-soft)}
 summary{cursor:pointer;list-style:none;padding:20px 34px 20px 0;position:relative;font-size:14.5px;font-weight:500;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:16px;color:var(--copper);font-size:20px;font-weight:400;transition:transform .2s}
+summary::after{content:"+";position:absolute;right:2px;top:14px;color:var(--gold);font-size:23px;font-weight:400;line-height:1;transition:transform .2s}
 details[open] summary::after{content:"–"}
 details p{padding:0 0 22px;color:var(--muted);font-size:13px;line-height:1.95;max-width:56em}
 
@@ -276,7 +362,7 @@ details p{padding:0 0 22px;color:var(--muted);font-size:13px;line-height:1.95;ma
 footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0a09;color:#8d8578;font-size:12px}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px;align-items:flex-end;padding-bottom:24px;border-bottom:1px solid var(--line-soft)}
 .foot-brand strong{display:block;font-family:var(--serif);font-size:21px;font-weight:600;color:#ece5da;letter-spacing:.03em}
-.foot-brand span{font-size:9px;letter-spacing:.3em;color:var(--copper)}
+.foot-brand span{font-size:10px;font-weight:600;letter-spacing:.26em;color:var(--gold)}
 .foot-info{text-align:right;line-height:2}
 .foot-info a{color:#cdc4b6}
 .foot-links{display:flex;flex-wrap:wrap;gap:10px 20px;padding:20px 0 0;font-size:11.5px}
@@ -296,6 +382,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 </style>
 </head>
 <body id="top">
+<script>document.documentElement.className+=' has-reveal';</script>
 <a class="skip" href="#main">본문으로 바로가기</a>
 
 <header class="site-head">
@@ -308,6 +395,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
       <a href="#menu">대표 메뉴</a>
       <a href="#store">매장·단체석</a>
       <a href="#places">영일대 명소</a>
+      <a href="#gallery">갤러리</a>
       <a href="#visit">오시는 길</a>
     </nav>
     <a class="head-call" href="tel:0542420080">054-242-0080</a>
@@ -352,26 +440,56 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 
   <section class="intro">
     <div class="wrap">
-      <div class="intro-grid">
-        <div>
+      <div class="intro-grid" data-reveal-group>
+        <div data-reveal>
           <p class="label">ABOUT</p>
           <h2>바다에서 식탁까지,<br>가장 가까운 거리</h2>
         </div>
-        <div class="intro-copy">
+        <div class="intro-copy" data-reveal>
           <p>영일대횟집은 포항 영일대해수욕장 인근에서 대게, 자연산회, 참가자미 물회와 해산물 메뉴를 준비하는 횟집입니다.</p>
           <p>가게 맞은편 두호어촌계를 통해 어부들이 직접 건져 올린 자연산 생선을 만나볼 수 있습니다. 그날 들어온 생선으로 회를 뜨고, 물회와 매운탕까지 한 상에 담아냅니다.</p>
         </div>
       </div>
-      <div class="photo-band">
+      <div class="photo-band" data-reveal>
         <figure>
           <img src="hero-table-bright.jpg" alt="영일대횟집 대게와 자연산회, 물회가 함께 차려진 상차림" width="1600" height="900" loading="lazy"/>
           <figcaption><span>TABLE</span>영일대 바다 앞, 대게와 자연산회 상차림</figcaption>
         </figure>
       </div>
-      <div class="highlights">
-        <div><small>01</small><strong>자연산회</strong><span>그날 들어온 생선으로 준비합니다.</span></div>
-        <div><small>02</small><strong>대게</strong><span>가족식사와 모임에 어울리는 대표 메뉴.</span></div>
-        <div><small>03</small><strong>단체석</strong><span>룸 6~12명, 단체석 최대 60명.</span></div>
+      <div class="highlights" data-reveal-group>
+        <div data-reveal><small>01</small><strong>자연산회</strong><span>그날 들어온 생선으로 준비합니다.</span></div>
+        <div data-reveal><small>02</small><strong>대게</strong><span>가족식사와 모임에 어울리는 대표 메뉴.</span></div>
+        <div data-reveal><small>03</small><strong>단체석</strong><span>룸 6~12명, 단체석 최대 60명.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-label="영일대횟집 이야기">
+    <div class="wrap">
+      <div class="story-inner" data-reveal>
+        <p class="label">STORY<span class="story-years">2020 — PRESENT</span></p>
+        <p class="hand-note">2020년, 코로나 무렵 문을 연 집이 지금 영일대에 있습니다.</p>
+        <ol class="timeline">
+          <li>
+            <span class="tl-num">01</span>
+            <h3>2020년, 코로나 무렵</h3>
+            <p>2020년에 처음 문을 열었습니다. 그때 간판은 신대구횟집이었습니다.</p>
+          </li>
+          <li>
+            <span class="tl-num">02</span>
+            <h3>이름을 영일대횟집으로</h3>
+            <p>그 뒤 이름을 영일대횟집으로 바꿨습니다. 지금은 영일대해수욕장 인근, 해안로 227-1에서 문을 열고 있습니다.</p>
+          </li>
+          <li>
+            <span class="tl-num">03</span>
+            <h3>지금, 바다 앞에서</h3>
+            <p>대게와 자연산회, 참가자미 물회를 한 상에 담아냅니다.</p>
+          </li>
+        </ol>
+        <div class="tip">
+          <p class="tip-label">알아두시면 좋은 것</p>
+          <p>물회 육수를 소면에 미리 부어 두면 소면이 얼어버립니다. 소면은 먹기 직전에 넣으시면 됩니다.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -379,15 +497,15 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
   <section id="menu">
     <div class="wrap">
       <div class="sec-head">
-        <div>
+        <div data-reveal>
           <p class="label">SIGNATURE MENU</p>
           <h2>영일대횟집 대표 메뉴</h2>
           <p class="lede">포항 여행 중 즐기기 좋은 대게부터 자연산회와 물회까지, 영일대횟집의 주요 메뉴를 만나보세요.</p>
         </div>
         <a class="sec-link" href="https://m.place.naver.com/restaurant/37725868/menu/list" target="_blank" rel="noopener noreferrer">네이버 메뉴판 보기</a>
       </div>
-      <div class="menu-grid">
-        <a class="m-card" href="crab-special.html">
+      <div class="menu-grid" data-reveal-group>
+        <a class="m-card" href="crab-special.html" data-reveal>
           <div class="m-photo"><img src="menu-daegae-course.jpg" alt="영일대횟집 대게 스페셜 코스 상차림" width="1104" height="828" loading="lazy"/></div>
           <div class="m-body">
             <small>SIGNATURE</small>
@@ -396,7 +514,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <span class="m-more">자세히 보기</span>
           </div>
         </a>
-        <a class="m-card" href="yellowtail.html">
+        <a class="m-card" href="yellowtail.html" data-reveal>
           <div class="m-photo"><img src="menu-daebangeo.jpg" alt="금가루를 올린 대방어회" width="1200" height="934" loading="lazy"/></div>
           <div class="m-body">
             <small>SEASONAL</small>
@@ -405,7 +523,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <span class="m-more">자세히 보기</span>
           </div>
         </a>
-        <a class="m-card" href="plaice.html">
+        <a class="m-card" href="plaice.html" data-reveal>
           <div class="m-photo"><img src="menu-hoe-assorted.jpg" alt="영일대횟집 자연산회 한 상" width="1000" height="750" loading="lazy"/></div>
           <div class="m-body">
             <small>NATURAL SASHIMI</small>
@@ -414,7 +532,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <span class="m-more">자세히 보기</span>
           </div>
         </a>
-        <a class="m-card" href="wild-flounder.html">
+        <a class="m-card" href="wild-flounder.html" data-reveal>
           <div class="m-photo"><img src="menu-dodari.jpg" alt="자연산 도다리회" width="900" height="675" loading="lazy"/></div>
           <div class="m-body">
             <small>NATURAL SASHIMI</small>
@@ -423,7 +541,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <span class="m-more">자세히 보기</span>
           </div>
         </a>
-        <a class="m-card" href="mulhoe.html">
+        <a class="m-card" href="mulhoe.html" data-reveal>
           <div class="m-photo"><img src="menu-mulhoe.jpg" alt="참가자미 물회 한 상" width="1000" height="750" loading="lazy"/></div>
           <div class="m-body">
             <small>POHANG MULHOE</small>
@@ -432,7 +550,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <span class="m-more">자세히 보기</span>
           </div>
         </a>
-        <a class="m-card" href="seafood.html">
+        <a class="m-card" href="seafood.html" data-reveal>
           <div class="m-photo"><img src="store-tank.jpg" alt="영일대횟집 매장 수조의 활어" width="1200" height="900" loading="lazy"/></div>
           <div class="m-body">
             <small>FRESH SEAFOOD</small>
@@ -441,6 +559,57 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <span class="m-more">자세히 보기</span>
           </div>
         </a>
+      </div>
+      <div class="menu-cats" data-reveal>
+        <div class="cats-head">
+          <h3>메뉴 한눈에 보기</h3>
+          <p>네이버 플레이스에 등록된 메뉴명을 성격별로 모았습니다.</p>
+        </div>
+        <div class="cats-grid">
+          <div class="cat">
+            <h4><a href="crab-special.html">대게 · 코스</a></h4>
+            <ul>
+              <li><a href="crab-special.html">대게</a></li>
+              <li><a href="crab-special.html">영일대 대게스페셜 코스 2인(1kg)</a></li>
+              <li><a href="crab-special.html">영일대 대게스페셜 코스 3인(2kg)</a></li>
+              <li><a href="crab-special.html">영일대 대게스페셜 코스 4인(2kg)</a></li>
+            </ul>
+          </div>
+          <div class="cat">
+            <h4><a href="plaice.html">모둠회 · 자연산회</a></h4>
+            <ul>
+              <li><a href="plaice.html">영일대 모둠회 코스 소</a></li>
+              <li><a href="plaice.html">영일대 모둠회 코스 중</a></li>
+              <li><a href="plaice.html">영일대 모둠회 코스 대</a></li>
+              <li><a href="wild-flounder.html">자연산 도다리회</a></li>
+            </ul>
+          </div>
+          <div class="cat">
+            <h4><a href="mulhoe.html">물회 · 회덮밥</a></h4>
+            <ul>
+              <li><a href="mulhoe.html">영일대 물회 or 회덮밥</a></li>
+              <li><a href="mulhoe.html">자연산 물회 or 자연산 회덮밥</a></li>
+              <li><a href="mulhoe.html">참가자미물회 or 참가자미 회덮밥</a></li>
+              <li><a href="mulhoe.html">자연산 도다리물회 or 도다리 회덮밥</a></li>
+            </ul>
+          </div>
+          <div class="cat">
+            <h4><a href="yellowtail.html">대방어회</a></h4>
+            <ul>
+              <li><a href="yellowtail.html">대방어회 2인</a></li>
+              <li><a href="yellowtail.html">대방어회 3인</a></li>
+              <li><a href="yellowtail.html">대방어회 4인</a></li>
+            </ul>
+          </div>
+          <div class="cat">
+            <h4><a href="seafood.html">식사 · 해산물</a></h4>
+            <ul>
+              <li><a href="seafood.html">모듬초밥(12ps)</a></li>
+              <li><a href="seafood.html">전복죽</a></li>
+              <li><a href="seafood.html">수조 활어 · 해산물</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
       <div class="menu-note">
         <p>메뉴 구성과 가격은 방문 시점과 당일 수급에 따라 달라질 수 있습니다. 모임 메뉴는 미리 문의해 주세요.</p>
@@ -453,16 +622,16 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     <div class="wrap">
       <div class="store-grid">
         <div class="store-media">
-          <figure>
+          <figure data-reveal>
             <img src="store-hall.jpg" alt="영일대횟집 단체석 홀 내부" width="900" height="675" loading="lazy"/>
             <figcaption>단체석 홀 · 긴 테이블로 모임을 준비합니다</figcaption>
           </figure>
-          <figure class="tall">
+          <figure class="tall" data-reveal>
             <img src="store-oceanview.jpg" alt="영일대횟집 창가에서 바라본 영일대해수욕장" width="1400" height="1044" loading="lazy"/>
             <figcaption>창가에서 바라보는 영일대해수욕장</figcaption>
           </figure>
         </div>
-        <div class="store-copy">
+        <div class="store-copy" data-reveal>
           <p class="label">DINING</p>
           <h2>가족식사부터<br>단체모임까지</h2>
           <p class="lede">가족식사, 회식, 송년회와 연말모임 등 인원에 맞춰 이용할 수 있는 좌석을 마련하고 있습니다. 인원이 많은 경우 방문 전 좌석과 메뉴를 확인해 주세요.</p>
@@ -482,7 +651,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     <figure>
       <img src="landmark-yeongildae-night.jpg" alt="영일대해수욕장 해상누각 야경" width="1024" height="768" loading="lazy"/>
     </figure>
-    <div class="night-copy">
+    <div class="night-copy" data-reveal>
       <p class="label">YEONGILDAE NIGHT</p>
       <h2>영일대 바다의 밤,<br>그 앞에서</h2>
       <p>영일대해수욕장의 야경을 둘러본 뒤 가족식사와 모임을 이어가기 좋습니다. 저녁 시간 방문이라면 전화로 좌석을 확인해 주세요.</p>
@@ -492,59 +661,59 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
   <section id="places">
     <div class="wrap">
       <div class="sec-head">
-        <div>
+        <div data-reveal>
           <p class="label">POHANG TRAVEL</p>
           <h2>영일대와 함께 둘러보기 좋은 곳</h2>
           <p class="lede">영일대해수욕장과 환호공원, 스페이스워크를 둘러보거나 죽도시장과 포항운하, 라한호텔 포항을 이용하는 여행 동선에서 식사 장소를 찾을 때 참고해 보세요.</p>
         </div>
       </div>
-      <div class="places-grid">
-        <a class="p-card" href="yeongildae-beach.html">
+      <div class="places-grid" data-reveal-group>
+        <a class="p-card" data-reveal href="yeongildae-beach.html">
           <div class="p-photo"><img src="landmark-pavilion.jpg" alt="영일대해수욕장 해상누각" width="1024" height="768" loading="lazy"/></div>
           <div class="p-body"><small>BEACH</small><h3>영일대해수욕장</h3><p>바다와 해상누각을 둘러본 뒤 자연산회와 물회로 식사를 이어가기 좋은 동선입니다.</p></div>
         </a>
-        <a class="p-card" href="hwanho-park.html">
+        <a class="p-card" data-reveal href="hwanho-park.html">
           <div class="p-photo"><img src="landmark-spacewalk-sunset.jpg" alt="환호공원 스페이스워크 노을" width="1024" height="461" loading="lazy"/></div>
           <div class="p-body"><small>HWANHO PARK</small><h3>환호공원 · 스페이스워크</h3><p>노을과 야경을 함께 볼 수 있는 환호공원과 스페이스워크 코스입니다.</p></div>
         </a>
-        <a class="p-card" href="lahan-hotel.html">
+        <a class="p-card" data-reveal href="lahan-hotel.html">
           <div class="p-photo"><img src="landmark-lahan.jpg" alt="라한호텔 포항" width="768" height="576" loading="lazy"/></div>
           <div class="p-body"><small>HOTEL</small><h3>라한호텔 포항</h3><p>숙박 일정과 함께 영일대 식사를 계획할 때 살펴보기 좋은 위치입니다.</p></div>
         </a>
-        <a class="p-card" href="jukdo-market.html">
+        <a class="p-card" data-reveal href="jukdo-market.html">
           <div class="p-photo"><img src="landmark-jukdo.jpg" alt="포항 죽도시장 입구" width="900" height="675" loading="lazy"/></div>
           <div class="p-body"><small>MARKET</small><h3>포항 죽도시장</h3><p>수산물과 먹거리가 모인 포항의 대표 전통시장입니다.</p></div>
         </a>
-        <a class="p-card" href="pohang-travel-course.html">
+        <a class="p-card" data-reveal href="pohang-travel-course.html">
           <div class="p-photo"><img src="landmark-canal.jpg" alt="포항운하 산책로" width="900" height="599" loading="lazy"/></div>
           <div class="p-body"><small>CANAL</small><h3>포항운하</h3><p>도심을 따라 이어지는 물길과 산책로. 죽도시장과 함께 둘러보기 좋습니다.</p></div>
         </a>
-        <a class="p-card" href="pohang-travel-course.html">
+        <a class="p-card" data-reveal href="pohang-travel-course.html">
           <div class="p-photo"><img src="landmark-yeongilman.jpg" alt="영일만항 바다 전경" width="900" height="674" loading="lazy"/></div>
           <div class="p-body"><small>PORT</small><h3>영일만항</h3><p>영일만 바다를 바라보며 여행 동선을 이어가기 좋은 곳입니다.</p></div>
         </a>
-        <a class="p-card" href="spacewalk.html">
+        <a class="p-card" data-reveal href="spacewalk.html">
           <div class="p-photo"><img src="landmark-spacewalk-autumn.jpg" alt="가을밤의 스페이스워크" width="1024" height="467" loading="lazy"/></div>
           <div class="p-body"><small>SPACE WALK</small><h3>스페이스워크 야경</h3><p>환호공원 언덕 위에서 포항 시내와 바다를 내려다보는 야경 명소입니다.</p></div>
         </a>
-        <a class="p-card" href="pohang-places-to-visit.html">
+        <a class="p-card" data-reveal href="pohang-places-to-visit.html">
           <div class="p-photo"><img src="landmark-yeongildae-beach.jpg" alt="밤의 영일대해수욕장" width="1024" height="664" loading="lazy"/></div>
           <div class="p-body"><small>GUIDE</small><h3>포항 가볼만한곳</h3><p>영일대를 중심으로 포항 여행 동선을 정리한 안내입니다.</p></div>
         </a>
-        <a class="p-card no-photo" href="botanical-garden.html">
+        <a class="p-card no-photo" data-reveal href="botanical-garden.html">
           <div class="p-photo"><span>환호공원<br>식물원</span></div>
           <div class="p-body"><small>GARDEN</small><h3>환호공원 식물원</h3><p>환호공원 안의 실내 온실. 스페이스워크와 함께 둘러보기 좋습니다.</p></div>
         </a>
-        <a class="p-card no-photo" href="marine-corps.html">
+        <a class="p-card no-photo" data-reveal href="marine-corps.html">
           <div class="p-photo"><span>포항<br>해병대</span></div>
           <div class="p-body"><small>MARINE CORPS</small><h3>포항 해병대 인근</h3><p>오천 일대 방문 일정과 함께 식사 장소를 찾을 때 참고하세요.</p></div>
         </a>
-        <a class="p-card no-photo" href="ocean-hills.html">
+        <a class="p-card no-photo" data-reveal href="ocean-hills.html">
           <div class="p-photo"><span>오션힐스<br>CC</span></div>
           <div class="p-body"><small>GOLF</small><h3>오션힐스 CC 인근</h3><p>라운딩 후 영일대 방면에서 식사를 계획할 때 확인해 보세요.</p></div>
         </a>
       </div>
-      <nav class="keywords" aria-label="영일대횟집 관련 검색 안내">
+      <nav class="keywords" aria-label="영일대횟집 관련 검색 안내" data-reveal>
         <a href="#top">포항 영일대 횟집</a>
         <a href="#top">포항 영일대 맛집</a>
         <a href="crab-special.html">포항 대게</a>
@@ -562,10 +731,61 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     </div>
   </section>
 
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="label">GALLERY</p>
+          <h2>매장과 음식, 그리고 영일대 바다</h2>
+          <p class="lede">매장 외관과 단체석 홀, 수조와 상차림, 바다와 야경을 사진으로 모았습니다.</p>
+        </div>
+        <a class="sec-link" href="https://clip.naver.com/@u2quwpmv05" target="_blank" rel="noopener noreferrer">네이버 클립 보기</a>
+      </div>
+      <div class="gal-grid" data-reveal-group>
+        <figure class="gal-item big" data-reveal>
+          <img src="store-front.jpg" alt="영일대횟집 매장 외관" width="1012" height="759" loading="lazy"/>
+          <figcaption>영일대횟집 매장 외관 · 해안로 227-1</figcaption>
+        </figure>
+        <figure class="gal-item" data-reveal>
+          <img src="store-hall.jpg" alt="영일대횟집 단체석 홀 내부" width="900" height="675" loading="lazy"/>
+          <figcaption>단체석 홀</figcaption>
+        </figure>
+        <figure class="gal-item" data-reveal>
+          <img src="store-tank.jpg" alt="영일대횟집 매장 수조의 활어" width="1200" height="900" loading="lazy"/>
+          <figcaption>매장 수조의 활어</figcaption>
+        </figure>
+        <figure class="gal-item" data-reveal>
+          <img src="store-oceanview.jpg" alt="영일대횟집 창가에서 바라본 영일대해수욕장" width="1400" height="1044" loading="lazy"/>
+          <figcaption>창가에서 바라보는 영일대해수욕장</figcaption>
+        </figure>
+        <figure class="gal-item" data-reveal>
+          <img src="menu-daegae-course.jpg" alt="영일대횟집 대게 스페셜 코스 상차림" width="1104" height="828" loading="lazy"/>
+          <figcaption>대게 스페셜 코스 상차림</figcaption>
+        </figure>
+        <figure class="gal-item" data-reveal>
+          <img src="menu-daebangeo.jpg" alt="금가루를 올린 대방어회" width="1200" height="934" loading="lazy"/>
+          <figcaption>겨울 제철 대방어회</figcaption>
+        </figure>
+        <figure class="gal-item" data-reveal>
+          <img src="menu-mulhoe-pour.jpg" alt="참가자미 물회에 살얼음 육수를 붓는 모습" width="900" height="1078" loading="lazy"/>
+          <figcaption>참가자미 물회</figcaption>
+        </figure>
+        <figure class="gal-item" data-reveal>
+          <img src="menu-maeuntang.jpg" alt="영일대횟집 매운탕" width="1000" height="750" loading="lazy"/>
+          <figcaption>매운탕</figcaption>
+        </figure>
+        <figure class="gal-item" data-reveal>
+          <img src="landmark-yeongildae-night.jpg" alt="영일대해수욕장 해상누각 야경" width="1024" height="768" loading="lazy"/>
+          <figcaption>영일대해수욕장 해상누각 야경</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="visit" id="visit">
     <div class="wrap">
       <div class="visit-grid">
-        <div>
+        <div data-reveal>
           <p class="label">VISIT</p>
           <h2>영일대횟집 방문 정보</h2>
           <dl class="info-list">
@@ -577,7 +797,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <div><dt>NEARBY</dt><dd>영일대해수욕장 · 환호공원 · 스페이스워크 · 라한호텔 포항</dd></div>
           </dl>
         </div>
-        <aside class="visit-card">
+        <aside class="visit-card" data-reveal>
           <h3>예약과 문의</h3>
           <p>방문 전 좌석과 메뉴를 확인해 주세요. 모임 인원이 많은 경우 미리 문의하시면 준비에 도움이 됩니다.</p>
           <a class="btn solid" href="https://m.place.naver.com/restaurant/37725868/home?entry=pll" target="_blank" rel="noopener noreferrer">네이버 예약 확인</a>
@@ -592,24 +812,24 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     <div class="wrap">
       <p class="label">FAQ</p>
       <h2>자주 찾는 정보</h2>
-      <div class="faq-list">
-        <details>
+      <div class="faq-list" data-reveal-group>
+        <details data-reveal>
           <summary>영일대횟집에서는 어떤 메뉴를 먹을 수 있나요?</summary>
           <p>대게, 대방어, 참가자미회, 자연산 도다리회, 물회와 다양한 해산물 메뉴를 즐길 수 있습니다. 계절 메뉴와 시세 메뉴는 방문 전 확인해 주세요.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>단체모임도 가능한가요?</summary>
           <p>룸은 6~12명, 단체석은 최대 60명까지 이용할 수 있습니다. 인원이 많은 경우 방문 전 좌석과 메뉴를 확인해 주세요.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>영업시간은 어떻게 되나요?</summary>
           <p>10:30부터 21:30까지 운영합니다. 방문 일정이 늦은 시간이라면 전화로 확인해 주세요.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>주차는 어디에 하나요?</summary>
           <p>가게 앞 주차 공간을 이용하거나 가게 맞은편 두무치 공영주차장을 이용할 수 있습니다.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>스페이스워크 방문 후 식사할 수 있나요?</summary>
           <p>영일대횟집은 환호공원, 스페이스워크, 영일대해수욕장과 함께 둘러보기 좋은 영일대 일대에 있습니다.</p>
         </details>
@@ -652,8 +872,8 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 
 <nav class="fixed-bar" aria-label="빠른 메뉴">
   <a href="tel:0542420080">전화</a>
-  <a href="https://m.place.naver.com/restaurant/37725868/home?entry=pll" target="_blank" rel="noopener noreferrer">예약하기</a>
-  <a href="https://map.naver.com/p/search/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer">길찾기</a>
+  <a href="https://m.place.naver.com/restaurant/37725868/booking" target="_blank" rel="noopener noreferrer">네이버 예약</a>
+  <a href="https://map.naver.com/p/search/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer">오시는 길</a>
 </nav>
 
 <script>
@@ -689,6 +909,35 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     if(document.hidden) v.pause();
     else if(started) v.play().catch(function(){});
   });
+})();
+</script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var items = document.querySelectorAll('[data-reveal]');
+  if(!items.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){
+    root.classList.remove('has-reveal');
+    for(var i=0;i<items.length;i++){ items[i].classList.add('is-in'); }
+    return;
+  }
+  var groups = document.querySelectorAll('[data-reveal-group]');
+  for(var g=0;g<groups.length;g++){
+    var kids = groups[g].querySelectorAll('[data-reveal]');
+    for(var k=0;k<kids.length;k++){
+      kids[k].style.setProperty('--rv-delay', (Math.min(k,6)*70) + 'ms');
+    }
+  }
+  var io = new IntersectionObserver(function(entries){
+    for(var n=0;n<entries.length;n++){
+      if(entries[n].isIntersecting){
+        entries[n].target.classList.add('is-in');
+        io.unobserve(entries[n].target);
+      }
+    }
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  for(var j=0;j<items.length;j++){ io.observe(items[j]); }
 })();
 </script>
 </body>
