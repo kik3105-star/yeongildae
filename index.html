@@ -71,8 +71,7 @@ ul{list-style:none}
 
 /* ---------- scroll reveal ---------- */
 html.has-reveal [data-reveal]{opacity:0}
-html.has-reveal [data-reveal].is-in{opacity:1;animation:rv-up .62s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--rv-delay,0ms)}
-@keyframes rv-up{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+html.has-reveal [data-reveal].is-in{opacity:1;animation:rv-up .62s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--rv-delay,0ms)}@keyframes rv-up{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   html.has-reveal [data-reveal],html.has-reveal [data-reveal].is-in{opacity:1!important;transform:none!important;animation:none!important}
@@ -102,7 +101,7 @@ html.has-reveal [data-reveal].is-in{opacity:1;animation:rv-up .62s cubic-bezier(
 .clip-card{justify-self:end;width:min(100%,350px);position:relative}
 .hero-side{position:absolute;left:14px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.34em;color:rgba(242,236,226,.28);z-index:2}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--gold);margin-bottom:22px}
-.hero h1{font-family:var(--serif);font-size:clamp(35px,4.9vw,62px);line-height:1.28;font-weight:600;letter-spacing:-.035em;margin-bottom:24px}
+.hero h1{font-family:var(--serif);font-size:clamp(38px,5.6vw,72px);line-height:1.24;font-weight:600;letter-spacing:-.045em;margin-bottom:26px}
 .hero-copy{font-size:clamp(14px,1.4vw,16px);color:#c9c0b2;line-height:1.95;max-width:30em}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:4px;font-size:14px;font-weight:600;letter-spacing:.02em;transition:background .2s,color .2s,border-color .2s,transform .18s}
@@ -148,11 +147,11 @@ html.has-reveal [data-reveal].is-in{opacity:1;animation:rv-up .62s cubic-bezier(
 }
 
 /* ---------- shared ---------- */
-section{padding:clamp(58px,7.4vw,104px) 0}
+section{padding:clamp(72px,9vw,132px) 0}
 .label{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:700;letter-spacing:.26em;color:var(--gold);margin-bottom:20px}
 .label::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(240,203,146,.18),0 0 10px rgba(240,203,146,.5)}
 .label::after{content:"";width:40px;height:1px;background:linear-gradient(90deg,rgba(240,203,146,.8),rgba(240,203,146,.12))}
-h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;font-weight:600;letter-spacing:-.03em}
+h2{font-family:var(--serif);font-size:clamp(27px,3.6vw,44px);line-height:1.4;font-weight:600;letter-spacing:-.035em}
 .lede{color:var(--muted);font-size:14.5px;line-height:1.95;margin-top:18px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:clamp(30px,4vw,48px)}
 .sec-head > div{max-width:640px}
@@ -183,6 +182,37 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
   .photo-band img{height:clamp(240px,62vw,420px)}
   .photo-band figcaption{padding:10px 2px 0;font-size:10.5px;flex-direction:column;align-items:flex-start;gap:4px}
   .photo-band figcaption span{order:0}
+}
+
+/* ---------- daily catch : 오늘 들어온 것만 ---------- */
+.daily{position:relative;background:
+  radial-gradient(80% 120% at 88% 0%,rgba(192,138,78,.14) 0%,rgba(192,138,78,0) 60%),
+  linear-gradient(180deg,#120f0d 0%,#0f0d0b 100%);
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.daily-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(26px,3.4vw,40px)}
+.daily-head .lede{margin-top:16px;font-size:15px;line-height:2.05;color:#c9c0b2}
+.daily-aside{padding-bottom:4px}
+.daily-note{padding:14px 0 14px 16px;border-left:1px solid rgba(240,203,146,.45);font-size:12px;line-height:1.9;color:var(--muted)}
+.daily-aside .sec-link{display:inline-block;margin-top:16px}
+.daily-facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:12px;color:#cdc3b5;letter-spacing:.02em}
+.daily-facts li{display:flex;align-items:baseline;gap:8px}
+.daily-facts b{font-family:var(--serif);font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.06em}
+.daily-media{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,22px)}
+.daily-media figure:first-child{grid-column:1/-1}
+@media (max-width:820px){.daily-media{grid-template-columns:1fr}}
+.daily-media figure{margin:0;display:flex;flex-direction:column}
+.daily-media figure + figure .daily-frame{flex:1;aspect-ratio:auto;min-height:120px}
+.daily-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0a09;border:1px solid var(--line-soft)}
+.daily-frame img,.daily-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.daily-poster{position:absolute;inset:0}
+.daily-video{position:absolute;inset:0;z-index:1}
+.daily-badge{position:absolute;left:12px;top:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.22em;color:#f6efe3;background:rgba(12,10,9,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(240,203,146,.6);border-radius:999px;padding:6px 11px}
+.daily-badge i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--gold);display:block;box-shadow:0 0 0 2px rgba(240,203,146,.28),0 0 8px rgba(240,203,146,.7)}
+.daily-media figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 2px 0;margin-top:11px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--muted)}
+.daily-media figcaption span{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.2em}
+@media (max-width:820px){
+  .daily-head{grid-template-columns:1fr;gap:18px;align-items:start}
+  .daily-media{grid-template-columns:1fr;gap:22px}
 }
 
 /* ---------- menu ---------- */
@@ -306,6 +336,8 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 .night{padding:0;position:relative;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:#000;overflow:hidden}
 .night figure{position:relative}
 .night img{width:100%;height:clamp(360px,52vw,580px);object-fit:cover;object-position:center 16%;opacity:.94}
+.night .vidbox{width:100%;height:clamp(360px,52vw,580px)}
+.night .vidbox video{object-position:center 50%}
 .night::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,8,7,.94) 0%,rgba(9,8,7,.62) 44%,rgba(9,8,7,.08) 82%),linear-gradient(0deg,rgba(9,8,7,.55) 0%,rgba(9,8,7,0) 45%)}
 .night-copy{position:absolute;z-index:2;left:50%;bottom:clamp(30px,6vw,64px);transform:translateX(-50%);width:100%;max-width:var(--max);padding:0 24px}
 .night-copy .label{margin-bottom:14px}
@@ -313,6 +345,7 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 .night p{color:#c3bbaf;font-size:13.5px;line-height:1.9;margin-top:14px;max-width:34em}
 @media (max-width:640px){
   .night img{height:clamp(380px,86vw,520px)}
+  .night .vidbox{height:clamp(380px,86vw,520px)}
   .night-copy{padding:0 20px;bottom:26px}
   .night p{font-size:12.5px}
 }
@@ -334,6 +367,68 @@ h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,36px);line-height:1.44;fo
 .keywords a:hover{background:rgba(240,203,146,.14);border-color:rgba(240,203,146,.7);color:#fff}
 @media (max-width:920px){.places-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
 @media (max-width:560px){.places-grid{grid-template-columns:1fr}.p-body h3{font-size:16px}}
+
+/* ---------- gold card frame & swipe rail ---------- */
+.p-card{border:1px solid rgba(240,203,146,.28);border-radius:2px;padding:14px 14px 13px}
+.p-card:hover{border-color:rgba(240,203,146,.6)}
+.rail{position:relative}
+.rail-track{display:flex;gap:clamp(12px,1.4vw,18px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(240,203,146,.35) transparent}
+.rail-track::-webkit-scrollbar{height:6px}
+.rail-track::-webkit-scrollbar-thumb{background:rgba(240,203,146,.32);border-radius:99px}
+.rail-track::-webkit-scrollbar-track{background:rgba(242,236,226,.06)}
+.rail-track > *{flex:0 0 min(78vw,320px);scroll-snap-align:start}
+@media (min-width:721px){.rail-track > *{flex:0 0 calc((100% - 2 * clamp(12px,1.4vw,18px)) / 3)}}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.rail-head .rail-title{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--gold)}
+.rail-nav{display:flex;gap:8px}
+.rail-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(240,203,146,.35);background:rgba(20,16,13,.7);color:var(--gold);font-size:12px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.rail-btn:hover{border-color:rgba(240,203,146,.75);background:rgba(240,203,146,.12)}
+@media (min-width:721px){.rail-btn{display:inline-flex}}
+.rail-dots{display:flex;gap:6px;margin-top:10px;justify-content:center}
+.rail-dots button{width:6px;height:6px;padding:0;border-radius:99px;border:0;background:rgba(242,236,226,.22);cursor:pointer;transition:background .25s,width .25s}
+.rail-dots button.on{width:18px;background:var(--gold)}
+/* video boxes */
+.vidbox{position:relative;overflow:hidden;background:#0b0a09}
+.vidbox img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vidbox video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){
+  .rail-track{scroll-snap-type:none;scroll-behavior:auto}
+}
+/* menu media row */
+.menu-media{margin-top:clamp(28px,3.6vw,44px)}
+.media-row{display:grid;grid-template-columns:1.22fr 1fr 1fr;gap:clamp(12px,1.6vw,20px)}
+.media-card{display:flex;flex-direction:column;border:1px solid rgba(240,203,146,.28);border-radius:2px;padding:10px 10px 12px;background:linear-gradient(168deg,#171310 0%,#121010 100%);transition:border-color .25s}
+.media-card:hover{border-color:rgba(240,203,146,.6)}
+.media-card .frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0a09}
+.media-card .frame img,.media-card .frame video{width:100%;height:100%;object-fit:cover;display:block}
+.media-card h3{font-family:var(--serif);font-size:15px;font-weight:600;margin:11px 2px 4px;letter-spacing:-.02em}
+.media-card p{font-size:12px;color:var(--muted);line-height:1.75;margin:0 2px}
+.media-card .playmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(12,10,9,.62);border:1px solid rgba(240,203,146,.75);color:var(--gold);font-size:12px;pointer-events:none;z-index:2}
+@media (max-width:780px){.media-row{grid-template-columns:1fr}}
+/* gallery video rail */
+.gal-video{margin-top:clamp(28px,3.6vw,44px)}
+.gal-vitem{margin:0}
+.gal-vitem .vbtn{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(240,203,146,.26);border-radius:2px;overflow:hidden;background:#0b0a09;cursor:pointer;aspect-ratio:16/9}
+.gal-vitem .vbtn:hover{border-color:rgba(240,203,146,.6)}
+.gal-vitem .vbtn img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal-vitem .vbtn:hover img{transform:scale(1.03)}
+.gal-vitem .vbtn .playmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(12,10,9,.62);border:1px solid rgba(240,203,146,.75);color:var(--gold);font-size:12px;pointer-events:none}
+.gal-vitem video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.gal-vitem figcaption{margin-top:9px;font-size:11.5px;color:var(--muted)}
+
+/* ---------- sns ---------- */
+.sns-block{margin-top:clamp(26px,3.4vw,36px);padding-top:20px;border-top:1px solid var(--line-soft)}
+.sns-title{font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--gold);margin-bottom:14px}
+.sns-list{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.sns-list a,.sns-list .sns-soon{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.02em;color:#c3bbaf;transition:color .2s,border-color .2s,opacity .2s;border-bottom:1px solid transparent;padding-bottom:2px}
+.sns-list a svg,.sns-list .sns-soon svg{width:24px;height:24px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sns-list a:hover{color:var(--gold);border-color:rgba(240,203,146,.5)}
+.sns-list .sns-soon{opacity:.38;cursor:default}
+.sns-list .sns-soon svg{stroke-dasharray:none}
+.sns-sub{margin-top:12px;font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.sns-sub a{color:#b9ae9b;border-bottom:1px solid rgba(240,203,146,.28);padding-bottom:1px}
+.sns-sub a:hover{color:var(--gold);border-color:var(--gold)}
+.foot-sns{max-width:var(--max);margin:0 auto;padding:0 24px}
 
 /* ---------- visit ---------- */
 .visit{background:var(--bg-2);border-top:1px solid var(--line-soft)}
@@ -494,6 +589,50 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     </div>
   </section>
 
+  <section class="daily" id="daily" aria-label="그날 들어온 자연산">
+    <div class="wrap">
+      <div class="daily-head" data-reveal-group>
+        <div data-reveal>
+          <p class="label">DAILY CATCH</p>
+          <h2>오늘 들어온 것만</h2>
+          <p class="lede">영일대해수욕장 앞에서 장사합니다.<br>어민에게서 직접 받은 그날의 자연산으로 회를 뜹니다.<br>그날 들어온 생선만 올립니다.</p>
+          <ul class="daily-facts">
+            <li><b>01</b>영일대 바다 앞</li>
+            <li><b>02</b>어민에게 직접</li>
+            <li><b>03</b>그날 들어온 자연산</li>
+          </ul>
+        </div>
+        <div class="daily-aside" data-reveal>
+          <p class="daily-note">메뉴와 상차림은 그날 들어온 생선에 따라 달라집니다.</p>
+          <a class="sec-link" href="plaice.html">자연산 모둠회 보기</a>
+        </div>
+      </div>
+      <div class="daily-media" data-reveal-group>
+        <figure data-reveal>
+          <div class="daily-frame vidbox">
+            <img class="poster" src="assets/videos/catch-daebangeo-poster.jpg" alt="매장 수족관에서 헤엄치는 대방어" width="960" height="540" loading="lazy"/>
+            <video poster="assets/videos/catch-daebangeo-poster.jpg" width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/catch-daebangeo.mp4" aria-hidden="true"></video>
+            <span class="daily-badge"><i></i>수족관에서</span>
+          </div>
+          <figcaption><span>FISH</span>수족관에서 움직이는 대방어</figcaption>
+        </figure>
+        <figure data-reveal>
+          <div class="daily-frame vidbox">
+            <img class="poster" src="assets/videos/catch-sashimi-poster.jpg" alt="자연산 회 살점" width="960" height="540" loading="lazy"/>
+            <video poster="assets/videos/catch-sashimi-poster.jpg" width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/catch-sashimi.mp4" aria-hidden="true"></video>
+          </div>
+          <figcaption><span>SASHIMI</span>그날 들어온 자연산회</figcaption>
+        </figure>
+        <figure data-reveal>
+          <div class="daily-frame">
+            <img src="catch-flower-plate.jpg" alt="꽃잎처럼 펼친 자연산 회 한 접시" width="960" height="540" loading="lazy"/>
+          </div>
+          <figcaption><span>TABLE</span>회를 꽃잎처럼 펼쳐 낸 한 접시</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section id="menu">
     <div class="wrap">
       <div class="sec-head">
@@ -559,6 +698,40 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <span class="m-more">자세히 보기</span>
           </div>
         </a>
+      </div>
+      <div class="menu-media" data-reveal-group>
+        <div class="sec-head" style="margin-bottom:18px">
+          <div>
+            <p class="label">PLATE IN MOTION</p>
+            <h2 style="font-size:clamp(20px,2.2vw,26px)">상에 오르는 모습 그대로</h2>
+          </div>
+          <a class="sec-link" href="https://clip.naver.com/@u2quwpmv05" target="_blank" rel="noopener noreferrer">네이버 클립 보기</a>
+        </div>
+        <div class="media-row">
+          <figure class="media-card" data-reveal>
+            <div class="frame vidbox">
+              <img class="poster" src="assets/videos/menu-assorted-poster.jpg" alt="자연산 모둠회 상차림" width="960" height="540" loading="lazy"/>
+              <video poster="assets/videos/menu-assorted-poster.jpg" width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/menu-assorted.mp4" aria-hidden="true"></video>
+            </div>
+            <h3>자연산 모둠회 상차림</h3>
+            <p>그날 들어온 생선으로 차리는 모둠회 한 상입니다.</p>
+          </figure>
+          <a class="media-card" href="crab-special.html" data-reveal>
+            <div class="frame">
+              <img src="menu-crab-bibimbap.jpg" alt="대게 껍데기에 담은 비빔밥" width="960" height="540" loading="lazy"/>
+            </div>
+            <h3>대게 껍데기 비빔밥</h3>
+            <p>대게를 먹은 뒤 껍데기에 밥을 비벼 마무리하는 상차림입니다.</p>
+          </a>
+          <figure class="media-card gal-vitem" data-video="assets/videos/g-crab-leg.mp4" data-reveal>
+            <button class="vbtn" type="button" aria-label="대게 다리 영상 재생">
+              <img src="assets/videos/g-crab-leg-poster.jpg" alt="대게 다리 살" width="960" height="540" loading="lazy"/>
+              <span class="playmark">▶</span>
+            </button>
+            <h3>대게 다리</h3>
+            <p>손으로 발라내는 대게 다리. 누르면 짧은 영상이 재생됩니다.</p>
+          </figure>
+        </div>
       </div>
       <div class="menu-cats" data-reveal>
         <div class="cats-head">
@@ -649,7 +822,10 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 
   <section class="night" aria-label="영일대 야경">
     <figure>
-      <img src="landmark-yeongildae-night.jpg" alt="영일대해수욕장 해상누각 야경" width="1024" height="768" loading="lazy"/>
+      <div class="vidbox night-video">
+        <img class="poster" src="assets/videos/yeongildae-night-poster.jpg" alt="영일대해수욕장 야경" width="1280" height="720" loading="lazy"/>
+        <video poster="assets/videos/yeongildae-night-poster.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" data-src="assets/videos/yeongildae-night.mp4" aria-hidden="true"></video>
+      </div>
     </figure>
     <div class="night-copy" data-reveal>
       <p class="label">YEONGILDAE NIGHT</p>
@@ -667,13 +843,21 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
           <p class="lede">영일대해수욕장과 환호공원, 스페이스워크를 둘러보거나 죽도시장과 포항운하, 라한호텔 포항을 이용하는 여행 동선에서 식사 장소를 찾을 때 참고해 보세요.</p>
         </div>
       </div>
-      <div class="places-grid" data-reveal-group>
+      <div class="rail" data-reveal>
+        <div class="rail-head">
+          <span class="rail-title">SWIPE · 좌우로 넘겨 보세요</span>
+          <div class="rail-nav">
+            <button class="rail-btn" type="button" data-dir="-1" aria-label="이전 명소">‹</button>
+            <button class="rail-btn" type="button" data-dir="1" aria-label="다음 명소">›</button>
+          </div>
+        </div>
+        <div class="rail-track" data-reveal-group tabindex="0" role="group" aria-label="영일대 주변 명소 카드">
         <a class="p-card" data-reveal href="yeongildae-beach.html">
           <div class="p-photo"><img src="landmark-pavilion.jpg" alt="영일대해수욕장 해상누각" width="1024" height="768" loading="lazy"/></div>
           <div class="p-body"><small>BEACH</small><h3>영일대해수욕장</h3><p>바다와 해상누각을 둘러본 뒤 자연산회와 물회로 식사를 이어가기 좋은 동선입니다.</p></div>
         </a>
         <a class="p-card" data-reveal href="hwanho-park.html">
-          <div class="p-photo"><img src="landmark-spacewalk-sunset.jpg" alt="환호공원 스페이스워크 노을" width="1024" height="461" loading="lazy"/></div>
+          <div class="p-photo"><img src="landmark-hwanho-dusk.jpg" alt="해 질 무렵 환호공원의 스페이스워크" width="1200" height="900" loading="lazy"/></div>
           <div class="p-body"><small>HWANHO PARK</small><h3>환호공원 · 스페이스워크</h3><p>노을과 야경을 함께 볼 수 있는 환호공원과 스페이스워크 코스입니다.</p></div>
         </a>
         <a class="p-card" data-reveal href="lahan-hotel.html">
@@ -693,25 +877,34 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
           <div class="p-body"><small>PORT</small><h3>영일만항</h3><p>영일만 바다를 바라보며 여행 동선을 이어가기 좋은 곳입니다.</p></div>
         </a>
         <a class="p-card" data-reveal href="spacewalk.html">
-          <div class="p-photo"><img src="landmark-spacewalk-autumn.jpg" alt="가을밤의 스페이스워크" width="1024" height="467" loading="lazy"/></div>
+          <div class="p-photo"><img src="landmark-spacewalk-night.jpg" alt="야간 조명이 켜진 스페이스워크" width="1200" height="900" loading="lazy"/></div>
           <div class="p-body"><small>SPACE WALK</small><h3>스페이스워크 야경</h3><p>환호공원 언덕 위에서 포항 시내와 바다를 내려다보는 야경 명소입니다.</p></div>
         </a>
         <a class="p-card" data-reveal href="pohang-places-to-visit.html">
           <div class="p-photo"><img src="landmark-yeongildae-beach.jpg" alt="밤의 영일대해수욕장" width="1024" height="664" loading="lazy"/></div>
           <div class="p-body"><small>GUIDE</small><h3>포항 가볼만한곳</h3><p>영일대를 중심으로 포항 여행 동선을 정리한 안내입니다.</p></div>
         </a>
-        <a class="p-card no-photo" data-reveal href="botanical-garden.html">
-          <div class="p-photo"><span>환호공원<br>식물원</span></div>
+        <a class="p-card" data-reveal href="botanical-garden.html">
+          <div class="p-photo"><img src="landmark-botanical-falls.jpg" alt="환호공원 식물원 온실 안의 실내 폭포" width="1200" height="900" loading="lazy"/></div>
           <div class="p-body"><small>GARDEN</small><h3>환호공원 식물원</h3><p>환호공원 안의 실내 온실. 스페이스워크와 함께 둘러보기 좋습니다.</p></div>
         </a>
-        <a class="p-card no-photo" data-reveal href="marine-corps.html">
-          <div class="p-photo"><span>포항<br>해병대</span></div>
-          <div class="p-body"><small>MARINE CORPS</small><h3>포항 해병대 인근</h3><p>오천 일대 방문 일정과 함께 식사 장소를 찾을 때 참고하세요.</p></div>
+        <a class="p-card" data-reveal href="marine-corps.html">
+          <div class="p-photo"><img src="landmark-marines-gate.jpg" alt="해병대 교육훈련단 정문" width="1200" height="900" loading="lazy"/></div>
+          <div class="p-body"><small>MARINE CORPS</small><h3>포항 해병대 교육훈련단</h3><p>포항에 있는 해병대 교육훈련단 정문과 부대 전경입니다.</p></div>
         </a>
-        <a class="p-card no-photo" data-reveal href="ocean-hills.html">
-          <div class="p-photo"><span>오션힐스<br>CC</span></div>
-          <div class="p-body"><small>GOLF</small><h3>오션힐스 CC 인근</h3><p>라운딩 후 영일대 방면에서 식사를 계획할 때 확인해 보세요.</p></div>
+        <a class="p-card" data-reveal href="ocean-hills.html">
+          <div class="p-photo"><img src="landmark-oceanhills-sea.jpg" alt="바다가 보이는 오션힐스 포항CC 그린" width="1200" height="900" loading="lazy"/></div>
+          <div class="p-body"><small>GOLF</small><h3>오션힐스 포항CC</h3><p>바다가 보이는 코스가 있는 포항의 골프장입니다. 라운딩 후 영일대 방면 식사 동선으로 이어가기 좋습니다.</p></div>
         </a>
+        <figure class="p-card" data-reveal>
+          <div class="p-photo vidbox">
+            <img class="poster" src="assets/videos/rose-garden-poster.jpg" alt="영일대 장미공원" width="960" height="540" loading="lazy"/>
+            <video poster="assets/videos/rose-garden-poster.jpg" width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/rose-garden.mp4" aria-hidden="true"></video>
+          </div>
+          <div class="p-body"><small>ROSE GARDEN</small><h3>영일대 장미공원</h3><p>영일대해수욕장 바로 옆에 있는 장미공원입니다.</p></div>
+        </figure>
+        </div>
+        <div class="rail-dots" aria-hidden="true"></div>
       </div>
       <nav class="keywords" aria-label="영일대횟집 관련 검색 안내" data-reveal>
         <a href="#top">포항 영일대 횟집</a>
@@ -779,6 +972,30 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
           <figcaption>영일대해수욕장 해상누각 야경</figcaption>
         </figure>
       </div>
+      <div class="gal-video" data-reveal>
+        <div class="rail-head">
+          <span class="rail-title">VIDEO · 눌러서 재생</span>
+          <div class="rail-nav">
+            <button class="rail-btn" type="button" data-dir="-1" aria-label="이전 영상">‹</button>
+            <button class="rail-btn" type="button" data-dir="1" aria-label="다음 영상">›</button>
+          </div>
+        </div>
+        <div class="rail-track" data-reveal-group tabindex="0" role="group" aria-label="매장·음식 영상 갤러리">
+          <figure class="gal-vitem" data-video="assets/videos/g-hoe-plate.mp4" data-reveal><button class="vbtn" type="button" aria-label="회 꽃접시 영상 재생"><img src="assets/videos/g-hoe-plate-poster.jpg" alt="회를 꽃잎처럼 펼친 접시" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>회 꽃접시</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-hoe-flower.mp4" data-reveal><button class="vbtn" type="button" aria-label="회 접시와 곁들임 영상 재생"><img src="assets/videos/g-hoe-flower-poster.jpg" alt="회 접시와 곁들임" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>회 접시와 곁들임</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-side-dishes.mp4" data-reveal><button class="vbtn" type="button" aria-label="곁들임 반찬 영상 재생"><img src="assets/videos/g-side-dishes-poster.jpg" alt="곁들임 반찬 세 가지" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>곁들임 반찬 세 가지</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-crab-leg.mp4" data-reveal><button class="vbtn" type="button" aria-label="대게 다리 영상 재생"><img src="assets/videos/g-crab-leg-poster.jpg" alt="대게 다리 살" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>대게 다리</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-tank.mp4" data-reveal><button class="vbtn" type="button" aria-label="수족관 활어 영상 재생"><img src="assets/videos/g-tank-poster.jpg" alt="매장 수족관의 활어" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>수족관 활어</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-daebangeo2.mp4" data-reveal><button class="vbtn" type="button" aria-label="수족관 대방어 영상 재생"><img src="assets/videos/g-daebangeo2-poster.jpg" alt="수족관의 대방어" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>수족관 대방어</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-night.mp4" data-reveal><button class="vbtn" type="button" aria-label="영일대 야경 영상 재생"><img src="assets/videos/g-night-poster.jpg" alt="영일대해수욕장 야경" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>영일대 야경</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-rose.mp4" data-reveal><button class="vbtn" type="button" aria-label="영일대 장미공원 영상 재생"><img src="assets/videos/g-rose-poster.jpg" alt="영일대 장미공원" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>영일대 장미공원</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-store-front.mp4" data-reveal><button class="vbtn" type="button" aria-label="매장 외관 영상 재생"><img src="assets/videos/g-store-front-poster.jpg" alt="영일대횟집 매장 외관" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>매장 외관</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-store-hall.mp4" data-reveal><button class="vbtn" type="button" aria-label="매장 홀 영상 재생"><img src="assets/videos/g-store-hall-poster.jpg" alt="영일대횟집 매장 홀" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>매장 홀</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-stairs.mp4" data-reveal><button class="vbtn" type="button" aria-label="매장 계단 영상 재생"><img src="assets/videos/g-stairs-poster.jpg" alt="매장 안쪽 계단" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>매장 계단</figcaption></figure>
+          <figure class="gal-vitem" data-video="assets/videos/g-dodari-basket.mp4" data-reveal><button class="vbtn" type="button" aria-label="도다리 영상 재생"><img src="assets/videos/g-dodari-basket-poster.jpg" alt="바구니에 담긴 도다리" width="960" height="540" loading="lazy"/><span class="playmark">▶</span></button><figcaption>그날 들어온 도다리</figcaption></figure>
+        </div>
+        <div class="rail-dots" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
@@ -796,6 +1013,13 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
             <div><dt>PARKING</dt><dd>가게 앞 주차 · 맞은편 두무치 공영주차장</dd></div>
             <div><dt>NEARBY</dt><dd>영일대해수욕장 · 환호공원 · 스페이스워크 · 라한호텔 포항</dd></div>
           </dl>
+          <div class="sns-list" style="margin-top:22px">
+            <a href="https://blog.naver.com/kik3105" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M15.3 4.5V8H19"/><path d="M8 12h8M8 15.5h5.5"/></svg><span>블로그</span></a>
+            <a href="https://www.instagram.com/yeongildae.tv" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 인스타그램 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".9" fill="currentColor" stroke="none"/></svg><span>인스타그램</span></a>
+            <a href="https://www.youtube.com/channel/UCGhAjxudiw8pWT2bAHzJ1KA" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 유튜브 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="12" rx="3.4"/><path d="M10.6 9.6l4.6 2.4-4.6 2.4z" fill="currentColor" stroke="none"/></svg><span>유튜브</span></a>
+            <a href="https://m.place.naver.com/restaurant/37725868/home" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 플레이스 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4-4.4 6-7.3 6-10a6 6 0 1 0-12 0c0 2.7 2 5.6 6 10z"/><circle cx="12" cy="10.6" r="2.3"/></svg><span>플레이스</span></a>
+            <a href="https://www.daangn.com/kr/local-profile/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91-cqmga8h36tz2/" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 당근 동네업체 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 4.6c2.6.5 4.2 2.9 4.6 5.4.5 3.2-1.6 8.1-6.3 9.2-1.6.4-3.1-.6-3.5-2.2-.4-1.6.6-3.1 2.2-3.5 1.9-.5 3.1-2 3-3.9z"/><path d="M13.4 4.6c-.4-1.4-1.6-2.3-3-2.1"/></svg><span>당근</span></a>
+          </div>
         </div>
         <aside class="visit-card" data-reveal>
           <h3>예약과 문의</h3>
@@ -851,6 +1075,17 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
         <a href="tel:0542420080">054-242-0080</a> · 10:30 – 21:30
       </div>
     </div>
+<div class="sns-block" id="sns">
+  <p class="sns-title">SNS</p>
+  <div class="sns-list">
+    <a href="https://blog.naver.com/kik3105" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M15.3 4.5V8H19"/><path d="M8 12h8M8 15.5h5.5"/></svg><span>블로그</span></a>
+    <a href="https://www.instagram.com/yeongildae.tv" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 인스타그램 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".9" fill="currentColor" stroke="none"/></svg><span>인스타그램</span></a>
+    <a href="https://www.youtube.com/channel/UCGhAjxudiw8pWT2bAHzJ1KA" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 유튜브 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="6" width="17.6" height="12" rx="3.4"/><path d="M10.6 9.6l4.6 2.4-4.6 2.4z" fill="currentColor" stroke="none"/></svg><span>유튜브</span></a>
+    <a href="https://m.place.naver.com/restaurant/37725868/home" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 플레이스 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4-4.4 6-7.3 6-10a6 6 0 1 0-12 0c0 2.7 2 5.6 6 10z"/><circle cx="12" cy="10.6" r="2.3"/></svg><span>네이버 플레이스</span></a>
+    <a href="https://www.daangn.com/kr/local-profile/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91-cqmga8h36tz2/" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 당근 동네업체 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 4.6c2.6.5 4.2 2.9 4.6 5.4.5 3.2-1.6 8.1-6.3 9.2-1.6.4-3.1-.6-3.5-2.2-.4-1.6.6-3.1 2.2-3.5 1.9-.5 3.1-2 3-3.9z"/><path d="M13.4 4.6c-.4-1.4-1.6-2.3-3-2.1"/></svg><span>당근</span></a>
+  </div>
+  <p class="sns-sub">네이버 블로그 · <a href="https://blog.naver.com/kik3105" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 kik3105 (새 창)">kik3105</a> · <a href="https://blog.naver.com/kig3105" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 kig3105 (새 창)">kig3105</a> · <a href="https://blog.naver.com/kik7889" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 kik7889 (새 창)">kik7889</a></p>
+</div>
     <nav class="foot-links" aria-label="안내 페이지">
       <a href="crab-special.html">대게</a>
       <a href="yellowtail.html">대방어</a>
@@ -874,6 +1109,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
   <a href="tel:0542420080">전화</a>
   <a href="https://m.place.naver.com/restaurant/37725868/booking" target="_blank" rel="noopener noreferrer">네이버 예약</a>
   <a href="https://map.naver.com/p/search/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer">오시는 길</a>
+  <a href="#sns">SNS</a>
 </nav>
 
 <script>
@@ -913,6 +1149,112 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 </script>
 <script>
 (function(){
+  var vids = document.querySelectorAll('video[data-src]');
+  if(!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c = navigator.connection || {};
+  var slow = c.saveData === true || /(^|-)2g$|(^|-)3g$/.test(c.effectiveType || '');
+  if(reduce || slow) return; /* 줄인 동작/저속망은 포스터만 */
+  function load(v){
+    if(!v.getAttribute('src')){ v.setAttribute('src', v.getAttribute('data-src')); }
+    var p = v.play();
+    if(p && p.catch){ p.catch(function(){}); }
+  }
+  function stop(v){ if(!v.paused){ v.pause(); } }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ load(e.target); } else { stop(e.target); } });
+    }, {rootMargin:'200px'});
+    for(var i=0;i<vids.length;i++){ io.observe(vids[i]); }
+  } else {
+    for(var j=0;j<vids.length;j++){ load(vids[j]); }
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ for(var k=0;k<vids.length;k++){ stop(vids[k]); } }
+  });
+})();
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 클릭 재생 */
+  var items = document.querySelectorAll('[data-video]');
+  for(var i=0;i<items.length;i++){
+    (function(item){
+      var btn = item.querySelector('.vbtn');
+      if(!btn) return;
+      btn.addEventListener('click', function(){
+        var v = document.createElement('video');
+        v.src = item.getAttribute('data-video');
+        v.controls = true; v.autoplay = true; v.loop = true; v.playsInline = true; v.muted = false;
+        var img = btn.querySelector('img');
+        if(img){ v.poster = img.currentSrc || img.src; }
+        var label = btn.getAttribute('aria-label');
+        if(label){ v.setAttribute('aria-label', label.replace('재생','')); }
+        btn.replaceWith(v);
+        var p = v.play(); if(p && p.catch){ p.catch(function(){}); }
+      });
+    })(items[i]);
+  }
+  /* 가로 카드 레일 */
+  var tracks = document.querySelectorAll('.rail-track');
+  for(var t=0;t<tracks.length;t++){
+    (function(track){
+      var rail = track.closest('.rail') || track.parentElement;
+      var dotsBox = rail.querySelector('.rail-dots');
+      var btns = rail.querySelectorAll('.rail-btn');
+      function step(){
+        var f = track.firstElementChild;
+        if(!f) return 200;
+        var gap = parseFloat(getComputedStyle(track).columnGap || '14') || 14;
+        return f.getBoundingClientRect().width + gap;
+      }
+      function visible(){ return Math.max(1, Math.round(track.clientWidth / step())); }
+      function pages(){ return Math.max(1, Math.ceil(track.children.length / visible())); }
+      function build(){
+        if(!dotsBox) return;
+        dotsBox.innerHTML = '';
+        for(var p=0;p<pages();p++){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', (p+1) + '번째 화면으로 이동');
+          b.addEventListener('click', function(idx){
+            return function(){ track.scrollTo({left: idx * step() * visible(), behavior: reduce ? 'auto' : 'smooth'}); };
+          }(p));
+          dotsBox.appendChild(b);
+        }
+        paint();
+      }
+      function paint(){
+        if(!dotsBox) return;
+        var cur = Math.min(pages()-1, Math.round(track.scrollLeft / (step() * visible())));
+        var kids = dotsBox.children;
+        for(var k=0;k<kids.length;k++){ kids[k].className = (k===cur ? 'on' : ''); }
+      }
+      for(var b=0;b<btns.length;b++){
+        btns[b].addEventListener('click', function(e){
+          var dir = parseInt(this.getAttribute('data-dir'), 10) || 1;
+          track.scrollBy({left: dir * step() * visible(), behavior: reduce ? 'auto' : 'smooth'});
+        });
+      }
+      track.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End'){
+          e.preventDefault();
+          if(e.key === 'Home'){ track.scrollTo({left:0, behavior: reduce ? 'auto' : 'smooth'}); return; }
+          if(e.key === 'End'){ track.scrollTo({left: track.scrollWidth, behavior: reduce ? 'auto' : 'smooth'}); return; }
+          track.scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * step(), behavior: reduce ? 'auto' : 'smooth'});
+        }
+      });
+      var to;
+      track.addEventListener('scroll', function(){ clearTimeout(to); to = setTimeout(paint, 90); });
+      window.addEventListener('resize', function(){ clearTimeout(to); to = setTimeout(build, 160); });
+      build();
+    })(tracks[t]);
+  }
+})();
+</script>
+<script>
+(function(){
   var root = document.documentElement;
   var items = document.querySelectorAll('[data-reveal]');
   if(!items.length) return;
@@ -926,7 +1268,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
   for(var g=0;g<groups.length;g++){
     var kids = groups[g].querySelectorAll('[data-reveal]');
     for(var k=0;k<kids.length;k++){
-      kids[k].style.setProperty('--rv-delay', (Math.min(k,6)*70) + 'ms');
+      kids[k].style.setProperty('--rv-delay', (Math.min(k,6)*60) + 'ms');
     }
   }
   var io = new IntersectionObserver(function(entries){
