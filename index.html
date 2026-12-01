@@ -801,7 +801,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
         <figure data-reveal>
           <div class="daily-frame vidbox">
             <img class="poster" src="assets/videos/catch-daebangeo-poster.webp" alt="매장 수족관에서 헤엄치는 대방어" width="960" height="540" loading="lazy" decoding="async"/>
-            <video width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/catch-daebangeo.mp4" aria-hidden="true"></video>
+            <video width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/lite/catch-daebangeo.mp4" aria-hidden="true"></video>
             <span class="daily-badge"><i></i>수족관에서</span>
           </div>
           <figcaption><span>FISH</span>수족관에서 움직이는 대방어</figcaption>
@@ -809,7 +809,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
         <figure data-reveal>
           <div class="daily-frame vidbox">
             <img class="poster" src="assets/videos/catch-natural-poster.webp" alt="통에서 막 건져 올린 자연산 생선" width="720" height="404" loading="lazy" decoding="async"/>
-            <video width="720" height="404" muted loop playsinline autoplay preload="none" data-src="assets/videos/catch-natural.mp4" aria-hidden="true"></video>
+            <video width="720" height="404" muted loop playsinline autoplay preload="none" data-src="assets/videos/lite/catch-natural.mp4" aria-hidden="true"></video>
           </div>
           <figcaption><span>NATURAL</span>통에서 막 건져 올린 그날의 자연산</figcaption>
         </figure>
@@ -901,7 +901,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
           <figure class="media-card" data-reveal>
             <div class="frame vidbox">
               <img class="poster" src="assets/videos/menu-assorted-poster.webp" alt="자연산 모둠회 상차림" width="960" height="540" loading="lazy" decoding="async"/>
-              <video width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/menu-assorted.mp4" aria-hidden="true"></video>
+              <video width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/lite/menu-assorted.mp4" aria-hidden="true"></video>
             </div>
             <h3>자연산 모둠회 상차림</h3>
             <p>그날 들어온 생선으로 차리는 모둠회 한 상입니다.</p>
@@ -1016,7 +1016,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     <figure>
       <div class="vidbox night-video">
         <img class="poster" src="assets/videos/yeongildae-night-poster.webp" alt="영일대해수욕장 야경" width="1280" height="720" loading="lazy" decoding="async"/>
-        <video width="1280" height="720" muted loop playsinline autoplay preload="none" data-src="assets/videos/yeongildae-night.mp4" aria-hidden="true"></video>
+        <video width="1280" height="720" muted loop playsinline autoplay preload="none" data-src="assets/videos/lite/yeongildae-night.mp4" aria-hidden="true"></video>
       </div>
     </figure>
     <div class="night-copy" data-reveal>
@@ -1091,7 +1091,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
         <figure class="p-card" data-reveal>
           <div class="p-photo vidbox">
             <img class="poster" src="assets/videos/rose-garden-poster.webp" alt="영일대 장미공원" width="960" height="540" loading="lazy" decoding="async"/>
-            <video width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/rose-garden.mp4" aria-hidden="true"></video>
+            <video width="960" height="540" muted loop playsinline autoplay preload="none" data-src="assets/videos/lite/rose-garden.mp4" aria-hidden="true"></video>
           </div>
           <div class="p-body"><small>ROSE GARDEN</small><h3>영일대 장미공원</h3><p>영일대해수욕장 바로 옆에 있는 장미공원입니다.</p></div>
         </figure>
@@ -1468,7 +1468,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
   if(!v) return;
   var started = false;
   function play(){
-    if(!v.getAttribute('src')) { v.setAttribute('src','hero-clip.mp4'); }
+    if(!v.getAttribute('src')) { v.setAttribute('src','assets/videos/lite/hero-clip.mp4'); }
     v.muted = true;
     var p = v.play();
     if(p && p.catch){ p.catch(function(){ v.setAttribute('controls','controls'); }); }
