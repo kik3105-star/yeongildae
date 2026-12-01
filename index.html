@@ -609,6 +609,106 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 .dir-foot{margin-top:16px;font-size:12px;line-height:1.85;color:var(--muted)}
 .dir-foot b{color:#e6ded2;font-weight:600}
 @media (max-width:700px){.dir-grid{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- storybook (책자식 브랜드 스토리) ---------- */
+.storybook{position:relative;background:
+  radial-gradient(80% 110% at 12% 0%,rgba(192,138,78,.13) 0%,rgba(192,138,78,0) 58%),
+  linear-gradient(180deg,#13100d 0%,#0e0c0b 100%);
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.sb-head{margin-bottom:clamp(24px,3.2vw,38px)}
+.sb-head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 30px}
+.sb-head h2{max-width:16em}
+.sb-lede{max-width:33em;color:var(--muted);font-size:13.5px;line-height:1.95}
+.sb-book{position:relative;background:linear-gradient(152deg,#1e1712 0%,#100d0b 62%);border:1px solid rgba(240,203,146,.32);padding:clamp(7px,.9vw,11px);box-shadow:0 46px 90px -46px rgba(0,0,0,.98),inset 0 0 0 1px rgba(0,0,0,.4)}
+.sb-book:focus-visible{outline:2px solid rgba(240,203,146,.6);outline-offset:4px}
+.sb-viewport{overflow:hidden;background:#eadfc9;border:1px solid rgba(64,44,22,.22)}
+.sb-track{display:flex;align-items:stretch;transition:transform .62s cubic-bezier(.32,.72,.2,1);will-change:transform}
+.sb-page{position:relative;flex:0 0 100%;display:grid;grid-template-columns:1.02fr .98fr;min-height:clamp(410px,38vw,480px);color:var(--paper-ink);background:
+  radial-gradient(115% 85% at 90% 0%,rgba(255,255,255,.72) 0%,rgba(255,255,255,0) 56%),
+  linear-gradient(168deg,#f9f2e6 0%,#f2e8d7 58%,#e9dcc4 100%)}
+.sb-page::after{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(90deg,rgba(64,44,22,.14),rgba(64,44,22,0));pointer-events:none;z-index:2}
+.sb-photo{position:relative;margin:0;overflow:hidden;background:#d9cab0;min-height:100%}
+.sb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.sb-photo figcaption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:30px 16px 12px;font-size:10.5px;letter-spacing:.03em;color:#f4ebdc;background:linear-gradient(0deg,rgba(10,8,6,.8) 0%,rgba(10,8,6,0) 100%)}
+.sb-photo-tag{position:absolute;left:14px;top:13px;z-index:3;font-size:9px;font-weight:700;letter-spacing:.26em;color:#f7f0e4;background:rgba(14,12,10,.52);border:1px solid rgba(242,236,226,.3);border-radius:999px;padding:5px 10px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sb-body{position:relative;display:grid;grid-template-rows:1fr auto;padding:clamp(22px,3.1vw,40px) clamp(20px,3vw,42px) clamp(18px,2.6vw,32px);border-left:1px solid rgba(64,44,22,.14)}
+.sb-text{align-self:center;min-width:0}
+.sb-chapter{display:flex;align-items:center;gap:10px;font-size:9.5px;font-weight:700;letter-spacing:.26em;color:#8a5a1e;margin-bottom:13px}
+.sb-chapter::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(138,90,30,.45),rgba(138,90,30,.04))}
+.sb-chapter b{font-family:var(--serif);font-size:12px;letter-spacing:.04em;color:#6d4512}
+.sb-body h3{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);line-height:1.46;font-weight:600;letter-spacing:-.03em;color:#1f160d;margin-bottom:14px}
+.sb-copy{font-size:13.5px;line-height:2.02;color:#4c3c29}
+.sb-copy + .sb-copy{margin-top:8px}
+.sb-copy a{color:#6d4512;font-weight:600;border-bottom:1px solid rgba(138,90,30,.5)}
+.sb-copy a:hover{color:#8a5a1e;border-color:#8a5a1e}
+.sb-foot{margin-top:clamp(14px,2.4vw,24px);padding-top:15px;border-top:1px dashed rgba(64,44,22,.28);font-size:11px;line-height:1.8;color:#6d5836;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.sb-foot b{font-weight:700;letter-spacing:.06em;color:#8a5a1e}
+.sb-nav{position:absolute;top:50%;margin-top:-21px;z-index:8;width:42px;height:42px;border-radius:50%;border:1px solid rgba(240,203,146,.45);background:rgba(16,13,11,.9);color:var(--gold);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s,opacity .2s}
+.sb-nav:hover{background:var(--copper);border-color:var(--copper);color:#180f04}
+.sb-nav:disabled{opacity:.26;cursor:default}
+.sb-nav:hover:disabled{background:rgba(16,13,11,.9);color:var(--gold);border-color:rgba(240,203,146,.45)}
+.sb-nav.prev{left:-13px}
+.sb-nav.next{right:-13px}
+.sb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:13px 3px 2px}
+.sb-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.sb-tab{display:inline-flex;align-items:baseline;gap:6px;padding:6px 10px;border:1px solid rgba(242,236,226,.15);border-radius:999px;background:transparent;color:#9f9587;font-size:10.5px;letter-spacing:.02em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.sb-tab b{font-size:9px;font-weight:700;letter-spacing:.12em;color:rgba(240,203,146,.7)}
+.sb-tab:hover{color:#f0e8dc;border-color:rgba(240,203,146,.4)}
+.sb-tab.on{background:rgba(240,203,146,.13);border-color:rgba(240,203,146,.68);color:#f8f1e5}
+.sb-tab.on b{color:var(--gold)}
+.sb-ctrl{display:flex;align-items:center;gap:12px;margin-left:auto}
+.sb-step{width:32px;height:32px;border-radius:50%;border:1px solid rgba(240,203,146,.3);background:transparent;color:var(--gold);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sb-step:hover{background:rgba(240,203,146,.14);border-color:rgba(240,203,146,.65)}
+.sb-step:disabled{opacity:.26;cursor:default}
+.sb-count{font-size:10.5px;letter-spacing:.14em;color:var(--muted);min-width:58px;text-align:center}
+.sb-count b{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--gold);margin-right:3px}
+.sb-progress{position:relative;height:1px;margin:10px 3px 0;background:rgba(242,236,226,.14)}
+.sb-progress i{position:absolute;left:0;top:-1px;height:3px;width:16.666%;background:linear-gradient(90deg,var(--copper),var(--gold));transition:width .6s cubic-bezier(.32,.72,.2,1)}
+.sb-note{margin-top:16px;font-size:11px;line-height:1.85;color:#6f675c}
+@media (max-width:820px){
+  .sb-page{grid-template-columns:1fr;min-height:0}
+  .sb-photo{aspect-ratio:16/10;min-height:0}
+  .sb-body{grid-template-rows:auto auto;border-left:0;border-top:1px solid rgba(64,44,22,.14);padding:20px 20px 18px}
+  .sb-text{align-self:start}
+  .sb-page::after{display:none}
+  .sb-foot{margin-top:20px}
+  .sb-nav{display:none}
+  .sb-tab span{display:none}
+  .sb-tab{padding:7px 11px}
+  .sb-bar{padding-top:11px}
+}
+@media (max-width:560px){
+  .sb-head h2{font-size:26px}
+  .sb-viewport{border-left:0;border-right:0}
+  .sb-book{padding:7px}
+  .sb-body h3{font-size:20px}
+  .sb-copy{font-size:12.5px;line-height:1.95}
+  .sb-tabs{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.sb-track,.sb-progress i{transition:none}}
+
+/* ---------- pohang route (방문자 동선) ---------- */
+.route{background:linear-gradient(180deg,#0e0c0b 0%,#121010 100%);border-top:1px solid var(--line-soft)}
+.rt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(11px,1.4vw,17px);list-style:none}
+.rt-card{position:relative;display:flex;flex-direction:column;padding:clamp(17px,2.1vw,24px);border:1px solid rgba(240,203,146,.22);background:linear-gradient(168deg,rgba(192,138,78,.08) 0%,rgba(192,138,78,0) 58%),#12100e;transition:border-color .25s}
+.rt-card:hover{border-color:rgba(240,203,146,.55)}
+.rt-mode{display:inline-flex;align-items:center;gap:7px;font-size:9.5px;font-weight:700;letter-spacing:.24em;color:var(--gold)}
+.rt-mode::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(240,203,146,.8)}
+.rt-time{display:flex;align-items:baseline;gap:3px;font-family:var(--serif);font-size:clamp(30px,3.3vw,38px);font-weight:600;line-height:1.12;letter-spacing:-.03em;color:#f8efe0;margin:9px 0 3px}
+.rt-time span{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--gold)}
+.rt-card h3{font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:-.02em;color:#eee6d9;margin-bottom:4px}
+.rt-sub{font-size:11px;line-height:1.7;color:#8f8678}
+.rt-near{grid-column:span 2;justify-content:center;background:linear-gradient(132deg,rgba(192,138,78,.24) 0%,rgba(192,138,78,.05) 58%,rgba(192,138,78,0) 100%),#14100d;border-color:rgba(240,203,146,.5)}
+.rt-near .rt-time{font-size:clamp(36px,4.3vw,50px)}
+.rt-near h3{font-size:19px}
+.rt-near .rt-sub{font-size:12.5px;color:#a89e8f}
+.rt-map{margin-top:14px;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.02em;color:#180f04;background:var(--copper);padding:8px 14px;border-radius:3px}
+.rt-map:hover{background:var(--copper-soft)}
+.rt-foot{margin-top:clamp(18px,2.4vw,26px);padding-top:16px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.rt-note{font-size:11px;line-height:1.8;color:#7c7467;max-width:54em}
+.rt-note b{color:#b3a896;font-weight:600}
+@media (max-width:900px){.rt-grid{grid-template-columns:repeat(2,1fr)}.rt-near{grid-column:span 2}}
+@media (max-width:520px){.rt-grid{grid-template-columns:1fr}.rt-near{grid-column:span 1}.rt-near .rt-time{font-size:38px}.rt-card{padding:15px 16px}.rt-time{margin:6px 0 2px}}
 </style>
 </head>
 <body id="top">
@@ -763,7 +863,136 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
           <p class="tip-label">알아두시면 좋은 것</p>
           <p>물회 육수를 소면에 미리 부어 두면 소면이 얼어버립니다. 소면은 먹기 직전에 넣으시면 됩니다.</p>
         </div>
+        <p style="margin-top:22px"><a class="sec-link" href="#storybook">책자로 넘겨 보는 여섯 장 →</a></p>
       </div>
+    </div>
+  </section>
+
+  <section class="storybook" id="storybook" aria-label="영일대횟집 브랜드 스토리북, 두호항에서 시작된 여섯 장">
+    <div class="wrap">
+      <div class="sb-head" data-reveal>
+        <p class="label">STORYBOOK</p>
+        <div class="sb-head-row">
+          <h2>두호항에서 시작된<br>여섯 장</h2>
+          <p class="sb-lede">책장을 넘기듯, 영일대횟집의 하루를 01장부터 06장까지 담았습니다. 새벽 두호항에서 시작해 바다 앞 식탁과 수조, 식사가 끝난 뒤의 포항까지 이어집니다.</p>
+        </div>
+      </div>
+      <div class="sb-book" id="storybookBook" tabindex="0" role="region" aria-roledescription="책자" aria-label="영일대횟집 이야기 책자 — 좌우 화살표로 장을 넘길 수 있습니다" data-reveal>
+        <div class="sb-viewport">
+          <div class="sb-track" id="storybookTrack">
+            <article class="sb-page is-active" id="sb-p1" aria-roledescription="장" aria-label="1장, 6장 중 1장 — 건너편 두호항에서 시작되는 하루">
+              <figure class="sb-photo">
+                <span class="sb-photo-tag">01 · HARBOR</span>
+                <img src="sb-harbor-dawn-1100.webp" srcset="sb-harbor-dawn-480.webp 480w, sb-harbor-dawn-760.webp 760w, sb-harbor-dawn-1100.webp 1100w, sb-harbor-dawn.webp 1536w" sizes="(max-width:820px) 94vw, (max-width:1180px) 46vw, 540px" alt="새벽 두호항에 정박한 어선과 잔잔한 바다" width="1536" height="1024" loading="lazy" decoding="async"/>
+                <figcaption>두호항 새벽 바다 · 분위기 컷</figcaption>
+              </figure>
+              <div class="sb-body">
+                <div class="sb-text"><p class="sb-chapter">CHAPTER <b>01</b> PROLOGUE</p>
+                <h3>건너편 두호항에서 시작되는 하루</h3>
+                <p class="sb-copy">영일대횟집의 하루는 가게 건너편 두호항에서 시작됩니다. 어부가 잡아 올린 자연산 활어가 그날 수조로 들어오고, 그 생선이 그날의 상차림이 됩니다.</p>
+                <p class="sb-copy">회는 맞은편 두호어촌계 어부에게 그날 받은 생선으로 뜨고, 물회와 매운탕까지 한 상에 담아냅니다. 그날 들어온 자연산이라 어종과 양은 날마다 달라집니다.</p>
+                </div>
+                <p class="sb-foot"><b>두호항</b><span>가게 바로 건너편 · 도보 1분</span></p>
+              </div>
+            </article>
+            <article class="sb-page" id="sb-p2" aria-roledescription="장" aria-label="2장, 6장 중 2장 — 2020년, 신대구횟집에서 영일대횟집까지" aria-hidden="true" inert>
+              <figure class="sb-photo">
+                <span class="sb-photo-tag">02 · SINCE 2020</span>
+                <img src="store-front.webp" srcset="store-front-480.webp 480w, store-front-760.webp 760w, store-front.webp 1012w" sizes="(max-width:820px) 94vw, (max-width:1180px) 46vw, 540px" alt="영일대횟집 매장 외관" width="1012" height="759" loading="lazy" decoding="async"/>
+                <figcaption>해안로 227-1, 영일대횟집 매장 외관</figcaption>
+              </figure>
+              <div class="sb-body">
+                <div class="sb-text"><p class="sb-chapter">CHAPTER <b>02</b> SINCE 2020</p>
+                <h3>2020년, ‘신대구횟집’에서<br>‘영일대횟집’까지</h3>
+                <p class="sb-copy">2020년, 코로나 무렵에 처음 문을 열었습니다. 그때 간판은 ‘신대구횟집’이었습니다.</p>
+                <p class="sb-copy">손님 한 분 한 분을 맞으며 자리를 잡아 갔고, 지금은 영일대해수욕장 앞 해안로 227-1에서 ‘영일대횟집’으로 문을 열고 있습니다. 간판은 바뀌었지만 그날 들어온 생선으로 한 상 가득 차리는 방식은 그대로입니다.</p>
+                </div>
+                <p class="sb-foot"><b>해안로 227-1</b><span>2020년부터 지금까지</span></p>
+              </div>
+            </article>
+            <article class="sb-page" id="sb-p3" aria-roledescription="장" aria-label="3장, 6장 중 3장 — 사방이 통창인 바다 앞 식탁" aria-hidden="true" inert>
+              <figure class="sb-photo">
+                <span class="sb-photo-tag">03 · OCEAN VIEW</span>
+                <img src="store-oceanview.webp" srcset="store-oceanview-360.webp 360w, store-oceanview-480.webp 480w, store-oceanview-760.webp 760w, store-oceanview-1100.webp 1100w" sizes="(max-width:820px) 94vw, (max-width:1180px) 46vw, 540px" alt="영일대횟집 앞 영일대해수욕장 바다 전경" width="1400" height="1044" loading="lazy" decoding="async"/>
+                <figcaption>가게 앞 영일대해수욕장</figcaption>
+              </figure>
+              <div class="sb-body">
+                <div class="sb-text"><p class="sb-chapter">CHAPTER <b>03</b> OCEAN VIEW</p>
+                <h3>사방이 통창인<br>바다 앞 식탁</h3>
+                <p class="sb-copy">매장 사방이 통유리창으로 트여 있습니다. 홀 15테이블과 2층 단체석, 프라이빗 룸까지 어느 자리에 앉아도 영일대해수욕장 바다가 한눈에 들어옵니다.</p>
+                <p class="sb-copy">6~12인 프라이빗 룸과 최대 60명 단체석이 있어 가족식사, 기념일, 송년회처럼 여러 명이 오는 자리도 미리 자리를 잡아 둘 수 있습니다.</p>
+                </div>
+                <p class="sb-foot"><b>전 좌석 오션뷰</b><span>홀 15테이블 · 룸 6~12명 · 단체석 60명</span></p>
+              </div>
+            </article>
+            <article class="sb-page" id="sb-p4" aria-roledescription="장" aria-label="4장, 6장 중 4장 — 수조의 기준, 자연산 활어와 겨울 대방어, 대게" aria-hidden="true" inert>
+              <figure class="sb-photo">
+                <span class="sb-photo-tag">04 · THE TANK</span>
+                <img src="menu-daebangeo.webp" srcset="menu-daebangeo-360.webp 360w, menu-daebangeo-480.webp 480w, menu-daebangeo-760.webp 760w, menu-daebangeo.webp 1200w" sizes="(max-width:820px) 94vw, (max-width:1180px) 46vw, 540px" alt="겨울 대방어회 한 접시" width="1200" height="934" loading="lazy" decoding="async"/>
+                <figcaption>겨울 대방어회 한 접시</figcaption>
+              </figure>
+              <div class="sb-body">
+                <div class="sb-text"><p class="sb-chapter">CHAPTER <b>04</b> THE TANK</p>
+                <h3>수조의 기준<br>자연산 활어 · 겨울 대방어 · 대게</h3>
+                <p class="sb-copy">수조에는 그날 들어온 자연산 활어와 대게가 들어옵니다. 모둠회는 소(2인)·중(3인)·대로 나뉘고, 대게는 자연산회·해산물모둠·모둠회·대게·물회·매운탕을 한 상에 차리는 스페셜 코스로 냅니다.</p>
+                <p class="sb-copy">겨울이면 기름진 대방어가 주인공입니다. 대방어회는 소(2인) 110,000원·중(3인) 160,000원·대(4인) 210,000원으로 냅니다. 계절 메뉴와 시세 메뉴는 방문 전에 확인해 주세요.</p>
+                </div>
+                <p class="sb-foot"><b>겨울 대방어</b><span>2인 110,000 · 3인 160,000 · 4인 210,000원</span></p>
+              </div>
+            </article>
+            <article class="sb-page" id="sb-p5" aria-roledescription="장" aria-label="5장, 6장 중 5장 — 맛있게 드시는 순서" aria-hidden="true" inert>
+              <figure class="sb-photo">
+                <span class="sb-photo-tag">05 · HOW TO ENJOY</span>
+                <img src="catch-flower-plate.webp" srcset="catch-flower-plate-480.webp 480w, catch-flower-plate-760.webp 760w, catch-flower-plate.webp 960w" sizes="(max-width:820px) 94vw, (max-width:1180px) 46vw, 540px" alt="꽃잎처럼 펼쳐 낸 자연산 회 한 접시" width="960" height="540" loading="lazy" decoding="async"/>
+                <figcaption>그날 들어온 자연산 회</figcaption>
+              </figure>
+              <div class="sb-body">
+                <div class="sb-text"><p class="sb-chapter">CHAPTER <b>05</b> HOW TO ENJOY</p>
+                <h3>맛있게 드시는 순서</h3>
+                <p class="sb-copy">첫 점은 쌈장이나 과한 양념 없이, 회 본연의 식감과 단맛으로 시작하시길 권합니다. 그날 들어온 생선의 결이 가장 잘 느껴지는 한 점입니다.</p>
+                <p class="sb-copy">대방어 뱃살은 백김치와 김에 올려 드시면 기름진 맛이 산뜻하게 정리됩니다. 마무리는 얼큰한 매운탕과 게딱지 비빔밥으로 이어 가시면 됩니다.</p>
+                </div>
+                <p class="sb-foot"><b>첫 점 → 뱃살 → 매운탕</b><span>양념은 뒤로, 생선은 앞으로</span></p>
+              </div>
+            </article>
+            <article class="sb-page" id="sb-p6" aria-roledescription="장" aria-label="6장, 6장 중 6장 — 식사가 끝난 뒤, 포항의 기억" aria-hidden="true" inert>
+              <figure class="sb-photo">
+                <span class="sb-photo-tag">06 · AFTER THE MEAL</span>
+                <img src="landmark-yeongildae-night.webp" srcset="landmark-yeongildae-night-360.webp 360w, landmark-yeongildae-night-480.webp 480w, landmark-yeongildae-night-760.webp 760w, landmark-yeongildae-night.webp 1024w" sizes="(max-width:820px) 94vw, (max-width:1180px) 46vw, 540px" alt="밤의 영일대해수욕장 해상누각" width="1024" height="768" loading="lazy" decoding="async"/>
+                <figcaption>영일대해수욕장 야경</figcaption>
+              </figure>
+              <div class="sb-body">
+                <div class="sb-text"><p class="sb-chapter">CHAPTER <b>06</b> AFTER THE MEAL</p>
+                <h3>식사가 끝난 뒤,<br>포항의 기억</h3>
+                <p class="sb-copy">창밖 바다를 보며 나눈 한 끼가 영일대 여행과 소중한 모임의 좋은 기억으로 남기를 바랍니다. 영일대해수욕장 산책길은 가게 바로 앞에서 이어집니다.</p>
+                <p class="sb-copy">가까이에 환호공원 스페이스워크와 포항 해상스카이워크, 죽도시장이 있습니다. 식사 뒤 동선은 <a href="#route">포항에서 오시는 길</a>에서 거리와 시간으로 확인하실 수 있습니다.</p>
+                </div>
+                <p class="sb-foot"><b>영일대해수욕장</b><span>가게 바로 앞 · 도보 1분</span></p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <button class="sb-nav prev" type="button" data-sb="-1" aria-label="이전 장" disabled>‹</button>
+        <button class="sb-nav next" type="button" data-sb="1" aria-label="다음 장">›</button>
+        <div class="sb-bar">
+          <div class="sb-tabs" role="group" aria-label="장 바로가기">
+            <button class="sb-tab on" type="button" data-go="0" aria-controls="sb-p1" aria-current="true"><b>01</b><span>두호항</span></button>
+            <button class="sb-tab" type="button" data-go="1" aria-controls="sb-p2"><b>02</b><span>2020</span></button>
+            <button class="sb-tab" type="button" data-go="2" aria-controls="sb-p3"><b>03</b><span>오션뷰</span></button>
+            <button class="sb-tab" type="button" data-go="3" aria-controls="sb-p4"><b>04</b><span>수조</span></button>
+            <button class="sb-tab" type="button" data-go="4" aria-controls="sb-p5"><b>05</b><span>먹는 순서</span></button>
+            <button class="sb-tab" type="button" data-go="5" aria-controls="sb-p6"><b>06</b><span>포항</span></button>
+          </div>
+          <div class="sb-ctrl">
+            <button class="sb-step" type="button" data-sb="-1" aria-label="이전 장" disabled>‹</button>
+            <p class="sb-count" aria-live="polite"><b>01</b> / 06</p>
+            <button class="sb-step" type="button" data-sb="1" aria-label="다음 장">›</button>
+          </div>
+        </div>
+        <div class="sb-progress" aria-hidden="true"><i></i></div>
+      </div>
+      <noscript><style>.sb-track{display:block;transform:none!important}.sb-page{grid-template-columns:1fr}.sb-photo{min-height:300px;height:300px}.sb-nav,.sb-bar,.sb-progress{display:none}</style></noscript>
+      <p class="sb-note">01장 사진은 두호항 새벽 바다의 분위기를 담은 연출 컷이고, 02~05장은 실제 매장에서 촬영한 사진입니다. 06장은 영일대해수욕장 야경 사진으로, 명소 사진의 출처는 페이지 하단에 밝혀 두었습니다.</p>
     </div>
   </section>
 
@@ -1304,6 +1533,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
               </div>
             </div>
             <p class="dir-foot">가게 앞 주차는 약 4대 규모입니다. 가족모임·단체모임처럼 여러 대의 차량으로 오시는 경우 맞은편 두무치 공영주차장을 권합니다. 죽도시장과 영일대해수욕장을 함께 둘러보는 포항 여행 동선에서도 방문하기 좋습니다.</p>
+            <p style="margin-top:10px"><a class="sec-link" href="#route">포항 주요 지점에서 오는 거리·시간 한눈에 보기 →</a></p>
           </div>
           <div class="sns-list" style="margin-top:22px">
             <a href="https://blog.naver.com/kik3105" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M15.3 4.5V8H19"/><path d="M8 12h8M8 15.5h5.5"/></svg><span>블로그</span></a>
@@ -1320,6 +1550,68 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
           <a class="btn ghost" href="tel:0542420080">전화 문의 054-242-0080</a>
           <a class="btn ghost" href="https://map.naver.com/p/search/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer">네이버 지도로 길찾기</a>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="route" id="route" aria-label="포항 주요 지점에서 영일대횟집까지 거리와 시간">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal>
+          <p class="label">POHANG ROUTE</p>
+          <h2>포항에서 오시는 길, 한눈에</h2>
+          <p class="lede">영일대해수욕장은 걸어서 1분, 스페이스워크는 도보 17분. 면회·라운딩·관광 일정을 짜실 때 참고하실 수 있도록, TMAP·카카오맵으로 실제 잰 거리와 시간을 모았습니다.</p>
+        </div>
+        <a class="sec-link" href="https://map.naver.com/p/search/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer">네이버 지도로 길찾기 ↗</a>
+      </div>
+      <ul class="rt-grid" data-reveal-group>
+        <li class="rt-card rt-near" data-reveal>
+          <p class="rt-mode">도보</p>
+          <p class="rt-time">1<span>분</span></p>
+          <h3>영일대해수욕장</h3>
+          <p class="rt-sub">가게 바로 앞 · 해변까지 걸어서 1분 · 해상누각과 산책로가 이어집니다.</p>
+          <a class="rt-map" href="https://m.place.naver.com/restaurant/37725868/home?entry=pll" target="_blank" rel="noopener noreferrer">매장 위치 지도로 보기</a>
+        </li>
+        <li class="rt-card" data-reveal>
+          <p class="rt-mode">도보</p>
+          <p class="rt-time">17<span>분</span></p>
+          <h3>환호공원 · 스페이스워크</h3>
+          <p class="rt-sub">0.9km · 차량 3~5분 · 노을과 야경 코스</p>
+        </li>
+        <li class="rt-card" data-reveal>
+          <p class="rt-mode">차량</p>
+          <p class="rt-time">9<span>분</span></p>
+          <h3>포항 해상스카이워크</h3>
+          <p class="rt-sub">3.6km · 바다 위를 걷는 전망대</p>
+        </li>
+        <li class="rt-card" data-reveal>
+          <p class="rt-mode">차량</p>
+          <p class="rt-time">14<span>분</span></p>
+          <h3>죽도시장</h3>
+          <p class="rt-sub">4.0km · 수산물과 먹거리 전통시장</p>
+        </li>
+        <li class="rt-card" data-reveal>
+          <p class="rt-mode">차량</p>
+          <p class="rt-time">18<span>분</span></p>
+          <h3>포항역 (KTX)</h3>
+          <p class="rt-sub">7.9km · 기차로 오시는 경우</p>
+        </li>
+        <li class="rt-card" data-reveal>
+          <p class="rt-mode">차량</p>
+          <p class="rt-time">35<span>분</span></p>
+          <h3>오션힐스 포항CC</h3>
+          <p class="rt-sub">27.8km · 라운딩 후 식사 동선</p>
+        </li>
+        <li class="rt-card" data-reveal>
+          <p class="rt-mode">차량</p>
+          <p class="rt-time">38<span>분</span></p>
+          <h3>해병대 교육훈련단</h3>
+          <p class="rt-sub">16.0km · 입소식·수료식 면회 동선</p>
+        </li>
+      </ul>
+      <div class="rt-foot">
+        <p class="rt-note">2026년 11월 말 TMAP·카카오맵 기준입니다. 출발 지점과 교통 상황에 따라 달라질 수 있고, 단체로 오실 때는 도착 시간을 미리 알려 주시면 준비에 도움이 됩니다.</p>
+        <a class="sec-link" href="tel:0542420080">전화 문의 054-242-0080</a>
       </div>
     </div>
   </section>
@@ -1640,6 +1932,79 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     }
   }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
   for(var j=0;j<items.length;j++){ io.observe(items[j]); }
+})();
+</script>
+<script>
+/* 스토리북(책자) — 넘기기 · 탭 이동 · 키보드 · 스와이프 */
+(function(){
+  var book = document.getElementById('storybookBook');
+  if(!book) return;
+  var track = document.getElementById('storybookTrack');
+  if(!track) return;
+  var pages = [].slice.call(track.children);
+  var tabs = [].slice.call(book.querySelectorAll('[data-go]'));
+  var steps = [].slice.call(book.querySelectorAll('[data-sb]'));
+  var count = book.querySelector('.sb-count b');
+  var bar = book.querySelector('.sb-progress i');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0;
+  if(!pages.length) return;
+  function go(n){
+    if(n < 0) n = 0;
+    if(n > pages.length - 1) n = pages.length - 1;
+    cur = n;
+    track.style.transform = 'translate3d(' + (-100 * n) + '%,0,0)';
+    for(var i=0;i<pages.length;i++){
+      var on = (i === cur);
+      if(on){
+        pages[i].classList.add('is-active');
+        pages[i].removeAttribute('aria-hidden');
+        pages[i].removeAttribute('inert');
+      } else {
+        pages[i].classList.remove('is-active');
+        pages[i].setAttribute('aria-hidden','true');
+        pages[i].setAttribute('inert','');
+      }
+    }
+    for(var t=0;t<tabs.length;t++){
+      var isOn = (parseInt(tabs[t].getAttribute('data-go'),10) === cur);
+      tabs[t].classList.toggle('on', isOn);
+      if(isOn){ tabs[t].setAttribute('aria-current','true'); } else { tabs[t].removeAttribute('aria-current'); }
+    }
+    for(var s=0;s<steps.length;s++){
+      var dir = parseInt(steps[s].getAttribute('data-sb'),10) || 0;
+      if(dir < 0){ steps[s].disabled = (cur === 0); }
+      if(dir > 0){ steps[s].disabled = (cur === pages.length - 1); }
+    }
+    if(count){ count.textContent = ('0' + (cur + 1)).slice(-2); }
+    if(bar){ bar.style.width = ((cur + 1) / pages.length * 100) + '%'; }
+  }
+  book.addEventListener('click', function(e){
+    var goBtn = e.target.closest('[data-go]');
+    if(goBtn){ go(parseInt(goBtn.getAttribute('data-go'),10)); return; }
+    var stepBtn = e.target.closest('[data-sb]');
+    if(stepBtn){ go(cur + (parseInt(stepBtn.getAttribute('data-sb'),10) || 0)); }
+  });
+  book.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight'){ e.preventDefault(); go(cur + 1); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
+    else if(e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if(e.key === 'End'){ e.preventDefault(); go(pages.length - 1); }
+  });
+  var sx = null, sy = null;
+  track.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive:true});
+  track.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    sx = null; sy = null;
+    if(Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4){ go(cur + (dx < 0 ? 1 : -1)); }
+  }, {passive:true});
+  if(reduce){ track.style.transition = 'none'; }
+  go(0);
 })();
 </script>
 <script>
