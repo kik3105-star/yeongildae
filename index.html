@@ -33,6 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://xn--vk1bj47ar6aj6djsz.kr/og-cover.jpg">
 <link href="https://xn--vk1bj47ar6aj6djsz.kr/" rel="canonical"/>
+<link rel="alternate" type="application/rss+xml" title="영일대횟집 포항점 RSS" href="https://xn--vk1bj47ar6aj6djsz.kr/rss.xml"/>
 <link rel="preload" as="image" href="hero-clip-poster.webp" fetchpriority="high">
 <link rel="preload" as="image" href="logo-mark-white.png" fetchpriority="high">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -525,6 +526,15 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 .foot-credit{padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#6d655b;font-size:11px;line-height:1.8}
 .foot-credit a{color:#a99f90}
 @media (max-width:620px){.foot-info{text-align:left}}
+/* ---------- breadcrumb (현재 위치) ---------- */
+.breadcrumb{padding:0 0 20px}
+.breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:0;padding:0;list-style:none;font-size:11.5px;line-height:1.7;color:#8d8578}
+.breadcrumb li{display:flex;align-items:center;max-width:100%;min-width:0}
+.breadcrumb li+li::before{content:"›";margin-right:8px;color:#575046;font-size:11px}
+.breadcrumb a{color:#a99f90;text-decoration:none;border-bottom:1px solid transparent}
+.breadcrumb a:hover,.breadcrumb a:focus-visible{color:#fff;border-bottom-color:#575046}
+.breadcrumb [aria-current="page"]{color:#cdc3b5;overflow-wrap:anywhere}
+@media (max-width:620px){.breadcrumb{padding-bottom:16px}.breadcrumb ol{font-size:11px}}
 
 /* ---------- fixed bar ---------- */
 .fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;height:62px;display:grid;grid-template-columns:1fr 1.35fr 1fr .8fr;background:rgba(12,10,9,.96);border-top:1px solid #2a251f;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -1715,6 +1725,12 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 
 <footer>
   <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="/">영일대횟집</a></li>
+        <li aria-current="page">포항 현지인 횟집</li>
+      </ol>
+    </nav>
     <div class="foot-top">
       <div class="foot-brand">
         <strong>영일대횟집</strong>
