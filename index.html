@@ -1467,23 +1467,31 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
   var btn = document.getElementById('heroPlay');
   if(!v) return;
   var started = false;
+  if(btn){ btn.hidden = true; } /* 자동 재생이 기본: 실패하면 버튼을 다시 보여 준다 */
   function play(){
     if(!v.getAttribute('src')) { v.setAttribute('src','assets/videos/lite/hero-clip.mp4'); }
     v.muted = true;
+    v.setAttribute('preload','auto');
     var p = v.play();
-    if(p && p.catch){ p.catch(function(){ v.setAttribute('controls','controls'); }); }
-    started = true;
-    if(btn){ btn.hidden = true; }
+    if(p && p.then){
+      p.then(function(){ started = true; if(btn){ btn.hidden = true; } })
+       .catch(function(){ started = false; if(btn){ btn.hidden = false; } });
+    } else {
+      started = true;
+    }
   }
   function toggle(){
     if(!started){ play(); return; }
     if(v.paused){ v.play().catch(function(){}); } else { v.pause(); }
   }
-  /* 영상은 사용자가 누를 때만 받는다(초기 로딩·데이터 절약) */
   if(btn){ btn.addEventListener('click', function(e){ e.preventDefault(); play(); }); }
+  /* 첫 화면 글자가 먼저 그려진 뒤 영상을 받아 자동 재생한다(대표 영상이 첫인상) */
+  if(document.readyState === 'complete'){ setTimeout(play, 200); }
+  else { window.addEventListener('load', function(){ setTimeout(play, 200); }); }
   v.addEventListener('click', toggle);
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){ if(started) v.pause(); }
+    else { if(started) v.play().catch(function(){}); }
   });
 })();
 </script>
