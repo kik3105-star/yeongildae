@@ -58,6 +58,24 @@ export default async function handler(req, res) {
   const now = new Date();
   const today = kstDate(now);
 
+  // (임시) 검증용 테스트 기록 초기화 — 확인 후 제거
+  if (new URL(req.url, 'https://x').searchParams.get('reset') === '1') {
+    const list = await fetch(`${base}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([['KEYS', `${P}:*`]]),
+    }).then((r) => r.json());
+    const keys = (Array.isArray(list) && list[0] && list[0].result) || [];
+    if (keys.length) {
+      await fetch(`${base}/pipeline`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify([['DEL', ...keys]]),
+      });
+    }
+    return res.status(200).json({ ok: true, deleted: keys });
+  }
+
   const cmds = [
     ['HGETALL', `${P}:total`],
     ['HGETALL', `${P}:day:${today}`],
