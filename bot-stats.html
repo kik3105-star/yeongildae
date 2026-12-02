@@ -130,6 +130,10 @@
     bytespider:'바이트댄스', yandex:'얀덱스', ccbot:'커먼크롤 CCBot', etc:'기타 봇'
   };
   function label(k){ return P_LABEL[k] || k; }
+  function pathLabel(p){
+    if(!p || p === '/') return '홈 (/)';
+    return p.replace(/^\.?\//,'');
+  }
   function num(n){ return (n==null?0:n).toLocaleString('ko-KR'); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
 
@@ -190,7 +194,15 @@
       return '<div class="col"><em>'+x.n+'</em><i style="height:'+Math.max(2,h)+'px"></i><b>'+md+'</b></div>';
     }).join('');
 
-    bars(document.getElementById('paths'), d.paths.map(function(p){ return {k:p.k, n:p.n}; }));
+    var pathPairs = d.paths.map(function(p){ return {k:p.k, n:p.n}; });
+    var pmax = Math.max.apply(null, pathPairs.map(function(p){ return p.n; }).concat([1]));
+    document.getElementById('paths').innerHTML = pathPairs.length ? pathPairs.map(function(p){
+      return '<div class="row">'+
+        '<div class="name" title="'+esc(p.k)+'">'+esc(pathLabel(p.k))+'</div>'+
+        '<div class="bar"><i style="width:'+Math.max(2, Math.round(p.n/pmax*100))+'%"></i></div>'+
+        '<div class="val">'+num(p.n)+'</div>'+
+        '</div>';
+    }).join('') : '<div class="empty">아직 기록이 없습니다.</div>';
 
     var recent = document.getElementById('recent');
     if(d.recent.length){
