@@ -53,6 +53,12 @@
   .trend .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
   .trend .col i{display:block;width:100%;background:linear-gradient(180deg,var(--sea),#3f7f8f);border-radius:4px 4px 0 0;min-height:2px}
   .trend .col b{font-size:9.5px;color:var(--dim2);font-weight:400;margin-top:4px;white-space:nowrap}
+  .trend .col b .short{display:none}
+  @media (max-width:480px){
+    .trend .col b .full{display:none}
+    .trend .col b .short{display:inline}
+    .trend .col b{font-size:9px}
+  }
   .trend .col em{font-size:9.5px;color:var(--dim);font-style:normal;margin-bottom:2px}
   .recent li{list-style:none;display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
   .recent li:last-child{border-bottom:0}
@@ -191,7 +197,8 @@
     document.getElementById('trend').innerHTML = d.daily.map(function(x){
       var h = Math.round(x.n / maxD * 82);
       var md = x.d.slice(5).replace('-','/');
-      return '<div class="col"><em>'+x.n+'</em><i style="height:'+Math.max(2,h)+'px"></i><b>'+md+'</b></div>';
+      var dayOnly = x.d.slice(8,10);
+      return '<div class="col" title="'+md+' · '+x.n+'회"><em>'+x.n+'</em><i style="height:'+Math.max(2,h)+'px"></i><b><span class="full">'+md+'</span><span class="short">'+dayOnly+'</span></b></div>';
     }).join('');
 
     var pathPairs = d.paths.map(function(p){ return {k:p.k, n:p.n}; });
