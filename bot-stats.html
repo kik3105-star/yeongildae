@@ -54,11 +54,11 @@
   .trend .col i{display:block;width:100%;background:linear-gradient(180deg,var(--sea),#3f7f8f);border-radius:4px 4px 0 0;min-height:2px}
   .trend .col b{font-size:9.5px;color:var(--dim2);font-weight:400;margin-top:4px;white-space:nowrap}
   .trend .col em{font-size:9.5px;color:var(--dim);font-style:normal;margin-bottom:2px}
-  .recent li{list-style:none;display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12.5px}
+  .recent li{list-style:none;display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
   .recent li:last-child{border-bottom:0}
-  .recent .t{color:var(--dim2);font-variant-numeric:tabular-nums;flex:0 0 74px}
-  .recent .b{color:var(--sea);flex:0 0 96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .recent .p{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recent .t{color:var(--dim2);font-variant-numeric:tabular-nums;flex:0 0 42px;white-space:nowrap}
+  .recent .b{color:var(--sea);flex:0 0 104px;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recent .p{color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   ul{margin:0;padding:0}
   .muted{color:var(--dim2);font-size:12px}
   .empty{color:var(--dim2);font-size:13px;padding:14px 2px;text-align:center}
@@ -207,7 +207,9 @@
     var recent = document.getElementById('recent');
     if(d.recent.length){
       recent.innerHTML = d.recent.map(function(r){
-        return '<li><span class="t">'+esc(r.t)+'</span><span class="b">'+esc(label(r.b))+'</span><span class="p" title="'+esc(r.u)+'">'+esc(r.p)+'</span></li>';
+        var tt = r.t || '';
+        var tShort = (tt.slice(0,10) === d.today) ? tt.slice(11,16) : tt.slice(5,10);
+        return '<li title="'+esc(tt)+' · '+esc(r.u)+'"><span class="t">'+esc(tShort)+'</span><span class="b" title="'+esc(label(r.b))+'">'+esc(label(r.b))+'</span><span class="p">'+esc(pathLabel(r.p))+'</span></li>';
       }).join('');
     } else {
       recent.innerHTML = '<div class="empty">아직 방문 기록이 없습니다.</div>';
