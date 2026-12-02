@@ -1,0 +1,6 @@
+{
+  "name": "yeongildae-site",
+  "private": true,
+  "type": "module",
+  "description": "포항 영일대횟집 정적 홈페이지 (Vercel). 봇 방문 통계용 미들웨어·함수 포함."
+}

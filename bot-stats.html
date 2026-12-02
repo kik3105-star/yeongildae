@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow, noarchive"/>
+<meta name="referrer" content="no-referrer"/>
+<title>봇 방문 통계 | 영일대횟집</title>
+<meta name="theme-color" content="#12100e"/>
+<style>
+  :root{
+    --bg:#12100e; --panel:#1b1815; --panel2:#221e19; --line:#332d26;
+    --fg:#f3ece2; --dim:#b8ada0; --dim2:#8d8275;
+    --gold:#e6b967; --sea:#6fb7c9; --green:#7fc08a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.5; -webkit-text-size-adjust:100%;
+    padding:16px 14px 40px; max-width:760px; margin:0 auto;
+  }
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+  h1{font-size:19px;margin:0;letter-spacing:-0.02em}
+  h1 small{display:block;font-size:12px;color:var(--dim2);font-weight:400;margin-top:3px;letter-spacing:0}
+  button{
+    font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:8px 12px;cursor:pointer
+  }
+  button:active{transform:translateY(1px)}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px}
+  .card .lab{font-size:12px;color:var(--dim2)}
+  .card .num{font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-top:2px}
+  .card .num span{font-size:13px;font-weight:400;color:var(--dim);margin-left:2px}
+  h2{font-size:14px;margin:20px 0 8px;color:var(--gold);letter-spacing:-0.01em}
+  h2 span{color:var(--dim2);font-weight:400;font-size:12px;margin-left:6px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.05)}
+  .row:last-child{border-bottom:0}
+  .row .name{flex:0 0 42%;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .bar{flex:1;height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+  .row .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#c9913f);border-radius:99px;min-width:2px}
+  .row .val{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:13px;text-align:right;min-width:64px}
+  .row .val b{font-size:14px}
+  .row .val em{display:block;font-style:normal;font-size:11px;color:var(--dim2)}
+  .botrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.05)}
+  .botrow:last-child{border-bottom:0}
+  .botrow .nm{flex:1;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .botrow .n{font-variant-numeric:tabular-nums;font-size:13px;color:var(--dim)}
+  .botrow .n b{color:var(--fg);font-size:15px}
+  .trend{display:flex;align-items:flex-end;gap:3px;height:110px;padding-top:6px}
+  .trend .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .trend .col i{display:block;width:100%;background:linear-gradient(180deg,var(--sea),#3f7f8f);border-radius:4px 4px 0 0;min-height:2px}
+  .trend .col b{font-size:9.5px;color:var(--dim2);font-weight:400;margin-top:4px;white-space:nowrap}
+  .trend .col em{font-size:9.5px;color:var(--dim);font-style:normal;margin-bottom:2px}
+  .recent li{list-style:none;display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12.5px}
+  .recent li:last-child{border-bottom:0}
+  .recent .t{color:var(--dim2);font-variant-numeric:tabular-nums;flex:0 0 74px}
+  .recent .b{color:var(--sea);flex:0 0 96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recent .p{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  ul{margin:0;padding:0}
+  .muted{color:var(--dim2);font-size:12px}
+  .empty{color:var(--dim2);font-size:13px;padding:14px 2px;text-align:center}
+  .keybox{margin-top:16px}
+  .keybox input{width:100%;font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .keybox p{font-size:13px;color:var(--dim);margin:0 0 8px}
+  .keybox button{margin-top:8px;width:100%}
+  footer{margin-top:22px;color:var(--dim2);font-size:11.5px;line-height:1.6}
+  .pill{display:inline-block;font-size:10.5px;color:var(--dim2);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+  @media (max-width:360px){
+    .card .num{font-size:22px}
+    .row .name{flex-basis:38%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>봇 방문 통계
+    <small>포항 영일대횟집 · 검색봇·AI봇이 우리 홈페이지를 긁어간 기록</small>
+  </h1>
+  <button id="reload" type="button">새로고침</button>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="lab">오늘</div><div class="num" id="s-today">-<span>회</span></div></div>
+  <div class="card"><div class="lab">어제</div><div class="num" id="s-yday">-<span>회</span></div></div>
+  <div class="card"><div class="lab">누적</div><div class="num" id="s-total">-<span>회</span></div></div>
+</div>
+
+<div class="muted" id="stamp">불러오는 중…</div>
+
+<div id="keybox" class="keybox" hidden>
+  <p>비밀 키를 입력해 주세요. 한 번 입력하면 이 폰에 기억됩니다.</p>
+  <input id="keyinput" type="text" inputmode="text" autocomplete="off" placeholder="예: a1b2c3d4e5f6"/>
+  <button id="keysave" type="button">열기</button>
+</div>
+
+<div id="body" hidden>
+  <h2>오늘 긁어간 봇 <span id="today-bot-count"></span></h2>
+  <div class="panel" id="today-bots"></div>
+
+  <h2>봇별 누적 <span>전체 기간</span></h2>
+  <div class="panel" id="total-bots"></div>
+
+  <h2>일별 추이 <span>최근 14일</span></h2>
+  <div class="panel"><div class="trend" id="trend"></div></div>
+
+  <h2>인기 크롤링 페이지 <span>Bot 요청 기준</span></h2>
+  <div class="panel" id="paths"></div>
+
+  <h2>최근 방문</h2>
+  <div class="panel"><ul class="recent" id="recent"></ul></div>
+</div>
+
+<footer id="foot">
+  · 이 페이지는 검색엔진에 노출되지 않습니다(noindex).<br/>
+  · 기록은 영일대횟집.kr 도착 요청의 User-Agent로 판별하며, 이미지·폰트·CSS 요청은 세지 않습니다.<br/>
+  · 통계는 Upstash Redis(Vercel Storage)에 저장됩니다.
+</footer>
+
+<script>
+(function(){
+  var P_LABEL = {
+    googlebot:'구글 Googlebot', bingbot:'빙 Bingbot', yeti:'네이버 Yeti', daum:'다음 Daum',
+    gptbot:'오픈AI GPTBot', oai_search:'오픈AI SearchBot', chatgpt_user:'ChatGPT 사용자',
+    perplexity:'퍼플렉시티', claude:'클로드 ClaudeBot', meta:'메타 Meta AI',
+    snscrap:'카톡·SNS 미리보기', applebot:'애플 Applebot', amazonbot:'아마존 Amazonbot',
+    bytespider:'바이트댄스', yandex:'얀덱스', ccbot:'커먼크롤 CCBot', etc:'기타 봇'
+  };
+  function label(k){ return P_LABEL[k] || k; }
+  function num(n){ return (n==null?0:n).toLocaleString('ko-KR'); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+
+  var key = '';
+  try {
+    var u = new URL(location.href);
+    key = u.searchParams.get('key') || '';
+    if (key) localStorage.setItem('ylBotKey', key);
+    else key = localStorage.getItem('ylBotKey') || '';
+  } catch(e){}
+
+  var bodyEl = document.getElementById('body');
+  var keyboxEl = document.getElementById('keybox');
+  var stampEl = document.getElementById('stamp');
+  var timer = null;
+
+  function showKey(show){
+    keyboxEl.hidden = !show;
+    bodyEl.hidden = show;
+  }
+
+  function bars(el, pairs, opts){
+    opts = opts || {};
+    if(!pairs.length){ el.innerHTML = '<div class="empty">아직 기록이 없습니다.</div>'; return; }
+    var max = Math.max.apply(null, pairs.map(function(p){ return p.n; })) || 1;
+    el.innerHTML = pairs.map(function(p){
+      var w = Math.max(2, Math.round(p.n / max * 100));
+      return '<div class="row">'+
+        '<div class="name" title="'+esc(p.k)+'">'+esc(label(p.k))+'</div>'+
+        '<div class="bar"><i style="width:'+w+'%"></i></div>'+
+        '<div class="val">'+(opts.big?'<b>'+num(p.n)+'</b>':num(p.n))+'</div>'+
+        '</div>';
+    }).join('');
+  }
+
+  function render(d){
+    document.getElementById('s-today').innerHTML = num(d.todaySum)+'<span>회</span>';
+    document.getElementById('s-yday').innerHTML = num(d.yesterdaySum)+'<span>회</span>';
+    document.getElementById('s-total').innerHTML = num(d.totalSum)+'<span>회</span>';
+    stampEl.textContent = '기준 ' + d.now + ' (한국시간) · 자동 새로고침 1분';
+
+    var tb = d.todayBots.filter(function(p){ return p.n > 0; });
+    document.getElementById('today-bot-count').textContent = tb.length ? tb.length+'종' : '';
+    if(tb.length){
+      document.getElementById('today-bots').innerHTML = tb.map(function(p){
+        return '<div class="botrow"><div class="nm">'+esc(label(p.k))+'</div><div class="n"><b>'+num(p.n)+'</b>회</div></div>';
+      }).join('');
+    } else {
+      document.getElementById('today-bots').innerHTML = '<div class="empty">오늘은 아직 봇 방문이 없습니다. (검색봇은 하루 중 불규칙하게 옵니다)</div>';
+    }
+
+    bars(document.getElementById('total-bots'), d.total);
+
+    var maxD = Math.max.apply(null, d.daily.map(function(x){ return x.n; }).concat([1]));
+    document.getElementById('trend').innerHTML = d.daily.map(function(x){
+      var h = Math.round(x.n / maxD * 82);
+      var md = x.d.slice(5).replace('-','/');
+      return '<div class="col"><em>'+x.n+'</em><i style="height:'+Math.max(2,h)+'px"></i><b>'+md+'</b></div>';
+    }).join('');
+
+    bars(document.getElementById('paths'), d.paths.map(function(p){ return {k:p.k, n:p.n}; }));
+
+    var recent = document.getElementById('recent');
+    if(d.recent.length){
+      recent.innerHTML = d.recent.map(function(r){
+        return '<li><span class="t">'+esc(r.t)+'</span><span class="b">'+esc(label(r.b))+'</span><span class="p" title="'+esc(r.u)+'">'+esc(r.p)+'</span></li>';
+      }).join('');
+    } else {
+      recent.innerHTML = '<div class="empty">아직 방문 기록이 없습니다.</div>';
+    }
+  }
+
+  function load(){
+    stampEl.textContent = '불러오는 중…';
+    var url = '/api/stats' + (key ? ('?key='+encodeURIComponent(key)) : '');
+    fetch(url, {cache:'no-store'}).then(function(r){
+      if(r.status === 401){ showKey(true); stampEl.textContent = '비밀 키가 필요합니다.'; return null; }
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(d){
+      if(!d) return;
+      if(!d.ok) throw new Error(d.error || 'error');
+      showKey(false); bodyEl.hidden = false;
+      render(d);
+    }).catch(function(e){
+      stampEl.textContent = '불러오지 못했습니다 ('+e.message+'). 잠시 뒤 새로고침해 주세요.';
+    });
+  }
+
+  document.getElementById('reload').addEventListener('click', load);
+  document.getElementById('keysave').addEventListener('click', function(){
+    var v = document.getElementById('keyinput').value.trim();
+    if(!v) return;
+    key = v; try{ localStorage.setItem('ylBotKey', key); }catch(e){}
+    load();
+  });
+  document.getElementById('keyinput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') document.getElementById('keysave').click();
+  });
+
+  load();
+  timer = setInterval(load, 60000);
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ clearInterval(timer); timer = null; }
+    else if(!timer){ load(); timer = setInterval(load, 60000); }
+  });
+})();
+</script>
+</body>
+</html>
