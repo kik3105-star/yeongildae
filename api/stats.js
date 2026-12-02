@@ -4,6 +4,8 @@
  * BOT_STATS_KEY 환경변수가 있으면 ?key= 값이 같아야 응답합니다.
  */
 
+import { PURPOSES, BOTS, purposeOf, knownBot } from '../lib/bot-catalog.js';
+
 const P = 'yl:bot';
 
 function kstDate(d) {
@@ -103,6 +105,47 @@ export default async function handler(req, res) {
 
   const yesterday = kstDate(new Date(now.getTime() - 86400000));
 
+  // ── 용도별 구분 ───────────────────────────────────────────
+  // Redis 키(봇)에 용도를 붙여 합계와 감시 목록을 만듭니다. 기존에 쌓인 기록도 같은 키라 그대로 포함됩니다.
+  const catalog = BOTS.map((b) => ({
+    k: b.k,
+    label: b.label,
+    purpose: b.purpose,
+    agg: !!b.agg,
+    watch: b.watch !== false,
+    n: totalMap[b.k] || 0,
+    t: todayMap[b.k] || 0,
+  }));
+
+  // 카탈로그에 없는 옛 키도 합계에서 백지지 않게 기타로 붙입니다.
+  for (const k of Object.keys(totalMap)) {
+    if (!knownBot(k)) {
+      catalog.push({ k, label: k, purpose: 'etc', agg: false, watch: false, n: totalMap[k], t: todayMap[k] || 0 });
+    }
+  }
+
+  const purposeTotals = {};
+  const purposeToday = {};
+  for (const [k, n] of Object.entries(totalMap)) {
+    const p = purposeOf(k);
+    purposeTotals[p] = (purposeTotals[p] || 0) + n;
+  }
+  for (const [k, n] of Object.entries(todayMap)) {
+    const p = purposeOf(k);
+    purposeToday[p] = (purposeToday[p] || 0) + n;
+  }
+
+  const purposes = PURPOSES.map((p) => ({
+    k: p.k,
+    label: p.label,
+    badge: p.badge,
+    tone: p.tone,
+    desc: p.desc,
+    n: purposeTotals[p.k] || 0,
+    t: purposeToday[p.k] || 0,
+    bots: catalog.filter((b) => b.purpose === p.k),
+  }));
+
   const recent = recentRaw
     .map((line) => {
       try {
@@ -131,6 +174,10 @@ export default async function handler(req, res) {
     paths: sortedPairs(pathMap).slice(0, 12),
     pathSum: sum(pathMap),
     recent,
+    purposes,
+    catalog,
+    watchedBotCount: BOTS.length,
+    visitedBotCount: Object.keys(totalMap).length,
     botCount: Object.keys(totalMap).length,
   });
 }

@@ -8,28 +8,11 @@
  *  - 어떤 오류가 나도 페이지 응답은 그대로 나가야 합니다(전부 try/catch).
  */
 
+import { matchBot } from './lib/bot-catalog.js';
+
 const P = 'yl:bot';
 
-// 봇 판별 규칙 — 위에서부터 먼저 맞는 규칙 사용
-const RULES = [
-  { k: 'googlebot', re: /Googlebot|Google-InspectionTool|Storebot-Google|GoogleOther|Google-Extended|Mediapartners-Google/i },
-  { k: 'bingbot', re: /bingbot|BingPreview|adidxbot/i },
-  { k: 'yeti', re: /Yeti/i },
-  { k: 'daum', re: /Daumoa|Daum\b|daumcrawler|kakaocrawler/i },
-  { k: 'gptbot', re: /GPTBot/i },
-  { k: 'oai_search', re: /OAI-SearchBot/i },
-  { k: 'chatgpt_user', re: /ChatGPT-User/i },
-  { k: 'perplexity', re: /Perplexity/i },
-  { k: 'claude', re: /ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai/i },
-  { k: 'meta', re: /meta-externalagent|meta-externalfetcher|FacebookBot/i },
-  { k: 'snscrap', re: /facebookexternalhit|KakaoTalk-Scrap|Twitterbot|Slackbot|TelegramBot|Discordbot|LinkedInBot|Pinterestbot/i },
-  { k: 'applebot', re: /Applebot/i },
-  { k: 'amazonbot', re: /Amazonbot/i },
-  { k: 'bytespider', re: /Bytespider|TikTokSpider/i },
-  { k: 'yandex', re: /YandexBot/i },
-  { k: 'ccbot', re: /CCBot/i },
-  { k: 'etc', re: /bot|crawler|spider|scrap|fetcher|preview/i },
-];
+// 봇 판별 규칙은 lib/bot-catalog.js 한 곳에 있습니다(통계 페이지의 용도 구분과 같은 목록).
 
 const ASSET_RE = /\.(?:jpe?g|png|gif|webp|avif|svg|ico|css|js|mjs|map|woff2?|ttf|otf|eot|mp4|webm|mp3|wav|zip)$/i;
 
@@ -97,10 +80,10 @@ export default function middleware(request, context) {
     if (path.startsWith('/api') || path.startsWith('/bot-stats')) return;
     if (ASSET_RE.test(path)) return;
 
-    const rule = RULES.find((r) => r.re.test(ua));
-    if (!rule) return;
+    const bot = matchBot(ua);
+    if (!bot) return;
 
-    const job = record(rule.k, path, ua).catch(() => {});
+    const job = record(bot, path, ua).catch(() => {});
     if (context && typeof context.waitUntil === 'function') {
       context.waitUntil(job);
       return;

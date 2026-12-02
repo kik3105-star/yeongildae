@@ -11,7 +11,7 @@
   :root{
     --bg:#12100e; --panel:#1b1815; --panel2:#221e19; --line:#332d26;
     --fg:#f3ece2; --dim:#b8ada0; --dim2:#8d8275;
-    --gold:#e6b967; --sea:#6fb7c9; --green:#7fc08a;
+    --gold:#e6b967; --sea:#6fb7c9; --green:#7fc08a; --violet:#b793e6;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
@@ -28,7 +28,7 @@
     border-radius:10px;padding:8px 12px;cursor:pointer
   }
   button:active{transform:translateY(1px)}
-  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px}
   .card .lab{font-size:12px;color:var(--dim2)}
   .card .num{font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-top:2px}
@@ -38,7 +38,8 @@
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
   .row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.05)}
   .row:last-child{border-bottom:0}
-  .row .name{flex:0 0 42%;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .name{flex:0 0 46%;display:flex;align-items:center;gap:6px;min-width:0;font-size:13.5px}
+  .row .name .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .row .bar{flex:1;height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
   .row .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#c9913f);border-radius:99px;min-width:2px}
   .row .val{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:13px;text-align:right;min-width:64px}
@@ -46,9 +47,49 @@
   .row .val em{display:block;font-style:normal;font-size:11px;color:var(--dim2)}
   .botrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.05)}
   .botrow:last-child{border-bottom:0}
-  .botrow .nm{flex:1;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .botrow .n{font-variant-numeric:tabular-nums;font-size:13px;color:var(--dim)}
+  .botrow .nm{flex:1;display:flex;align-items:center;gap:6px;min-width:0;font-size:13.5px}
+  .botrow .nm .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .botrow .n{font-variant-numeric:tabular-nums;font-size:13px;color:var(--dim);flex:0 0 auto}
   .botrow .n b{color:var(--fg);font-size:15px}
+
+  /* 용도 칩 */
+  .chip{
+    display:inline-block;flex:0 0 auto;font-style:normal;font-size:10px;line-height:1;
+    padding:3px 6px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;letter-spacing:-0.01em
+  }
+  .c-search{color:#9dd6e4;border-color:rgba(111,183,201,.45);background:rgba(111,183,201,.13)}
+  .c-cite{color:#a5d9ad;border-color:rgba(127,192,138,.45);background:rgba(127,192,138,.13)}
+  .c-train{color:#cbb3f2;border-color:rgba(183,147,230,.45);background:rgba(183,147,230,.14)}
+  .c-sns{color:#f0cd8c;border-color:rgba(230,185,103,.45);background:rgba(230,185,103,.13)}
+  .c-etc{color:#b3a898;border-color:rgba(141,130,117,.5);background:rgba(141,130,117,.15)}
+
+  /* 용도별 합계 */
+  .pbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06);margin:2px 0 12px}
+  .pbar i{display:block;height:100%;min-width:2px}
+  .pkey{display:grid;grid-template-columns:1fr;gap:8px 12px}
+  @media (min-width:560px){.pkey{grid-template-columns:1fr 1fr}}
+  .pk{display:flex;align-items:center;gap:6px;font-size:12.5px;min-width:0}
+  .pk .dot{width:8px;height:8px;border-radius:99px;flex:0 0 auto}
+  .pk .pl{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+  .pk b{font-variant-numeric:tabular-nums;font-size:13.5px}
+  .pk em{font-style:normal;color:var(--dim2);font-size:11px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .pk s{text-decoration:none;color:var(--dim2);font-size:10.5px;border-left:1px solid var(--line);padding-left:6px;flex:0 0 auto}
+
+  /* 전체 감시 목록 */
+  .wgrp{margin:0 0 14px}
+  .wgrp:last-child{margin-bottom:0}
+  .whead{display:flex;align-items:center;gap:7px;margin:0 0 3px}
+  .whead .dot{width:8px;height:8px;border-radius:99px;flex:0 0 auto}
+  .whead b{font-size:13px;font-weight:600}
+  .whead span{color:var(--dim2);font-size:11px;margin-left:auto;flex:0 0 auto}
+  .wrow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12.5px}
+  .wrow:last-child{border-bottom:0}
+  .wrow .wl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wrow .wc{flex:0 0 auto;color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .wrow.zero .wl,.wrow.zero .wc{color:var(--dim2)}
+  .wrow .wait{font-style:normal;font-size:10px;color:#8fc7a0;border:1px solid rgba(127,192,138,.3);border-radius:99px;padding:1px 5px}
+  .wrow.hit .wl{color:var(--fg)}
+
   .trend{display:flex;align-items:flex-end;gap:3px;height:110px;padding-top:6px}
   .trend .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
   .trend .col i{display:block;width:100%;background:linear-gradient(180deg,var(--sea),#3f7f8f);border-radius:4px 4px 0 0;min-height:2px}
@@ -60,11 +101,13 @@
     .trend .col b{font-size:9px}
   }
   .trend .col em{font-size:9.5px;color:var(--dim);font-style:normal;margin-bottom:2px}
-  .recent li{list-style:none;display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
+
+  .recent li{list-style:none;display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
   .recent li:last-child{border-bottom:0}
   .recent .t{color:var(--dim2);font-variant-numeric:tabular-nums;flex:0 0 42px;white-space:nowrap}
-  .recent .b{color:var(--sea);flex:0 0 104px;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .recent .p{color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .recent .bw{flex:0 0 auto;max-width:50%;display:flex;align-items:center;gap:5px;min-width:0}
+  .recent .b{color:var(--sea);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .recent .p{color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
   ul{margin:0;padding:0}
   .muted{color:var(--dim2);font-size:12px}
   .empty{color:var(--dim2);font-size:13px;padding:14px 2px;text-align:center}
@@ -73,10 +116,12 @@
   .keybox p{font-size:13px;color:var(--dim);margin:0 0 8px}
   .keybox button{margin-top:8px;width:100%}
   footer{margin-top:22px;color:var(--dim2);font-size:11.5px;line-height:1.6}
-  .pill{display:inline-block;font-size:10.5px;color:var(--dim2);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
-  @media (max-width:360px){
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  @media (max-width:400px){
     .card .num{font-size:22px}
-    .row .name{flex-basis:38%}
+    .row .name{flex-basis:50%}
+    .chip{font-size:9px;padding:2px 5px}
+    .row .val{min-width:52px}
   }
 </style>
 </head>
@@ -104,6 +149,9 @@
 </div>
 
 <div id="body" hidden>
+  <h2>용도별 합계 <span id="psum-sub">누적 기준</span></h2>
+  <div class="panel"><div id="psum"></div></div>
+
   <h2>오늘 긁어간 봇 <span id="today-bot-count"></span></h2>
   <div class="panel" id="today-bots"></div>
 
@@ -118,30 +166,80 @@
 
   <h2>최근 방문</h2>
   <div class="panel"><ul class="recent" id="recent"></ul></div>
+
+  <h2>전체 감시 목록 <span>0회 포함</span></h2>
+  <div class="panel">
+    <div class="muted" id="watch-sub" style="margin-bottom:10px"></div>
+    <div id="watch"></div>
+  </div>
 </div>
 
 <footer id="foot">
   · 이 페이지는 검색엔진에 노출되지 않습니다(noindex).<br/>
   · 기록은 영일대횟집.kr 도착 요청의 User-Agent로 판별하며, 이미지·폰트·CSS 요청은 세지 않습니다.<br/>
+  · User-Agent 기준으로 검색엔진 / AI 실시간 인용 / AI 학습·연구 / SNS 미리보기 / 기타로 나눕니다.<br/>
+  · 2026-12-02부터 클로드·퍼플렉시티·구글·애플의 세부 봇을 따로 기록합니다. 그 이전 기록은 통합 키로 남아 용도 합계에 그대로 들어갑니다.<br/>
   · 통계는 Upstash Redis(Vercel Storage)에 저장됩니다.
 </footer>
 
 <script>
 (function(){
+  // API가 목록을 못 내려줄 때를 위한 예비 이름표(옛 버전 호환)
   var P_LABEL = {
     googlebot:'구글 Googlebot', bingbot:'빙 Bingbot', yeti:'네이버 Yeti', daum:'다음 Daum',
-    gptbot:'오픈AI GPTBot', oai_search:'오픈AI SearchBot', chatgpt_user:'ChatGPT 사용자',
-    perplexity:'퍼플렉시티', claude:'클로드 ClaudeBot', meta:'메타 Meta AI',
-    snscrap:'카톡·SNS 미리보기', applebot:'애플 Applebot', amazonbot:'아마존 Amazonbot',
-    bytespider:'바이트댄스', yandex:'얀덱스', ccbot:'커먼크롤 CCBot', etc:'기타 봇'
+    gptbot:'오픈AI GPTBot', oai_search:'오픈AI 검색 OAI-SearchBot', chatgpt_user:'ChatGPT 사용자',
+    perplexity:'퍼플렉시티 PerplexityBot', perplexity_user:'퍼플렉시티 사용자',
+    claude_search:'클로드 검색 Claude-SearchBot', claude_user:'클로드 사용자',
+    claude:'클로드 ClaudeBot', google_other:'구글 GoogleOther·Extended', applebot_ext:'애플 Applebot-Extended',
+    duckassist:'덕덕고 DuckAssistBot', meta:'메타 Meta AI',
+    snscrap:'카톡·SNS 미리보기 (통합)', applebot:'애플 Applebot', amazonbot:'아마존 Amazonbot',
+    bytespider:'바이트댄스 Bytespider', yandex:'얀덱스 YandexBot', ccbot:'커먼크롤 CCBot', etc:'기타 봇'
   };
-  function label(k){ return P_LABEL[k] || k; }
+  var P_PURPOSE = {
+    googlebot:'search', bingbot:'search', yeti:'search', daum:'search', applebot:'search', yandex:'search',
+    oai_search:'ai_cite', chatgpt_user:'ai_cite', perplexity:'ai_cite', perplexity_user:'ai_cite',
+    claude_search:'ai_cite', claude_user:'ai_cite', duckassist:'ai_cite',
+    gptbot:'ai_train', claude:'ai_train', google_other:'ai_train', applebot_ext:'ai_train',
+    ccbot:'ai_train', bytespider:'ai_train', meta:'ai_train', amazonbot:'ai_train',
+    snscrap:'sns', etc:'etc'
+  };
+  var FB_PURPOSES = [
+    {k:'search', label:'검색엔진', badge:'검색엔진', tone:'search'},
+    {k:'ai_cite', label:'AI 실시간 인용', badge:'AI 인용', tone:'cite'},
+    {k:'ai_train', label:'AI 학습·연구', badge:'AI 학습', tone:'train'},
+    {k:'sns', label:'SNS 미리보기', badge:'SNS', tone:'sns'},
+    {k:'etc', label:'기타 봇', badge:'기타', tone:'etc'}
+  ];
+  var TONE = { search:'#6fb7c9', cite:'#7fc08a', train:'#b793e6', sns:'#e6b967', etc:'#8d8275' };
+
+  var META = {};      // 봇키 -> {label, purpose}
+  var PMETA = {};     // 용도키 -> {label, badge, tone}
+  var PURS = [];
+
+  function num(n){ return (n==null?0:n).toLocaleString('ko-KR'); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+  function label(k){ var m=META[k]; return (m && m.label) || P_LABEL[k] || k; }
+  function purposeOfKey(k){ var m=META[k]; return (m && m.purpose) || P_PURPOSE[k] || 'etc'; }
+  function toneOf(p){ var m=PMETA[p]; return TONE[(m && m.tone) || p] || TONE.etc; }
+  function chip(p){
+    var m=PMETA[p]; if(!m) return '';
+    return '<i class="chip c-'+esc(m.tone||p)+'">'+esc(m.badge||m.label)+'</i>';
+  }
+  function chipFor(k){ return chip(purposeOfKey(k)); }
+
+  function buildMeta(d){
+    META = {};
+    (d.catalog || []).forEach(function(b){ if(b && b.k) META[b.k] = b; });
+    PURS = (d.purposes && d.purposes.length ? d.purposes : FB_PURPOSES);
+    PMETA = {};
+    PURS.forEach(function(p){ PMETA[p.k] = p; });
+  }
+
+  // 경로 표기: 홈은 '홈 (/)', 나머지는 앞의 / 제거
   function pathLabel(p){
     if(!p || p === '/') return '홈 (/)';
     return p.replace(/^\.?\//,'');
   }
-  function num(n){ return (n==null?0:n).toLocaleString('ko-KR'); }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
 
   var key = '';
   try {
@@ -165,62 +263,128 @@
     opts = opts || {};
     if(!pairs.length){ el.innerHTML = '<div class="empty">아직 기록이 없습니다.</div>'; return; }
     var max = Math.max.apply(null, pairs.map(function(p){ return p.n; })) || 1;
+    var todayMap = opts.today || {};
     el.innerHTML = pairs.map(function(p){
       var w = Math.max(2, Math.round(p.n / max * 100));
+      var t = todayMap[p.k] || 0;
       return '<div class="row">'+
-        '<div class="name" title="'+esc(p.k)+'">'+esc(label(p.k))+'</div>'+
+        '<div class="name" title="'+esc(p.k)+'">'+ (opts.chip ? chipFor(p.k) : '') +'<span class="txt">'+esc(label(p.k))+'</span></div>'+
         '<div class="bar"><i style="width:'+w+'%"></i></div>'+
-        '<div class="val">'+(opts.big?'<b>'+num(p.n)+'</b>':num(p.n))+'</div>'+
+        '<div class="val"><b>'+num(p.n)+'</b>'+(t ? '<em>오늘 '+num(t)+'</em>' : '')+'</div>'+
+        '</div>';
+    }).join('');
+  }
+
+  function renderPurposes(d){
+    var el = document.getElementById('psum');
+    var total = d.totalSum || 0;
+    if(!total){
+      el.innerHTML = '<div class="empty">아직 기록이 없습니다. 봇이 들어오면 용도별로 쌓입니다.</div>';
+      return;
+    }
+    var bar = PURS.filter(function(p){ return p.n > 0; }).map(function(p){
+      return '<i style="width:'+(p.n/total*100)+'%;background:'+toneOf(p.k)+'" title="'+esc(p.label+' '+p.n+'회')+'"></i>';
+    }).join('');
+    var keys = PURS.map(function(p){
+      var pc = Math.round(p.n/total*100);
+      return '<div class="pk" title="'+esc((p.desc||p.label)+' · 누적 '+p.n+'회')+'">'+
+        '<i class="dot" style="background:'+toneOf(p.k)+'"></i>'+
+        '<span class="pl">'+esc(p.label)+'</span>'+
+        '<b>'+num(p.n)+'</b><em>'+pc+'%</em>'+
+        (p.t ? '<s>오늘 '+num(p.t)+'</s>' : '')+
+        '</div>';
+    }).join('');
+    el.innerHTML = '<div class="pbar">'+bar+'</div><div class="pkey">'+keys+'</div>';
+  }
+
+  function renderWatch(d){
+    var el = document.getElementById('watch');
+    var sub = document.getElementById('watch-sub');
+    var watched = d.watchedBotCount || (d.catalog ? d.catalog.length : 0);
+    var visited = d.visitedBotCount || 0;
+    if(!PURS.length || !(d.catalog && d.catalog.length)){
+      el.innerHTML = '<div class="empty">감시 목록을 불러오지 못했습니다.</div>';
+      sub.textContent = '';
+      return;
+    }
+    sub.textContent = '감시 중인 봇 '+watched+'가지 · 실제 방문 '+visited+'가지. 0회인 봇도 그대로 감시하며, 들어오는 순간 바로 기록됩니다.';
+    el.innerHTML = PURS.map(function(p){
+      var bots = p.bots || [];
+      var on = bots.filter(function(b){ return b.n > 0; }).length;
+      return '<div class="wgrp">'+
+        '<div class="whead"><i class="dot" style="background:'+toneOf(p.k)+'"></i><b>'+esc(p.label)+'</b>'+
+          '<span>'+bots.length+'가지 중 '+on+'가지 방문</span></div>'+
+        bots.map(function(b){
+          var hit = b.n > 0;
+          return '<div class="wrow '+(hit ? 'hit' : 'zero')+'" title="'+esc(b.k)+'">'+
+            '<span class="wl">'+esc(b.label)+'</span>'+
+            '<span class="wc">'+ (hit
+              ? '누적 '+num(b.n)+(b.t ? ' · 오늘 '+num(b.t) : '')
+              : '<i class="wait">감시중</i> 0회') +'</span>'+
+            '</div>';
+        }).join('')+
         '</div>';
     }).join('');
   }
 
   function render(d){
+    buildMeta(d);
+
     document.getElementById('s-today').innerHTML = num(d.todaySum)+'<span>회</span>';
     document.getElementById('s-yday').innerHTML = num(d.yesterdaySum)+'<span>회</span>';
     document.getElementById('s-total').innerHTML = num(d.totalSum)+'<span>회</span>';
     stampEl.textContent = '기준 ' + d.now + ' (한국시간) · 자동 새로고침 1분';
 
-    var tb = d.todayBots.filter(function(p){ return p.n > 0; });
-    document.getElementById('today-bot-count').textContent = tb.length ? tb.length+'종' : '';
+    renderPurposes(d);
+
+    var todayMap = {};
+    (d.todayBots || []).forEach(function(p){ todayMap[p.k] = p.n; });
+
+    var tb = (d.todayBots || []).filter(function(p){ return p.n > 0; });
+    document.getElementById('today-bot-count').textContent = tb.length ? tb.length+'가지' : '';
     if(tb.length){
       document.getElementById('today-bots').innerHTML = tb.map(function(p){
-        return '<div class="botrow"><div class="nm">'+esc(label(p.k))+'</div><div class="n"><b>'+num(p.n)+'</b>회</div></div>';
+        return '<div class="botrow"><div class="nm" title="'+esc(p.k)+'">'+chipFor(p.k)+'<span class="txt">'+esc(label(p.k))+'</span></div><div class="n"><b>'+num(p.n)+'</b>회</div></div>';
       }).join('');
     } else {
       document.getElementById('today-bots').innerHTML = '<div class="empty">오늘은 아직 봇 방문이 없습니다. (검색봇은 하루 중 불규칙하게 옵니다)</div>';
     }
 
-    bars(document.getElementById('total-bots'), d.total);
+    bars(document.getElementById('total-bots'), d.total || [], { chip:true, today:todayMap });
 
-    var maxD = Math.max.apply(null, d.daily.map(function(x){ return x.n; }).concat([1]));
-    document.getElementById('trend').innerHTML = d.daily.map(function(x){
+    var maxD = Math.max.apply(null, (d.daily || []).map(function(x){ return x.n; }).concat([1]));
+    document.getElementById('trend').innerHTML = (d.daily || []).map(function(x){
       var h = Math.round(x.n / maxD * 82);
       var md = x.d.slice(5).replace('-','/');
       var dayOnly = x.d.slice(8,10);
       return '<div class="col" title="'+md+' · '+x.n+'회"><em>'+x.n+'</em><i style="height:'+Math.max(2,h)+'px"></i><b><span class="full">'+md+'</span><span class="short">'+dayOnly+'</span></b></div>';
     }).join('');
 
-    var pathPairs = d.paths.map(function(p){ return {k:p.k, n:p.n}; });
+    var pathPairs = (d.paths || []).map(function(p){ return {k:p.k, n:p.n}; });
     var pmax = Math.max.apply(null, pathPairs.map(function(p){ return p.n; }).concat([1]));
     document.getElementById('paths').innerHTML = pathPairs.length ? pathPairs.map(function(p){
       return '<div class="row">'+
-        '<div class="name" title="'+esc(p.k)+'">'+esc(pathLabel(p.k))+'</div>'+
+        '<div class="name" title="'+esc(p.k)+'"><span class="txt">'+esc(pathLabel(p.k))+'</span></div>'+
         '<div class="bar"><i style="width:'+Math.max(2, Math.round(p.n/pmax*100))+'%"></i></div>'+
         '<div class="val">'+num(p.n)+'</div>'+
         '</div>';
     }).join('') : '<div class="empty">아직 기록이 없습니다.</div>';
 
     var recent = document.getElementById('recent');
-    if(d.recent.length){
+    if(d.recent && d.recent.length){
       recent.innerHTML = d.recent.map(function(r){
         var tt = r.t || '';
         var tShort = (tt.slice(0,10) === d.today) ? tt.slice(11,16) : tt.slice(5,10);
-        return '<li title="'+esc(tt)+' · '+esc(r.u)+'"><span class="t">'+esc(tShort)+'</span><span class="b" title="'+esc(label(r.b))+'">'+esc(label(r.b))+'</span><span class="p">'+esc(pathLabel(r.p))+'</span></li>';
+        return '<li title="'+esc(tt)+' · '+esc(label(r.b))+' · '+esc(r.u)+'">'+
+          '<span class="t">'+esc(tShort)+'</span>'+
+          '<span class="bw"><span class="b">'+esc(label(r.b))+'</span>'+chipFor(r.b)+'</span>'+
+          '<span class="p">'+esc(pathLabel(r.p))+'</span></li>';
       }).join('');
     } else {
       recent.innerHTML = '<div class="empty">아직 방문 기록이 없습니다.</div>';
     }
+
+    renderWatch(d);
   }
 
   function load(){
