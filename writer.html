@@ -256,14 +256,13 @@ footer b{color:var(--ink2);font-weight:700}
 
     <div class="card">
       <div class="label"><span class="dot"></span>오늘 있었던 일 · 주제 <span style="font-weight:500;color:var(--muted)">(한 줄)</span></div>
-      <textarea id="t1topic" rows="2" placeholder="예: 룸 예약이 일찍 찼다 / 대방어가 좋게 들어왔다 / 비 오는 일요일"></textarea>
+      <textarea id="t1topic" rows="2" placeholder="예: 룸 예약이 일찍 찼다 / 대게가 좋게 들어왔다 / 비 오는 일요일"></textarea>
     </div>
 
     <div class="card">
       <div class="label"><span class="dot"></span>강조할 메뉴</div>
       <div class="chips" data-group="focus">
         <button class="chip" data-v="none">강조 없음</button>
-        <button class="chip" data-v="daebangeo">대방어회</button>
         <button class="chip" data-v="daegae">대게 스페셜</button>
         <button class="chip" data-v="modum">자연산 모둠회</button>
         <button class="chip" data-v="mulhoe">자연산 물회</button>
@@ -279,7 +278,7 @@ footer b{color:var(--ink2);font-weight:700}
   <section class="panel" id="p2" role="tabpanel">
     <div class="card">
       <div class="label"><span class="dot"></span>상대 글 내용 한 줄</div>
-      <textarea id="t2topic" rows="3" placeholder="예: 오늘 대방어 떴어요 / 새로 오픈했어요 / 비 와서 손님이 없네요 / 맞팔해요"></textarea>
+      <textarea id="t2topic" rows="3" placeholder="예: 오늘 대게 좋은 게 들어왔어요 / 새로 오픈했어요 / 비 와서 손님이 없네요 / 맞팔해요"></textarea>
       <div class="help">짧아도 돼요. 글에 있는 낱말(회·바다·오픈·힘듦 등)을 보고 맞는 말투를 고릅니다.</div>
     </div>
 
@@ -314,7 +313,6 @@ footer b{color:var(--ink2);font-weight:700}
       <div class="label"><span class="dot"></span>강조할 메뉴</div>
       <div class="chips" data-group="focus3">
         <button class="chip" data-v="none">강조 없음</button>
-        <button class="chip" data-v="daebangeo">대방어회</button>
         <button class="chip" data-v="daegae">대게 스페셜</button>
         <button class="chip" data-v="modum">자연산 모둠회</button>
         <button class="chip" data-v="mulhoe">자연산 물회</button>
@@ -338,7 +336,7 @@ footer b{color:var(--ink2);font-weight:700}
         <button class="chip" data-v="포항 물회">포항 물회</button>
         <button class="chip" data-v="포항 대게">포항 대게</button>
         <button class="chip" data-v="영일대 횟집">영일대 횟집</button>
-        <button class="chip" data-v="포항 대방어">포항 대방어</button>
+        <button class="chip" data-v="포항 참가자미회">포항 참가자미회</button>
         <button class="chip" data-v="포항 단체 회식">단체 회식</button>
         <button class="chip" data-v="스페이스워크 근처 맛집">스페이스워크</button>
       </div>
@@ -348,7 +346,7 @@ footer b{color:var(--ink2);font-weight:700}
   </section>
 
   <footer>
-    <b>정본</b> · 자연산 모둠회 소 90,000 · 중 130,000 · 대 <b>160,000</b>원 / 대방어 2인 110,000 · 3인 160,000 · 4인 210,000원 / 대게 스페셜 2인 200,000 · 3인 300,000 · 4인 350,000원 / 자연산 물회 22,000원<br>
+    <b>정본</b> · 자연산 모둠회 소 90,000 · 중 130,000 · 대 <b>160,000</b>원 / 대게 스페셜 2인 200,000 · 3인 300,000 · 4인 350,000원 / 자연산 참가자미회 · 자연산 도다리회 · 자연산 물회 22,000원<br>
     <b>영업</b> 매일 10:30~21:30 (라스트오더 20:30) · 룸 6~12명 · 단체석 최대 60명 · 054-242-0080<br>
     <span style="opacity:.75">사장님 전용 페이지입니다. 손님용 메뉴에는 링크하지 않습니다.</span>
   </footer>
@@ -404,7 +402,6 @@ var C = {
   park:'매장 앞 4대 · 두무치 공영주차장(80m)',
   menuLines:[
     '· 자연산 모둠회(자연산 위주) 소 90,000원 · 중 130,000원 · 대 160,000원',
-    '· 자연산 대방어회 2인 110,000원 · 3인 160,000원 · 4인 210,000원',
     '· 대게 스페셜 코스 2인 200,000원 · 3인 300,000원 · 4인 350,000원',
     '· 자연산 참가자미회 · 자연산 도다리회 · 자연산 물회 22,000원'
   ],
@@ -461,11 +458,6 @@ var TIMELINES = {
   night:'오늘 영업이 끝났다. 마지막 손님 나가고 홀 정리하고 이 글을 쓴다.'
 };
 var SCENES = {
-  daebangeo:[
-    '요즘은 겨울 대방어가 제철이라 대방어회를 찾는 분이 많다. 기름이 올라서 한 점만 먹어도 고소하다. 2인 11만 원, 3인 16만 원, 4인 21만 원이다.',
-    '오늘 대방어가 좋게 들어왔다. 살이 두툼해서 자를 때마다 결이 살아 있다. 2인 11만 원부터인데, 이 시기 대방어는 하루에 정해진 만큼만 뜬다.',
-    '겨울 대방어 철이다. 회로 먹고 껍질은 데쳐서, 남은 뼈는 매운탕으로 내드린다. 3인 16만 원, 4인 21만 원이다.'
-  ],
   daegae:[
     '대게 스페셜 코스를 찾는 단체 손님이 많다. 2인 20만 원, 3인 30만 원, 4인 35만 원이다.',
     '대게는 속이 꽉 찬 걸로만 받는다. 다리 하나 뽑아서 그대로 먹으면 단맛이 확 올라온다. 2인부터 준비한다.',
@@ -529,7 +521,7 @@ var NEWS_WP = {
   snow:'눈 내리는 영일대 바다 보며', wind:'바람 부는 영일대 바다 보며', cold:'칼바람 부는 날, 뜨끈한 매운탕과 함께'
 };
 var NEWS_TS = {
-  none:'자연산회·대게 한 상', daebangeo:'겨울 대방어 한 상', daegae:'대게 스페셜 코스 한 상',
+  none:'자연산회·대게 한 상', daegae:'대게 스페셜 코스 한 상',
   modum:'자연산 모둠회 한 상', mulhoe:'참가자미 물회 한 그릇', group:'송년회·단체 모임 자리'
 };
 var NEWS_SCENE = {
@@ -541,8 +533,7 @@ var NEWS_SCENE = {
   cold:'오늘 포항은 칼바람이 부는 추운 날씨입니다. 뜨끈한 매운탕과 함께 드시기 좋은 날입니다.'
 };
 var NEWS_FSCENE = {
-  none:'회는 매일 건너편 두호항에서 어부가 잡아 올린 자연산 위주로 뜨고, 겨울에는 제철 대방어와 대게도 함께 준비합니다.',
-  daebangeo:'겨울 대방어는 기름이 올라 지금이 가장 맛있는 시기입니다. 2인 110,000원·3인 160,000원·4인 210,000원이며, 시세에 따라 달라질 수 있습니다.',
+  none:'회는 매일 건너편 두호항에서 어부가 잡아 올린 자연산 위주로 뜨고, 겨울에는 제철 대게도 함께 준비합니다.',
   daegae:'대게 스페셜 코스는 2인 200,000원·3인 300,000원·4인 350,000원으로 준비하고 있습니다.',
   modum:'모둠회는 그날 들어온 자연산 위주로 차려 소 90,000원·중 130,000원·대 160,000원입니다.',
   mulhoe:'참가자미 물회는 빨간 살얼음 육수로 22,000원에 준비하고 있습니다.',
@@ -725,7 +716,7 @@ function genNews(){
   dangn.push(NEWS_SCENE[w] || NEWS_SCENE.clear);
   if(extra) dangn.push(extra);
   dangn.push(NEWS_FSCENE[f] || NEWS_FSCENE.none);
-  dangn.push('· 자연산 모둠회(자연산 위주) 소 90,000원 · 중 130,000원 · 대 160,000원\n· 자연산 대방어회 2인 110,000원부터\n· 대게 스페셜 코스 2인 200,000원부터\n· 자연산 물회 22,000원');
+  dangn.push('· 자연산 모둠회(자연산 위주) 소 90,000원 · 중 130,000원 · 대 160,000원\n· 대게 스페셜 코스 2인 200,000원부터\n· 자연산 참가자미회 · 자연산 도다리회 · 자연산 물회 22,000원');
   dangn.push('영업 10:30~21:30 (라스트오더 20:30) · 룸 6~12명 · 단체석 60명\n전화 ' + C.phone + ' · ' + C.url);
   dangn.push('가까우시면 들러 주세요. 감사합니다.');
 
@@ -752,9 +743,9 @@ function genBlog(){
   var intro = [];
   intro.push('"' + pick(BLOG_HOOKS) + '"');
   intro.push(kw + ' 찾다가 해안로까지 오셨다면, 영일대해수욕장 바로 앞 영일대횟집입니다. 식사 전후로 바다를 걷기 좋고, 사방이 통유리창이라 어느 자리에 앉아도 바다가 보입니다.');
-  intro.push('회는 매일 건너편 두호항에서 어부가 잡아 올린 자연산 위주로 뜹니다. 겨울에는 제철 대방어와 대게를 함께 준비하고, 자연산 모둠회는 소 90,000원·중 130,000원·대 160,000원입니다. 룸은 6~12명, 2층 단체석은 최대 60명까지라 여럿이 와도 자리 잡기 편합니다.');
+  intro.push('회는 매일 건너편 두호항에서 어부가 잡아 올린 자연산 위주로 뜹니다. 겨울에는 제철 대게를 함께 준비하고, 자연산 모둠회는 소 90,000원·중 130,000원·대 160,000원입니다. 룸은 6~12명, 2층 단체석은 최대 60명까지라 여럿이 와도 자리 잡기 편합니다.');
   intro.push('영업시간은 매일 10:30~21:30, 라스트오더는 20:30입니다. 주차는 매장 앞 4대와 바로 옆 두무치 공영주차장을 쓰시면 됩니다.');
-  var tags = '#포항맛집 #포항횟집 #영일대횟집 #영일대맛집 #포항물회 #포항대게 #포항대방어 #포항단체회식 #포항여행 #포항가볼만한곳 #서이추 #서이추환영';
+  var tags = '#포항맛집 #포항횟집 #영일대횟집 #영일대맛집 #포항물회 #포항대게 #포항모둠회 #포항단체회식 #포항여행 #포항가볼만한곳 #서이추 #서이추환영';
   return [
     {label:'제목 3안', text:clean(t)},
     {label:'도입부', text:clean(intro.join('\n\n'))},
@@ -775,7 +766,6 @@ var CANON_TEXT = [
   '- 좌석: 프라이빗 룸 6~12명, 2층 단체석 최대 60명',
   '- 주차: 매장 앞 4대, 바로 옆 두무치 공영주차장',
   '- 자연산 모둠회: 소 90,000원 · 중 130,000원 · 대 160,000원 (모둠회는 "자연산 위주로"라고 쓴다)',
-  '- 자연산 대방어회: 2인 110,000원 · 3인 160,000원 · 4인 210,000원 (시세 변동 가능)',
   '- 대게 스페셜 코스: 2인 200,000원 · 3인 300,000원 · 4인 350,000원',
   '- 자연산 참가자미회, 자연산 도다리회, 자연산 물회 22,000원',
   '- 2020년부터 영일대해수욕장 앞(해안로 227-1)에서 운영',
@@ -787,7 +777,8 @@ var CANON_TEXT = [
   '3. 확인되지 않은 수치·리뷰 수·수상·할인·이벤트를 만들어 내지 않는다.',
   '4. 없는 메뉴나 다른 가격을 쓰지 않는다. 위 정본 가격만 쓴다.',
   '5. 과장 광고 문구("최고", "1등", "무조건")를 쓰지 않는다.',
-  '6. 이모지는 본문에 0~2개만. 문장은 짧게, 한국어로.'
+  '6. 대방어·대방어회 메뉴는 언급하지 않는다.',
+  '7. 이모지는 본문에 0~2개만. 문장은 짧게, 한국어로.'
 ].join('\n');
 
 var AI_TASKS = {
@@ -845,7 +836,7 @@ function buildInput(panel){
   if(panel === 'p1'){
     var wmap = {clear:'맑음',cloud:'흐림',rain:'비',snow:'눈',wind:'바람',cold:'추움'};
     var tmap = {am:'아침',lunch:'점심',pm:'오후',eve:'저녁',night:'영업 끝'};
-    var fmap = {none:'없음',daebangeo:'대방어회',daegae:'대게 스페셜',modum:'자연산 모둠회',mulhoe:'자연산 물회',group:'룸·단체석'};
+    var fmap = {none:'없음',daegae:'대게 스페셜',modum:'자연산 모둠회',mulhoe:'자연산 물회',group:'룸·단체석'};
     return '날짜: ' + d +
       '\n날씨: ' + (wmap[state.weather] || '특별히 없음') +
       '\n시간대: ' + (tmap[state.time] || '아침') +
@@ -855,7 +846,7 @@ function buildInput(panel){
   if(panel === 'p2') return ($('t2topic').value || '').trim() || '상대 글: 오늘도 장사 잘 되시길 바라는 짧은 글';
   if(panel === 'p3'){
     var wmap3 = {clear:'맑음',cloud:'흐림',rain:'비',snow:'눈',wind:'바람',cold:'추움'};
-    var fmap3 = {none:'없음',daebangeo:'대방어회',daegae:'대게 스페셜',modum:'자연산 모둠회',mulhoe:'자연산 물회',group:'송년회·단체'};
+    var fmap3 = {none:'없음',daegae:'대게 스페셜',modum:'자연산 모둠회',mulhoe:'자연산 물회',group:'송년회·단체'};
     return '날짜: ' + d +
       '\n날씨: ' + (wmap3[state.weather3] || '특별히 없음') +
       '\n강조 메뉴: ' + (fmap3[state.focus3] || '없음') +
