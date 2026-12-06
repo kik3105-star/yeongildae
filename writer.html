@@ -489,7 +489,7 @@ var SCENES = {
   none:[
     '회는 매일 건너편 두호항에서 어부가 잡아 올린 자연산 위주로 뜬다.',
     '우럭·광어 양식 대신 그날 들어온 자연산 위주로 낸다. 참돔, 참가자미, 잡어가 주로 올라온다.',
-    '사방이 통창이라 어느 자리에 앉아도 영일대 바다가 보인다. 바람 부는 날은 특히 창가가 좋다.'
+    '사방이 통창이라 어느 자리에 앉아도 영일대 바다가 보인다. 창가 자리는 일찍 찬다.'
   ]
 };
 var CLOSINGS = [
@@ -565,6 +565,7 @@ var BLOG_HOOKS = [
 /* ── 유틸 ───────────────────────────────────────────── */
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function sent(s){ s = String(s||'').trim(); if(!s) return ''; if(!/[.!?~♡ㅋㅎ]$/.test(s)) s += '.'; return s; }
 function clean(s){
   /* 옛 상호·금지 표현 자동 제거 */
   return String(s)
@@ -660,7 +661,7 @@ function genThread(){
   var tl = TIMELINES[t] || TIMELINES.am;
   var lines = [op];
   lines.push(Math.random() < 0.65 ? todayLine() + '. ' + tl : tl);
-  var topic = ($('t1topic').value || '').trim();
+  var topic = sent($('t1topic').value);
   if(topic) lines.push(topic);
   lines.push(pick(SCENES[f] || SCENES.none));
   lines.push(pick(CLOSINGS));
@@ -705,7 +706,7 @@ function genNews(){
   var w = state.weather3 || 'clear';
   var f = state.focus3 || 'none';
   var title = clean(todayLine() + ', ' + NEWS_WP[w] + ' ' + (NEWS_TS[f] || NEWS_TS.none));
-  var extra = ($('t3topic').value || '').trim();
+  var extra = sent($('t3topic').value);
 
   var body = [];
   body.push('영일대해수욕장 바로 앞, 영일대횟집입니다.');
