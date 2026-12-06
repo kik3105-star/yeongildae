@@ -128,7 +128,7 @@ textarea:focus,input:focus,select:focus{outline:none;border-color:var(--copper);
   color:#20160a;background:linear-gradient(150deg,var(--gold),var(--copper));cursor:pointer;
   box-shadow:0 8px 20px rgba(138,90,30,.28);display:flex;align-items:center;justify-content:center;gap:8px
 }
-html[data-theme="light"] .btn{color:#fff}
+html[data-theme="light"] .btn:not(.ghost){color:#fff}
 .btn:active{transform:scale(.985)}
 .btn[disabled]{opacity:.55;pointer-events:none}
 .btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none;font-size:14.5px;min-height:46px}
