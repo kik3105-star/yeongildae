@@ -92,6 +92,9 @@ main{max-width:760px;margin:0 auto;padding:16px 16px 10px}
 .visit::before{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border:1px solid rgba(193,154,75,.28);border-radius:50%}
 .visit::after{content:"";position:absolute;right:-10px;top:-10px;width:110px;height:110px;border:1px solid rgba(193,154,75,.18);border-radius:50%}
 .visit .kicker{color:var(--gold-soft)}
+.visit-photo{position:relative;z-index:1;margin:0 0 16px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06)}
+.visit-photo img{width:100%;height:auto;display:block}
+.visit-photo figcaption{font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.66);padding:7px 2px 0}
 .visit h2{font-family:"Noto Serif KR",Georgia,"Times New Roman",serif;font-size:24px;margin:4px 0 14px;color:#fff}
 .visit dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:13.5px;line-height:1.55}
 .visit dt{color:var(--gold-soft);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding-top:2px;white-space:nowrap}
@@ -109,6 +112,8 @@ footer{max-width:760px;margin:0 auto;padding:6px 16px 34px;color:var(--muted);fo
 .foot-langs{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:14px 0 12px}
 .foot-langs button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:#5d6673;background:#fff}
 .foot-langs button[aria-selected="true"]{border-color:var(--navy);color:var(--navy);font-weight:700}
+.foot-travel{margin:2px 0 6px}
+.foot-travel a{color:var(--navy);font-weight:700;border-bottom:1px solid rgba(193,154,75,.5);text-decoration:none}
 .foot-brand{font-family:"Noto Serif KR",Georgia,serif;font-size:13px;color:var(--navy);letter-spacing:.04em}
 .foot-hidden{display:none}
 
@@ -161,6 +166,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 16px 34px;color:var(--muted);fo
   <div class="foot-langs" id="footLangs" aria-label="Language"></div>
   <p class="foot-brand">영일대횟집 · Yeongildae Hoetjip</p>
   <p>경북 포항시 북구 해안로 227-1 · 054-242-0080</p>
+  <p class="foot-travel"><a href="https://pohang-travel.vercel.app" target="_blank" rel="noopener noreferrer">Pohang Travel Guide · 포항 여행 가이드</a></p>
   <p>© 2026 Yeongildae Hoetjip, Pohang</p>
 </footer>
 
@@ -189,13 +195,13 @@ const L = {
         { name: "Snow Crab", ko: "대게 · 시세",
           desc: "Priced by weight and the day’s market. Please ask our staff for today’s price.",
           price: "Market price" },
-        { name: "Assorted Sashimi Course", ko: "자연산 모둠회 (소/중/대)", img: "menu-hoe-natural-360.jpg",
+        { name: "Assorted Sashimi Course", ko: "자연산 모둠회 (소/중/대)", img: "images/menu-hoe-natural-600.jpg",
           desc: "The day’s wild-caught fish, chosen and sliced to order. The selection follows the season and the catch.",
           sizes: [["Small · 2 pax","₩90,000","소 · 2인"],["Medium · 3 pax","₩130,000","중 · 3인"],["Large · 4 pax","₩160,000","대 · 4인"]] },
         { name: "Plaice Sashimi Course", ko: "참가자미회 코스", img: "menu-plaice.jpg",
           desc: "Pohang plaice sliced thin — clean, mild and a little sweet.",
           sizes: [["Small · 2 pax","₩100,000","소 · 2인"],["Medium · 3 pax","₩140,000","중 · 3인"],["Large · 4 pax","₩170,000","대 · 4인"]] },
-        { name: "Wild Flounder Sashimi Course", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
+        { name: "Wild Flounder Sashimi Course", ko: "자연산 도다리회 코스", img: "images/menu-dodari-600.jpg",
           desc: "Wild flounder with a firm, springy bite and rich flavor.",
           sizes: [["Small · 2 pax","₩110,000","소 · 2인"],["Medium · 3 pax","₩150,000","중 · 3인"],["Large · 4 pax","₩180,000","대 · 4인"]] }
       ]},
@@ -210,7 +216,7 @@ const L = {
           desc: "With sea squirt for a fresh, briny aroma.", price: "₩22,000" },
         { name: "Plaice Mulhoe", ko: "참가자미물회",
           desc: "A Pohang favorite, made with plaice.", price: "₩23,000" },
-        { name: "Special Mulhoe", ko: "스페셜물회",
+        { name: "Special Mulhoe", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg",
           desc: "Sashimi and a seafood assortment on top, finished with laver flakes and sesame.", price: "₩27,000" },
         { name: "Flounder Mulhoe", ko: "도다리물회",
           desc: "Wild flounder in a light, clean broth.", price: "₩28,000" },
@@ -244,6 +250,7 @@ const L = {
     ],
     visit: {
       kicker: "Visit Us", title: "Visit Us",
+      photo: "Group table setting on the 2nd floor — up to 60 guests",
       rows: [
         ["Hours", "Every day 10:30 – 21:30 · Last order 20:30"],
         ["Phone", '<a href="' + TEL + '">054-242-0080</a>'],
@@ -270,13 +277,13 @@ const L = {
         { name: "ズワイガニ（時価）", ko: "대게 · 시세",
           desc: "重さと当日の相場で価格が変わります。本日の価格はスタッフまでお尋ねください。",
           price: "時価" },
-        { name: "刺身盛り合わせコース", ko: "자연산 모둠회 (소/중/대)", img: "menu-hoe-natural-360.jpg",
+        { name: "刺身盛り合わせコース", ko: "자연산 모둠회 (소/중/대)", img: "images/menu-hoe-natural-600.jpg",
           desc: "その日に入った天然魚を選んで盛り合わせます。季節と入荷により内容が変わります。",
           sizes: [["小 · 2名","₩90,000","소 · 2인"],["中 · 3名","₩130,000","중 · 3인"],["大 · 4名","₩160,000","대 · 4인"]] },
         { name: "カレイの刺身コース", ko: "참가자미회 코스", img: "menu-plaice.jpg",
           desc: "浦項近海のカレイを薄く引き、淡白で上品な甘みに。",
           sizes: [["小 · 2名","₩100,000","소 · 2인"],["中 · 3名","₩140,000","중 · 3인"],["大 · 4名","₩170,000","대 · 4인"]] },
-        { name: "天然マコガレイの刺身コース", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
+        { name: "天然マコガレイの刺身コース", ko: "자연산 도다리회 코스", img: "images/menu-dodari-600.jpg",
           desc: "天然マコガレイの弾力ある食感と旨みを楽しめます。",
           sizes: [["小 · 2名","₩110,000","소 · 2인"],["中 · 3名","₩150,000","중 · 3인"],["大 · 4名","₩180,000","대 · 4인"]] }
       ]},
@@ -288,7 +295,7 @@ const L = {
         { name: "天然魚の水刺身", ko: "자연산물회", desc: "その日に入った天然魚で仕立てます。", price: "₩22,000" },
         { name: "ホヤの水刺身", ko: "멍게물회", desc: "ホヤを加え、磯の香り豊かに。", price: "₩22,000" },
         { name: "カレイの水刺身", ko: "참가자미물회", desc: "浦項で人気のカレイを使った水刺身。", price: "₩23,000" },
-        { name: "スペシャル水刺身", ko: "스페셜물회", desc: "刺身と海鮮盛り合わせをのせ、刻み海苔とごまを添えて。", price: "₩27,000" },
+        { name: "スペシャル水刺身", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg", desc: "刺身と海鮮盛り合わせをのせ、刻み海苔とごまを添えて。", price: "₩27,000" },
         { name: "マコガレイの水刺身", ko: "도다리물회", desc: "天然マコガレイ入り、淡白で清爽。", price: "₩28,000" },
         { name: "アワビの水刺身", ko: "전복물회", desc: "アワビ3個をのせた贅沢な一杯。", price: "₩32,000" }
       ]},
@@ -319,6 +326,7 @@ const L = {
     ],
     visit: {
       kicker: "Access", title: "アクセス",
+      photo: "2階の団体席の一例（最大60名）",
       rows: [
         ["営業時間", "毎日 10:30 – 21:30（ラストオーダー 20:30）"],
         ["電話", '<a href="' + TEL + '">054-242-0080</a>'],
@@ -345,13 +353,13 @@ const L = {
         { name: "雪蟹（时价）", ko: "대게 · 시세",
           desc: "价格按重量与当日时价计算，请向店员询问今日价格。",
           price: "时价" },
-        { name: "综合生鱼片套餐", ko: "자연산 모둠회 (소/중/대)", img: "menu-hoe-natural-360.jpg",
+        { name: "综合生鱼片套餐", ko: "자연산 모둠회 (소/중/대)", img: "images/menu-hoe-natural-600.jpg",
           desc: "精选当日天然鲜鱼切片摆盘，内容随季节与进货变化。",
           sizes: [["小 · 2人","₩90,000","소 · 2인"],["中 · 3人","₩130,000","중 · 3인"],["大 · 4人","₩160,000","대 · 4인"]] },
         { name: "鲽鱼生鱼片套餐", ko: "참가자미회 코스", img: "menu-plaice.jpg",
           desc: "浦项近海鲽鱼薄切，清淡微甜。",
           sizes: [["小 · 2人","₩100,000","소 · 2인"],["中 · 3人","₩140,000","중 · 3인"],["大 · 4人","₩170,000","대 · 4인"]] },
-        { name: "天然比目鱼生鱼片套餐", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
+        { name: "天然比目鱼生鱼片套餐", ko: "자연산 도다리회 코스", img: "images/menu-dodari-600.jpg",
           desc: "天然比目鱼肉质紧实弹牙，鲜味十足。",
           sizes: [["小 · 2人","₩110,000","소 · 2인"],["中 · 3人","₩150,000","중 · 3인"],["大 · 4人","₩180,000","대 · 4인"]] }
       ]},
@@ -363,7 +371,7 @@ const L = {
         { name: "天然水拌生鱼片", ko: "자연산물회", desc: "使用当日到货的天然鲜鱼。", price: "₩22,000" },
         { name: "海鞘水拌生鱼片", ko: "멍게물회", desc: "加入海鞘，海味清香。", price: "₩22,000" },
         { name: "鲽鱼水拌生鱼片", ko: "참가자미물회", desc: "浦项人气鲽鱼水拌生鱼片。", price: "₩23,000" },
-        { name: "特选水拌生鱼片", ko: "스페셜물회", desc: "铺上生鱼片与海鲜拼盘，撒海苔碎和芝麻。", price: "₩27,000" },
+        { name: "特选水拌生鱼片", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg", desc: "铺上生鱼片与海鲜拼盘，撒海苔碎和芝麻。", price: "₩27,000" },
         { name: "比目鱼水拌生鱼片", ko: "도다리물회", desc: "加入天然比目鱼，清淡爽口。", price: "₩28,000" },
         { name: "鲍鱼水拌生鱼片", ko: "전복물회", desc: "铺上三只鲍鱼。", price: "₩32,000" }
       ]},
@@ -394,6 +402,7 @@ const L = {
     ],
     visit: {
       kicker: "Visit", title: "到店信息",
+      photo: "2楼团体席摆设（最多60人）",
       rows: [
         ["营业时间", "每天 10:30 – 21:30（最后点单 20:30）"],
         ["电话", '<a href="' + TEL + '">054-242-0080</a>'],
@@ -420,13 +429,13 @@ const L = {
         { name: "Centollo (según mercado)", ko: "대게 · 시세",
           desc: "El precio depende del peso y del mercado del día. Pregúntenos por el precio de hoy.",
           price: "Según mercado" },
-        { name: "Menú de sashimi variado", ko: "자연산 모둠회 (소/중/대)", img: "menu-hoe-natural-360.jpg",
+        { name: "Menú de sashimi variado", ko: "자연산 모둠회 (소/중/대)", img: "images/menu-hoe-natural-600.jpg",
           desc: "Pescado salvaje del día, elegido y cortado al momento. La selección cambia con la temporada y la pesca.",
           sizes: [["Pequeño · 2 pers.","₩90,000","소 · 2인"],["Mediano · 3 pers.","₩130,000","중 · 3인"],["Grande · 4 pers.","₩160,000","대 · 4인"]] },
         { name: "Menú de sashimi de platija", ko: "참가자미회 코스", img: "menu-plaice.jpg",
           desc: "Platija de Pohang cortada fina: sabor limpio, suave y ligeramente dulce.",
           sizes: [["Pequeño · 2 pers.","₩100,000","소 · 2인"],["Mediano · 3 pers.","₩140,000","중 · 3인"],["Grande · 4 pers.","₩170,000","대 · 4인"]] },
-        { name: "Menú de sashimi de lenguado salvaje", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
+        { name: "Menú de sashimi de lenguado salvaje", ko: "자연산 도다리회 코스", img: "images/menu-dodari-600.jpg",
           desc: "Lenguado salvaje de textura firme y elástica, con mucho sabor.",
           sizes: [["Pequeño · 2 pers.","₩110,000","소 · 2인"],["Mediano · 3 pers.","₩150,000","중 · 3인"],["Grande · 4 pers.","₩180,000","대 · 4인"]] }
       ]},
@@ -438,7 +447,7 @@ const L = {
         { name: "Mulhoe de pescado salvaje", ko: "자연산물회", desc: "Preparado con el pescado salvaje del día.", price: "₩22,000" },
         { name: "Mulhoe con ascidia", ko: "멍게물회", desc: "Con ascidia, de aroma marino y fresco.", price: "₩22,000" },
         { name: "Mulhoe de platija", ko: "참가자미물회", desc: "El favorito de Pohang, preparado con platija.", price: "₩23,000" },
-        { name: "Mulhoe especial", ko: "스페셜물회", desc: "Con sashimi y mariscos, terminado con alga y sésamo.", price: "₩27,000" },
+        { name: "Mulhoe especial", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg", desc: "Con sashimi y mariscos, terminado con alga y sésamo.", price: "₩27,000" },
         { name: "Mulhoe de lenguado salvaje", ko: "도다리물회", desc: "Lenguado salvaje en un caldo ligero y limpio.", price: "₩28,000" },
         { name: "Mulhoe con abulón", ko: "전복물회", desc: "Coronado con tres abulones.", price: "₩32,000" }
       ]},
@@ -469,6 +478,7 @@ const L = {
     ],
     visit: {
       kicker: "Visit", title: "Visítanos",
+      photo: "Mesa para grupos en la 2.ª planta — hasta 60 personas",
       rows: [
         ["Horario", "Todos los días 10:30 – 21:30 · última orden 20:30"],
         ["Teléfono", '<a href="' + TEL + '">054-242-0080</a>'],
@@ -495,13 +505,13 @@ const L = {
         { name: "Crabe des neiges (prix du marché)", ko: "대게 · 시세",
           desc: "Le prix dépend du poids et du marché du jour. Demandez-nous le prix du jour.",
           price: "Prix du marché" },
-        { name: "Menu sashimi assorti", ko: "자연산 모둠회 (소/중/대)", img: "menu-hoe-natural-360.jpg",
+        { name: "Menu sashimi assorti", ko: "자연산 모둠회 (소/중/대)", img: "images/menu-hoe-natural-600.jpg",
           desc: "Poissons sauvages du jour, choisis et tranchés à la commande. La sélection varie selon la saison et la pêche.",
           sizes: [["Petit · 2 pers.","₩90,000","소 · 2인"],["Moyen · 3 pers.","₩130,000","중 · 3인"],["Grand · 4 pers.","₩160,000","대 · 4인"]] },
         { name: "Menu sashimi de plie", ko: "참가자미회 코스", img: "menu-plaice.jpg",
           desc: "Plie de Pohang tranchée finement : saveur nette, douce et légèrement sucrée.",
           sizes: [["Petit · 2 pers.","₩100,000","소 · 2인"],["Moyen · 3 pers.","₩140,000","중 · 3인"],["Grand · 4 pers.","₩170,000","대 · 4인"]] },
-        { name: "Menu sashimi de cardeau sauvage", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
+        { name: "Menu sashimi de cardeau sauvage", ko: "자연산 도다리회 코스", img: "images/menu-dodari-600.jpg",
           desc: "Cardeau sauvage à la chair ferme et élastique, pleine de saveur.",
           sizes: [["Petit · 2 pers.","₩110,000","소 · 2인"],["Moyen · 3 pers.","₩150,000","중 · 3인"],["Grand · 4 pers.","₩180,000","대 · 4인"]] }
       ]},
@@ -513,7 +523,7 @@ const L = {
         { name: "Mulhoe de poisson sauvage", ko: "자연산물회", desc: "Préparé avec le poisson sauvage du jour.", price: "₩22,000" },
         { name: "Mulhoe à l’ascidie", ko: "멍게물회", desc: "Avec de l’ascidie, au parfum marin et frais.", price: "₩22,000" },
         { name: "Mulhoe de plie", ko: "참가자미물회", desc: "Le favori de Pohang, préparé avec de la plie.", price: "₩23,000" },
-        { name: "Mulhoe spécial", ko: "스페셜물회", desc: "Sashimi et fruits de mer, algues émiettées et sésame.", price: "₩27,000" },
+        { name: "Mulhoe spécial", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg", desc: "Sashimi et fruits de mer, algues émiettées et sésame.", price: "₩27,000" },
         { name: "Mulhoe de cardeau sauvage", ko: "도다리물회", desc: "Cardeau sauvage dans un bouillon léger et net.", price: "₩28,000" },
         { name: "Mulhoe aux ormeaux", ko: "전복물회", desc: "Garni de trois ormeaux.", price: "₩32,000" }
       ]},
@@ -544,6 +554,7 @@ const L = {
     ],
     visit: {
       kicker: "Visit", title: "Nous trouver",
+      photo: "Table de groupe au 2e étage — jusqu’à 60 personnes",
       rows: [
         ["Horaires", "Tous les jours 10:30 – 21:30 · dernière commande 20:30"],
         ["Téléphone", '<a href="' + TEL + '">054-242-0080</a>'],
@@ -588,6 +599,7 @@ function render(lang, push){
       ${sec.note ? `<p class="sec-note">${sec.note}</p>` : ""}
     </section>`).join("") + `
     <section class="visit">
+      <figure class="visit-photo"><img src="images/group-table-900.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"><figcaption>${d.visit.photo}</figcaption></figure>
       <p class="kicker">${d.visit.kicker}</p>
       <h2>${d.visit.title}</h2>
       <dl>${d.visit.rows.map(([k,v]) => `<dt>${k}</dt><dd>${safe(v)}</dd>`).join("")}</dl>
