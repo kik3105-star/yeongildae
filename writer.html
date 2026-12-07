@@ -423,6 +423,8 @@ var C = {
     '· 대게 스페셜 코스 2인 200,000원 · 3인 300,000원 · 4인 350,000원',
     '· 자연산 참가자미회 · 자연산 도다리회 · 자연산 물회 22,000원'
   ],
+  travel:'https://pohang-travel.vercel.app',
+  map:'https://naver.me/F5sws4KS',
   tags:'#자영업자이야기 #스하리1000명프로젝트'
 };
 
@@ -906,6 +908,14 @@ function blogKw(){
   return raw.replace(/^포항(시)?\s*/,'').replace(/^영일대\s*횟집\s*/,'').replace(/\s+/g,' ').trim();
 }
 
+/* 블로그 본문 맨 끝 고정 안내 (태그 블록 바로 위) */
+function blogEndBlock(){
+  return '예약·문의 ' + C.phone + '\n' +
+    '메뉴와 안내는 홈페이지에 정리해 두었습니다.\n' +
+    C.url + '\n' +
+    C.map;
+}
+
 function genBlog(){
   var S = BLOG_SITU[state.blogSitu] || BLOG_SITU.yearEnd;
   var kw = blogKw();
@@ -930,9 +940,12 @@ function genBlog(){
     paras.push((i+1) + '. ' + q[0]);
     paras.push(q[1].replace(/\{seats\}/g, seats));
     paras.push('[사진 ' + (i+2) + ']');
+    if(i === 0){
+      paras.push('포항 여행 동선은 여기에 정리해 두었습니다.\n' + C.travel);
+    }
   });
 
-  paras.push('메뉴와 안내는 홈페이지에 정리해 두었습니다.\n' + C.url);
+  paras.push(blogEndBlock());
   paras.push(S.tags);
 
   var body = clean(paras.join('\n\n'));
@@ -1021,7 +1034,12 @@ var AI_TASKS = {
       '- 도입 2문단(각 2~3문장). 지역·바다·계절감을 살린다.\n' +
       '- 이어서 질문형 소제목 7개를 "1. ...?" 형식으로 쓰고, 각 소제목 아래 답 2~4문장. 소제목에는 물음표를 반드시 붙인다.\n' +
       '- 각 답이 끝나면 "[사진 2]"부터 "[사진 8]"까지 차례로 한 줄씩 넣는다. 사진 자리 아래에 파일명·설명 줄은 절대 넣지 않는다.\n' +
-      '- 마지막에 "메뉴와 안내는 홈페이지에 정리해 두었습니다." 다음 줄에 "https://영일대횟집.kr"을 쓴다.\n' +
+      '- 본문 중간, 1번 또는 2번 질문의 답이 끝난 자리에 포항 여행 가이드 링크 "https://pohang-travel.vercel.app"를 단독 줄로 넣는다. 링크 앞에 짧은 안내 한 줄을 붙여도 된다.\n' +
+      '- 마지막은 태그 바로 위에 아래 네 줄을 한 줄씩 그대로 쓴다. 다른 인사말이나 맺음말을 덧붙이지 않는다.\n' +
+      '  예약·문의 054-242-0080\n' +
+      '  메뉴와 안내는 홈페이지에 정리해 두었습니다.\n' +
+      '  https://영일대횟집.kr\n' +
+      '  https://naver.me/F5sws4KS\n' +
       '- 태그: 12~14개, 각 단어 앞에 #을 붙이고 쉼표 없이 한 줄로. 맨 끝은 반드시 "#서이추 #서이추환영".\n' +
       '- 모둠회는 "소 90,000원·중 130,000원·대 160,000원"으로 쓰고 "자연산 위주로"라고 쓴다.\n' +
       '- 인원은 입력에 적힌 자리 기준으로 쓴다(단독룸 6~12명, 2층 단체석 20~30명대·최대 60명).\n' +
@@ -1150,6 +1168,7 @@ function run(panel){
         var t1 = clean(j['제목1'] || '');
         var body = clean(j['본문'] || '');
         var tags = clean(j['태그'] || '');
+        if(body && body.indexOf('naver.me') < 0) body += '\n\n' + blogEndBlock();
         if(tags && body.indexOf('#서이추') < 0) body += '\n\n' + tags;
         if(t1) blocks.push({ label:'제목 (1안 확정)', text: t1 });
         if(body) blocks.push({ label:'본문 + 태그 (한 번에 복사)', text: body });
