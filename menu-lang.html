@@ -139,7 +139,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 16px 34px;color:var(--muted);fo
     <p class="eyebrow">Pohang · Yeongildae Beach</p>
     <h1><span class="brand-ko">영일대횟집</span><span class="brand-en">Yeongildae Hoetjip</span></h1>
     <p class="tagline" id="tagline">Fresh wild seafood and cold mulhoe, a step from Yeongildae Beach</p>
-    <div class="hero-badges"><span class="badge">5 Languages</span><span class="badge">Wild-caught Seafood</span></div>
+    <div class="hero-badges"><span class="badge">5 Languages</span><span class="badge">Table QR Menu</span></div>
     <p class="hero-ko">포항 영일대해수욕장 앞 · 경북 포항시 북구 해안로 227-1</p>
   </div>
 </header>
@@ -177,8 +177,8 @@ const TEL = "tel:0542420080";
 const L = {
   en: {
     htmlLang: "en",
-    label: "English",
-    tagline: "Fresh wild seafood and cold mulhoe, a step from Yeongildae Beach",
+    label: "English", docTitle: "English Menu · 영일대횟집 Yeongildae Hoetjip",
+    tagline: "Fresh seafood and cold mulhoe, a step from Yeongildae Beach",
     priceNote: "Prices are in Korean won (KRW) and include VAT. The menu may change with the day’s catch.",
     sections: [
       { id: "signature", kicker: "Signature", title: "Signature Dishes", ko: "대표 메뉴", items: [
@@ -194,8 +194,8 @@ const L = {
         { name: "Plaice Sashimi Course", ko: "참가자미회 코스", img: "menu-plaice.jpg",
           desc: "Pohang plaice sliced thin — clean, mild and a little sweet.",
           sizes: [["Small · 2 pax","₩100,000","소 · 2인"],["Medium · 3 pax","₩140,000","중 · 3인"],["Large · 4 pax","₩170,000","대 · 4인"]] },
-        { name: "Wild Olive Flounder Sashimi Course", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
-          desc: "Wild olive flounder with a firm, springy bite and rich flavor.",
+        { name: "Wild Flounder Sashimi Course", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
+          desc: "Wild flounder with a firm, springy bite and rich flavor.",
           sizes: [["Small · 2 pax","₩110,000","소 · 2인"],["Medium · 3 pax","₩150,000","중 · 3인"],["Large · 4 pax","₩180,000","대 · 4인"]] }
       ]},
       { id: "mulhoe", kicker: "Mulhoe", title: "Mulhoe & Rice Bowls", ko: "물회 or 덮밥",
@@ -211,8 +211,8 @@ const L = {
           desc: "A Pohang favorite, made with plaice.", price: "₩23,000" },
         { name: "Special Mulhoe", ko: "스페셜물회",
           desc: "Sashimi and a seafood assortment on top, finished with laver flakes and sesame.", price: "₩27,000" },
-        { name: "Olive Flounder Mulhoe", ko: "도다리물회",
-          desc: "Wild olive flounder in a light, clean broth.", price: "₩28,000" },
+        { name: "Flounder Mulhoe", ko: "도다리물회",
+          desc: "Wild flounder in a light, clean broth.", price: "₩28,000" },
         { name: "Abalone Mulhoe", ko: "전복물회",
           desc: "Topped with three abalone.", price: "₩32,000" }
       ]},
@@ -258,8 +258,8 @@ const L = {
 
   ja: {
     htmlLang: "ja",
-    label: "日本語",
-    tagline: "迎日台（ヨンイルデ）海水浴場のすぐそばで、天然魚と水刺身を",
+    label: "日本語", docTitle: "日本語メニュー · 영일대횟집",
+    tagline: "迎日台（ヨンイルデ）海水浴場のすぐそばで、新鮮な魚と水刺身を",
     priceNote: "表示価格は韓国ウォン（KRW）・VAT込みです。仕入れにより内容・価格が変わる場合があります。",
     sections: [
       { id: "signature", kicker: "Signature", title: "看板メニュー", ko: "대표 메뉴", items: [
@@ -275,8 +275,8 @@ const L = {
         { name: "カレイの刺身コース", ko: "참가자미회 코스", img: "menu-plaice.jpg",
           desc: "浦項近海のカレイを薄く引き、淡白で上品な甘みに。",
           sizes: [["小 · 2名","₩100,000","소 · 2인"],["中 · 3名","₩140,000","중 · 3인"],["大 · 4名","₩170,000","대 · 4인"]] },
-        { name: "天然ヒラメの刺身コース", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
-          desc: "天然ヒラメの弾力ある食感と旨みを楽しめます。",
+        { name: "天然マコガレイの刺身コース", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
+          desc: "天然マコガレイの弾力ある食感と旨みを楽しめます。",
           sizes: [["小 · 2名","₩110,000","소 · 2인"],["中 · 3名","₩150,000","중 · 3인"],["大 · 4名","₩180,000","대 · 4인"]] }
       ]},
       { id: "mulhoe", kicker: "Mulhoe", title: "水刺身・ご飯もの", ko: "물회 or 덮밥",
@@ -288,7 +288,7 @@ const L = {
         { name: "ホヤの水刺身", ko: "멍게물회", desc: "ホヤを加え、磯の香り豊かに。", price: "₩22,000" },
         { name: "カレイの水刺身", ko: "참가자미물회", desc: "浦項で人気のカレイを使った水刺身。", price: "₩23,000" },
         { name: "スペシャル水刺身", ko: "스페셜물회", desc: "刺身と海鮮盛り合わせをのせ、刻み海苔とごまを添えて。", price: "₩27,000" },
-        { name: "ヒラメの水刺身", ko: "도다리물회", desc: "天然ヒラメ入り、淡白で清爽。", price: "₩28,000" },
+        { name: "マコガレイの水刺身", ko: "도다리물회", desc: "天然マコガレイ入り、淡白で清爽。", price: "₩28,000" },
         { name: "アワビの水刺身", ko: "전복물회", desc: "アワビ3個をのせた贅沢な一杯。", price: "₩32,000" }
       ]},
       { id: "rice", kicker: "Rice & Sides", title: "ご飯・追加メニュー", ko: "식사류 · 추가메뉴", items: [
@@ -333,8 +333,8 @@ const L = {
 
   zh: {
     htmlLang: "zh-Hans",
-    label: "中文",
-    tagline: "迎日台海水浴场旁，天然鲜鱼与水拌生鱼片",
+    label: "中文", docTitle: "中文菜单 · 영일대횟집",
+    tagline: "迎日台海水浴场旁，新鲜海鲜与水拌生鱼片",
     priceNote: "价格为韩元（KRW），含附加税。菜单与价格可能随当日进货调整。",
     sections: [
       { id: "signature", kicker: "Signature", title: "招牌菜", ko: "대표 메뉴", items: [
@@ -408,8 +408,8 @@ const L = {
 
   es: {
     htmlLang: "es",
-    label: "Español",
-    tagline: "Pescado salvaje y mulhoe bien frío, junto a la playa de Yeongildae",
+    label: "Español", docTitle: "Menú en español · 영일대횟집",
+    tagline: "Pescado fresco y mulhoe bien frío, junto a la playa de Yeongildae",
     priceNote: "Precios en wones coreanos (KRW), IVA incluido. La carta puede variar según la pesca del día.",
     sections: [
       { id: "signature", kicker: "Signature", title: "Especialidades", ko: "대표 메뉴", items: [
@@ -483,8 +483,8 @@ const L = {
 
   fr: {
     htmlLang: "fr",
-    label: "Français",
-    tagline: "Poisson sauvage et mulhoe glacé, à deux pas de la plage de Yeongildae",
+    label: "Français", docTitle: "Carte en français · 영일대횟집",
+    tagline: "Poisson frais et mulhoe glacé, à deux pas de la plage de Yeongildae",
     priceNote: "Prix en wons coréens (KRW), TVA incluse. La carte peut changer selon la pêche du jour.",
     sections: [
       { id: "signature", kicker: "Signature", title: "Spécialités", ko: "대표 메뉴", items: [
@@ -500,8 +500,8 @@ const L = {
         { name: "Menu sashimi de plie", ko: "참가자미회 코스", img: "menu-plaice.jpg",
           desc: "Plie de Pohang tranchée finement : saveur nette, douce et légèrement sucrée.",
           sizes: [["Petit · 2 pers.","₩100,000","소 · 2인"],["Moyen · 3 pers.","₩140,000","중 · 3인"],["Grand · 4 pers.","₩170,000","대 · 4인"]] },
-        { name: "Menu sashimi de turbot sauvage", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
-          desc: "Turbot sauvage à la chair ferme et élastique, pleine de saveur.",
+        { name: "Menu sashimi de cardeau sauvage", ko: "자연산 도다리회 코스", img: "menu-dodari-360.jpg",
+          desc: "Cardeau sauvage à la chair ferme et élastique, pleine de saveur.",
           sizes: [["Petit · 2 pers.","₩110,000","소 · 2인"],["Moyen · 3 pers.","₩150,000","중 · 3인"],["Grand · 4 pers.","₩180,000","대 · 4인"]] }
       ]},
       { id: "mulhoe", kicker: "Mulhoe", title: "Mulhoe et bols de riz", ko: "물회 or 덮밥",
@@ -513,7 +513,7 @@ const L = {
         { name: "Mulhoe à l’ascidie", ko: "멍게물회", desc: "Avec de l’ascidie, au parfum marin et frais.", price: "₩22,000" },
         { name: "Mulhoe de plie", ko: "참가자미물회", desc: "Le favori de Pohang, préparé avec de la plie.", price: "₩23,000" },
         { name: "Mulhoe spécial", ko: "스페셜물회", desc: "Sashimi et fruits de mer, algues émiettées et sésame.", price: "₩27,000" },
-        { name: "Mulhoe de turbot sauvage", ko: "도다리물회", desc: "Turbot sauvage dans un bouillon léger et net.", price: "₩28,000" },
+        { name: "Mulhoe de cardeau sauvage", ko: "도다리물회", desc: "Cardeau sauvage dans un bouillon léger et net.", price: "₩28,000" },
         { name: "Mulhoe aux ormeaux", ko: "전복물회", desc: "Garni de trois ormeaux.", price: "₩32,000" }
       ]},
       { id: "rice", kicker: "Rice & Sides", title: "Riz et accompagnements", ko: "식사류 · 추가메뉴", items: [
@@ -573,7 +573,7 @@ function itemHTML(it){
 function render(lang, push){
   const d = L[lang] || L.en;
   document.documentElement.lang = d.htmlLang;
-  document.title = `${d.label} Menu · 영일대횟집 Yeongildae Hoetjip`;
+  document.title = d.docTitle;
   document.getElementById("tagline").textContent = d.tagline;
 
   document.querySelectorAll("#langbar button, #footLangs button").forEach(b => {
@@ -610,6 +610,10 @@ document.addEventListener("click", e => {
 
 const initial = (location.hash || "").replace("#","");
 render(L[initial] ? initial : "en", false);
+window.addEventListener("hashchange", () => {
+  const l = (location.hash || "").replace("#","");
+  if (L[l]) render(l, false);
+});
 </script>
 </body>
 </html>
