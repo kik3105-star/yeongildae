@@ -123,10 +123,13 @@ html.has-reveal [data-reveal].is-in{opacity:1;animation:rv-up .55s cubic-bezier(
 .nav{display:flex;gap:26px;font-size:13px;color:#cdc3b5}
 .nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .nav a:hover{color:#fff;border-color:var(--copper)}
+.nav a.nav-global{color:#eadcbb;font-weight:600;white-space:nowrap}
+.nav a.nav-global .ng-text{margin-left:4px}
 .head-call{font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--copper-soft);border:1px solid rgba(192,138,78,.5);border-radius:999px;padding:8px 16px;white-space:nowrap;transition:background .2s,color .2s,translate .25s cubic-bezier(.22,1,.36,1)}
 .head-call:hover{background:var(--copper);color:#1a1206;border-color:var(--copper)}
 @media (max-width:900px){.nav{display:none}}
-@media (min-width:901px) and (max-width:1120px){.nav{gap:15px;font-size:12.2px}}
+@media (min-width:901px) and (max-width:1240px){.nav{gap:16px;font-size:12.2px}}
+@media (min-width:901px) and (max-width:1120px){.nav{gap:12px;font-size:12px}.nav a.nav-global .ng-text{display:none}}
 @media (max-width:430px){.head-inner{height:60px;padding:0 16px;gap:12px}.brand-mark{font-size:17px}.head-call{padding:7px 12px;font-size:11.5px}}
 
 /* ---------- hero ---------- */
@@ -594,7 +597,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 @media (max-width:620px){.breadcrumb{padding-bottom:16px}.breadcrumb ol{font-size:11px}}
 
 /* ---------- fixed bar ---------- */
-.fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;height:62px;display:grid;grid-template-columns:1fr 1.35fr 1fr .8fr;background:rgba(12,10,9,.96);border-top:1px solid #2a251f;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;height:62px;display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr .8fr;background:rgba(12,10,9,.96);border-top:1px solid #2a251f;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .fixed-bar a{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;letter-spacing:.02em;border-right:1px solid #221e19;color:#e8e0d4}
 .fixed-bar a:last-child{border-right:0}
 .fixed-bar a:nth-child(2){background:var(--copper);color:#180f04}
@@ -804,6 +807,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
       <a href="#reviews">고객 후기</a>
       <a href="#gallery">갤러리</a>
       <a href="#visit">오시는 길</a>
+      <a class="nav-global" href="menu-lang.html" aria-label="다국어 메뉴 · English, 日本語, 中文, Español, Français"><span aria-hidden="true">🌐</span><span class="ng-text">Global</span></a>
     </nav>
     <a class="head-call" href="tel:0542420080">054-242-0080</a>
   </div>
@@ -832,6 +836,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
           <a class="btn solid" href="https://m.place.naver.com/restaurant/37725868/home?entry=pll" target="_blank" rel="noopener noreferrer">예약 확인</a>
           <a class="btn ghost" href="tel:0542420080">전화하기</a>
           <a class="btn ghost" href="https://map.naver.com/p/search/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer">오시는 길</a>
+          <a class="btn ghost" href="menu-lang.html">🌐 English Menu</a>
         </div>
         <ul class="hero-facts">
         <li><span>오션뷰</span><strong>사방 통창 · 전 좌석 바다 조망</strong></li>
@@ -1906,6 +1911,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
   <p class="sns-sub">네이버 블로그 · <a href="https://blog.naver.com/kik3105" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 kik3105 (새 창)">kik3105</a> · <a href="https://blog.naver.com/kig3105" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 kig3105 (새 창)">kig3105</a> · <a href="https://blog.naver.com/kik7889" target="_blank" rel="noopener noreferrer" aria-label="영일대횟집 네이버 블로그 kik7889 (새 창)">kik7889</a></p>
 </div>
     <nav class="foot-links" aria-label="안내 페이지">
+      <a href="menu-lang.html">🌐 다국어 메뉴 (English · 日本語 · 中文 · Español · Français)</a>
       <a href="menu.html">전체 메뉴</a>
       <a href="group-dining.html">단체·프라이빗 룸</a>
       <a href="ulleung-ferry.html">울릉도 배편·영일만항</a>
@@ -1933,6 +1939,7 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
 <nav class="fixed-bar" aria-label="빠른 메뉴">
   <a href="tel:0542420080">전화</a>
   <a href="https://m.place.naver.com/restaurant/37725868/booking" target="_blank" rel="noopener noreferrer">네이버 예약</a>
+  <a href="menu-lang.html">🌐 Global</a>
   <a href="https://map.naver.com/p/search/%EC%98%81%EC%9D%BC%EB%8C%80%ED%9A%9F%EC%A7%91" target="_blank" rel="noopener noreferrer">오시는 길</a>
   <a href="#sns">SNS</a>
 </nav>

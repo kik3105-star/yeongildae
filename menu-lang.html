@@ -112,6 +112,8 @@ footer{max-width:760px;margin:0 auto;padding:6px 16px 34px;color:var(--muted);fo
 .foot-langs{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:14px 0 12px}
 .foot-langs button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:#5d6673;background:#fff}
 .foot-langs button[aria-selected="true"]{border-color:var(--navy);color:var(--navy);font-weight:700}
+.foot-home{margin:2px 0 6px}
+.foot-home a{color:var(--navy);font-weight:700;border-bottom:1px solid rgba(193,154,75,.5);text-decoration:none}
 .foot-travel{margin:2px 0 6px}
 .foot-travel a{color:var(--navy);font-weight:700;border-bottom:1px solid rgba(193,154,75,.5);text-decoration:none}
 .foot-brand{font-family:"Noto Serif KR",Georgia,serif;font-size:13px;color:var(--navy);letter-spacing:.04em}
@@ -165,6 +167,7 @@ footer{max-width:760px;margin:0 auto;padding:6px 16px 34px;color:var(--muted);fo
 <footer>
   <div class="foot-langs" id="footLangs" aria-label="Language"></div>
   <p class="foot-brand">영일대횟집 · Yeongildae Hoetjip</p>
+  <p class="foot-home"><a href="index.html">영일대횟집 홈페이지로 돌아가기 · Back to restaurant page</a></p>
   <p>경북 포항시 북구 해안로 227-1 · 054-242-0080</p>
   <p class="foot-travel"><a href="https://pohang-travel.vercel.app" target="_blank" rel="noopener noreferrer">Pohang Travel Guide · 포항 여행 가이드</a></p>
   <p>© 2026 Yeongildae Hoetjip, Pohang</p>
@@ -210,7 +213,7 @@ const L = {
         items: [
         { name: "Yeongildae Mulhoe", ko: "영일대물회", img: "menu-mulhoe-pour-360.jpg",
           desc: "Our house cold fish soup, with icy fruit broth served on the side. Mix in chili sauce, or have it over rice.", price: "₩19,000" },
-        { name: "Wild Fish Mulhoe", ko: "자연산물회",
+        { name: "Wild Fish Mulhoe", ko: "자연산물회", img: "menu-natural-mulhoe.jpg",
           desc: "Made with the wild fish that came in that morning.", price: "₩22,000" },
         { name: "Sea Squirt Mulhoe", ko: "멍게물회", img: "images/menu-meongge-600.jpg",
           desc: "With sea squirt for a fresh, briny aroma.", price: "₩22,000" },
@@ -218,9 +221,9 @@ const L = {
           desc: "A Pohang favorite, made with plaice.", price: "₩23,000" },
         { name: "Special Mulhoe", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg",
           desc: "Sashimi and a seafood assortment on top, finished with laver flakes and sesame.", price: "₩27,000" },
-        { name: "Flounder Mulhoe", ko: "도다리물회",
+        { name: "Flounder Mulhoe", ko: "도다리물회", img: "menu-dodari-mulhoe.jpg",
           desc: "Wild flounder in a light, clean broth.", price: "₩28,000" },
-        { name: "Abalone Mulhoe", ko: "전복물회",
+        { name: "Abalone Mulhoe", ko: "전복물회", img: "menu-jeonbok-mulhoe.jpg",
           desc: "Topped with three abalone.", price: "₩32,000" }
       ]},
       { id: "rice", kicker: "Rice & Sides", title: "Rice & Sides", ko: "식사류 · 추가메뉴", items: [
@@ -292,12 +295,12 @@ const L = {
         items: [
         { name: "ヨンイルデ水刺身（ムルフェ）", ko: "영일대물회", img: "menu-mulhoe-pour-360.jpg",
           desc: "氷入りのフルーツ出汁を別添え。コチュジャンを混ぜても、ご飯にのせても。", price: "₩19,000" },
-        { name: "天然魚の水刺身", ko: "자연산물회", desc: "その日に入った天然魚で仕立てます。", price: "₩22,000" },
+        { name: "天然魚の水刺身", ko: "자연산물회", img: "menu-natural-mulhoe.jpg", desc: "その日に入った天然魚で仕立てます。", price: "₩22,000" },
         { name: "ホヤの水刺身", ko: "멍게물회", img: "images/menu-meongge-600.jpg", desc: "ホヤを加え、磯の香り豊かに。", price: "₩22,000" },
         { name: "カレイの水刺身", ko: "참가자미물회", img: "menu-natural-mulhoe.jpg", desc: "浦項で人気のカレイを使った水刺身。", price: "₩23,000" },
         { name: "スペシャル水刺身", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg", desc: "刺身と海鮮盛り合わせをのせ、刻み海苔とごまを添えて。", price: "₩27,000" },
-        { name: "マコガレイの水刺身", ko: "도다리물회", desc: "天然マコガレイ入り、淡白で清爽。", price: "₩28,000" },
-        { name: "アワビの水刺身", ko: "전복물회", desc: "アワビ3個をのせた贅沢な一杯。", price: "₩32,000" }
+        { name: "マコガレイの水刺身", ko: "도다리물회", img: "menu-dodari-mulhoe.jpg", desc: "天然マコガレイ入り、淡白で清爽。", price: "₩28,000" },
+        { name: "アワビの水刺身", ko: "전복물회", img: "menu-jeonbok-mulhoe.jpg", desc: "アワビ3個をのせた贅沢な一杯。", price: "₩32,000" }
       ]},
       { id: "rice", kicker: "Rice & Sides", title: "ご飯・追加メニュー", ko: "식사류 · 추가메뉴", items: [
         { name: "刺身寿司 12貫", ko: "모둠회초밥 12P", img: "menu-sushi.jpg",
@@ -368,12 +371,12 @@ const L = {
         items: [
         { name: "迎日台水拌生鱼片", ko: "영일대물회", img: "menu-mulhoe-pour-360.jpg",
           desc: "冰镇水果汤底另附，可加辣椒酱拌食，也可加饭做成盖饭。", price: "₩19,000" },
-        { name: "天然水拌生鱼片", ko: "자연산물회", desc: "使用当日到货的天然鲜鱼。", price: "₩22,000" },
+        { name: "天然水拌生鱼片", ko: "자연산물회", img: "menu-natural-mulhoe.jpg", desc: "使用当日到货的天然鲜鱼。", price: "₩22,000" },
         { name: "海鞘水拌生鱼片", ko: "멍게물회", img: "images/menu-meongge-600.jpg", desc: "加入海鞘，海味清香。", price: "₩22,000" },
         { name: "鲽鱼水拌生鱼片", ko: "참가자미물회", img: "menu-natural-mulhoe.jpg", desc: "浦项人气鲽鱼水拌生鱼片。", price: "₩23,000" },
         { name: "特选水拌生鱼片", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg", desc: "铺上生鱼片与海鲜拼盘，撒海苔碎和芝麻。", price: "₩27,000" },
-        { name: "比目鱼水拌生鱼片", ko: "도다리물회", desc: "加入天然比目鱼，清淡爽口。", price: "₩28,000" },
-        { name: "鲍鱼水拌生鱼片", ko: "전복물회", desc: "铺上三只鲍鱼。", price: "₩32,000" }
+        { name: "比目鱼水拌生鱼片", ko: "도다리물회", img: "menu-dodari-mulhoe.jpg", desc: "加入天然比目鱼，清淡爽口。", price: "₩28,000" },
+        { name: "鲍鱼水拌生鱼片", ko: "전복물회", img: "menu-jeonbok-mulhoe.jpg", desc: "铺上三只鲍鱼。", price: "₩32,000" }
       ]},
       { id: "rice", kicker: "Rice & Sides", title: "主食·加菜", ko: "식사류 · 추가메뉴", items: [
         { name: "综合生鱼片寿司 12贯", ko: "모둠회초밥 12P", img: "menu-sushi.jpg",
@@ -444,12 +447,12 @@ const L = {
         items: [
         { name: "Mulhoe de Yeongildae", ko: "영일대물회", img: "menu-mulhoe-pour-360.jpg",
           desc: "Nuestra sopa fría de pescado, con caldo helado de fruta aparte. Mézclela con salsa de chili o tómela con arroz.", price: "₩19,000" },
-        { name: "Mulhoe de pescado salvaje", ko: "자연산물회", desc: "Preparado con el pescado salvaje del día.", price: "₩22,000" },
+        { name: "Mulhoe de pescado salvaje", ko: "자연산물회", img: "menu-natural-mulhoe.jpg", desc: "Preparado con el pescado salvaje del día.", price: "₩22,000" },
         { name: "Mulhoe con ascidia", ko: "멍게물회", img: "images/menu-meongge-600.jpg", desc: "Con ascidia, de aroma marino y fresco.", price: "₩22,000" },
         { name: "Mulhoe de platija", ko: "참가자미물회", img: "menu-natural-mulhoe.jpg", desc: "El favorito de Pohang, preparado con platija.", price: "₩23,000" },
         { name: "Mulhoe especial", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg", desc: "Con sashimi y mariscos, terminado con alga y sésamo.", price: "₩27,000" },
-        { name: "Mulhoe de lenguado salvaje", ko: "도다리물회", desc: "Lenguado salvaje en un caldo ligero y limpio.", price: "₩28,000" },
-        { name: "Mulhoe con abulón", ko: "전복물회", desc: "Coronado con tres abulones.", price: "₩32,000" }
+        { name: "Mulhoe de lenguado salvaje", ko: "도다리물회", img: "menu-dodari-mulhoe.jpg", desc: "Lenguado salvaje en un caldo ligero y limpio.", price: "₩28,000" },
+        { name: "Mulhoe con abulón", ko: "전복물회", img: "menu-jeonbok-mulhoe.jpg", desc: "Coronado con tres abulones.", price: "₩32,000" }
       ]},
       { id: "rice", kicker: "Rice & Sides", title: "Arroces y guarniciones", ko: "식사류 · 추가메뉴", items: [
         { name: "Sushi de sashimi variado · 12 piezas", ko: "모둠회초밥 12P", img: "menu-sushi.jpg",
@@ -520,12 +523,12 @@ const L = {
         items: [
         { name: "Mulhoe de Yeongildae", ko: "영일대물회", img: "menu-mulhoe-pour-360.jpg",
           desc: "Notre soupe froide de poisson, bouillon glacé aux fruits servi à part. À mélanger avec la sauce pimentée ou à servir sur du riz.", price: "₩19,000" },
-        { name: "Mulhoe de poisson sauvage", ko: "자연산물회", desc: "Préparé avec le poisson sauvage du jour.", price: "₩22,000" },
+        { name: "Mulhoe de poisson sauvage", ko: "자연산물회", img: "menu-natural-mulhoe.jpg", desc: "Préparé avec le poisson sauvage du jour.", price: "₩22,000" },
         { name: "Mulhoe à l’ascidie", ko: "멍게물회", img: "images/menu-meongge-600.jpg", desc: "Avec de l’ascidie, au parfum marin et frais.", price: "₩22,000" },
         { name: "Mulhoe de plie", ko: "참가자미물회", img: "menu-natural-mulhoe.jpg", desc: "Le favori de Pohang, préparé avec de la plie.", price: "₩23,000" },
         { name: "Mulhoe spécial", ko: "스페셜물회", img: "images/menu-mulhoe-special-600.jpg", desc: "Sashimi et fruits de mer, algues émiettées et sésame.", price: "₩27,000" },
-        { name: "Mulhoe de cardeau sauvage", ko: "도다리물회", desc: "Cardeau sauvage dans un bouillon léger et net.", price: "₩28,000" },
-        { name: "Mulhoe aux ormeaux", ko: "전복물회", desc: "Garni de trois ormeaux.", price: "₩32,000" }
+        { name: "Mulhoe de cardeau sauvage", ko: "도다리물회", img: "menu-dodari-mulhoe.jpg", desc: "Cardeau sauvage dans un bouillon léger et net.", price: "₩28,000" },
+        { name: "Mulhoe aux ormeaux", ko: "전복물회", img: "menu-jeonbok-mulhoe.jpg", desc: "Garni de trois ormeaux.", price: "₩32,000" }
       ]},
       { id: "rice", kicker: "Rice & Sides", title: "Riz et accompagnements", ko: "식사류 · 추가메뉴", items: [
         { name: "Sushi sashimi assorti · 12 pièces", ko: "모둠회초밥 12P", img: "menu-sushi.jpg",
