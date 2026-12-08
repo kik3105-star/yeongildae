@@ -207,6 +207,10 @@ footer a{color:#c9bda9;border-bottom:1px solid rgba(224,178,115,.28)}
   .row.hasimg{gap:10px}
   .thumb{width:62px;height:62px}
   .rdesc{font-size:11.8px}
+  .row.wide{grid-template-columns:auto 1fr;grid-template-areas:"th txt" "act act";align-items:start}
+  .row.wide .thumb{grid-area:th}
+  .row.wide .rtext{grid-area:txt}
+  .row.wide .rright{grid-area:act;flex-direction:row;justify-content:flex-end;align-items:center;gap:12px;margin-top:4px}
 }
 @media (max-width:359px){
   .btn-copy{font-size:13.5px;gap:5px}
@@ -422,7 +426,7 @@ footer a{color:#c9bda9;border-bottom:1px solid rgba(224,178,115,.28)}
       </article>
 
       <ul class="rows">
-        <li class="row hasimg addable" data-id="crab-market" data-name="대게 (시세 확인)" data-price="0" data-market="1">
+        <li class="row hasimg wide addable" data-id="crab-market" data-name="대게 (시세 확인)" data-price="0" data-market="1">
           <div class="thumb"><img src="menu-daegae-claw.jpg" alt="대게 다리" width="1000" height="750" loading="lazy" decoding="async"></div>
           <div class="rtext">
             <h3>대게 <span class="tag">시세</span></h3>
