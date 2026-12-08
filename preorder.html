@@ -226,7 +226,7 @@ footer a{color:#c9bda9;border-bottom:1px solid rgba(224,178,115,.28)}
 .sheet-panel h2{font-family:"Noto Serif KR",serif;font-size:17px;margin:0 0 6px;line-height:1.5;font-weight:600}
 .sheet-hint{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.65}
 .sheet-hint.ok{color:#a8d69c}
-#sheetText{width:100%;min-height:210px;resize:vertical;background:#0b0908;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:13px;line-height:1.8;padding:12px}
+#sheetText{width:100%;min-height:150px;max-height:52vh;resize:none;background:#0b0908;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:13px;line-height:1.8;padding:12px}
 .sheet-actions{display:flex;gap:8px;margin-top:12px}
 .btn-big{flex:1;min-height:48px;border-radius:12px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
 .btn-big.gold{background:linear-gradient(180deg,#f0c887,#cf9a4f);color:#1b1206}
@@ -916,6 +916,8 @@ footer a{color:#c9bda9;border-bottom:1px solid rgba(224,178,115,.28)}
 
   function openSheet(text, copied){
     sheetText.value = text;
+    sheetText.style.height = "auto";
+    sheetText.style.height = Math.min(sheetText.scrollHeight + 4, Math.round(window.innerHeight * 0.5)) + "px";
     sheetHint.textContent = copied
       ? "복사되었습니다. 문자나 카카오톡에 붙여넣기 하시면 됩니다."
       : "자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.";
