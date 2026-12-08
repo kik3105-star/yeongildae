@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:site_name" content="포항 영일대횟집">
+<meta name="application-name" content="포항 영일대횟집">
+<meta name="author" content="영일대횟집 포항점"><meta name="publisher" content="영일대횟집 포항점"><meta property="article:author" content="영일대횟집 포항점"><meta property="article:publisher" content="영일대횟집 포항점">
+<link rel="icon" href="https://xn--vk1bj47ar6aj6djsz.kr/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="https://xn--vk1bj47ar6aj6djsz.kr/apple-touch-icon.png" sizes="180x180">
+<meta name="theme-color" content="#0f0d0b">
+<title>예약 손님 사전 주문 메뉴판 | 영일대횟집</title>
+<meta name="description" content="영일대횟집 예약 손님용 사전 주문 메뉴판입니다. 자연산 모둠회 소 90,000원·중 130,000원·대 160,000원, 대게 스페셜 코스, 물회, 식사·주류까지 사진과 가격을 보고 미리 골라 문자·카카오톡으로 보내 주세요. 054-242-0080.">
+<meta name="robots" content="index,follow">
+<meta name="keywords" content="영일대횟집 예약, 포항 횟집 사전 주문, 영일대 모둠회, 자연산 모둠회 가격, 포항 대게 코스, 예약 손님 메뉴판">
+<link href="https://xn--vk1bj47ar6aj6djsz.kr/preorder.html" rel="canonical">
+<meta property="og:type" content="website">
+<meta property="og:title" content="예약 손님 사전 주문 메뉴판 | 영일대횟집">
+<meta property="og:description" content="오시기 전 미리 메뉴를 골라 알려주시면, 기다리지 않고 바로 드실 수 있게 준비해 드립니다. 자연산 모둠회 소 90,000원·중 130,000원·대 160,000원.">
+<meta property="og:url" content="https://xn--vk1bj47ar6aj6djsz.kr/preorder.html">
+<meta property="og:image" content="https://xn--vk1bj47ar6aj6djsz.kr/menu-hoe-natural.jpg">
+<meta property="og:image:width" content="576">
+<meta property="og:image:height" content="576">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xn--vk1bj47ar6aj6djsz.kr/menu-hoe-natural.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://xn--vk1bj47ar6aj6djsz.kr/preorder.html#webpage","url":"https://xn--vk1bj47ar6aj6djsz.kr/preorder.html","name":"예약 손님 사전 주문 메뉴판 | 영일대횟집","inLanguage":"ko","isPartOf":{"@type":"WebSite","@id":"https://xn--vk1bj47ar6aj6djsz.kr/#website","name":"포항 영일대횟집","url":"https://xn--vk1bj47ar6aj6djsz.kr/"},"about":{"@type":"Restaurant","@id":"https://xn--vk1bj47ar6aj6djsz.kr/#restaurant","name":"포항 영일대횟집","telephone":"+82-54-242-0080","address":{"@type":"PostalAddress","streetAddress":"해안로 227-1","addressLocality":"포항시 북구","addressRegion":"경상북도","addressCountry":"KR"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"영일대횟집","item":"https://xn--vk1bj47ar6aj6djsz.kr/"},{"@type":"ListItem","position":2,"name":"전체 메뉴","item":"https://xn--vk1bj47ar6aj6djsz.kr/menu.html"},{"@type":"ListItem","position":3,"name":"예약 손님 사전 주문","item":"https://xn--vk1bj47ar6aj6djsz.kr/preorder.html"}]}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:"Noto Serif KR";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-serif-kr-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Serif KR";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/noto-serif-kr-600.woff2) format("woff2")}
+:root{
+  --bg:#0f0d0b; --bg2:#0b0a09;
+  --panel:#171310; --panel2:#1c1713;
+  --line:#2e261e; --line2:#231d17;
+  --ink:#f4eee3; --muted:#a89e8e; --dim:#877d6f;
+  --gold:#e0b273; --gold2:#f2d3a2; --copper:#c08a4e;
+  --max:760px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;line-height:1.6;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(12,10,9,.9);border-bottom:1px solid #241d17;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.topbar-in{max-width:var(--max);margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand img{width:23px;height:auto;flex:0 0 auto}
+.brand b{display:block;font-family:"Noto Serif KR",serif;font-size:15px;letter-spacing:.04em;line-height:1.2}
+.brand em{display:block;font-size:10px;letter-spacing:.12em;color:var(--dim);font-style:normal;margin-top:2px}
+.tel{font-size:13px;font-weight:700;color:var(--gold2);border:1px solid rgba(224,178,115,.4);border-radius:999px;padding:8px 12px;white-space:nowrap;min-height:38px;display:flex;align-items:center}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:#000;min-height:428px;display:flex;align-items:flex-end}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:.6}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.55) 0%,rgba(10,9,8,.55) 34%,rgba(15,13,11,.93) 86%,var(--bg) 100%)}
+.hero-in{position:relative;z-index:1;width:100%;max-width:var(--max);margin:0 auto;padding:70px 18px 22px}
+.eyebrow{font-size:10.5px;letter-spacing:.22em;font-weight:700;color:var(--copper);margin:0 0 10px}
+.hero h1{font-family:"Noto Serif KR",serif;font-size:clamp(26px,7.6vw,36px);line-height:1.34;margin:0;letter-spacing:-.01em;font-weight:600}
+.hero-lede{margin:14px 0 0;font-size:13.8px;line-height:1.78;color:#ddd4c6;max-width:34em}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0}
+.steps li{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#cfc4b3;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:5px 11px 5px 5px}
+.steps span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#1a1206;font-size:10.5px;font-weight:800}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:13px 16px;border-bottom:1px solid var(--line2);scrollbar-width:none;background:var(--bg)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;font-size:12.5px;color:#d7ccbb;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#151110}
+.chips a:hover{border-color:rgba(224,178,115,.5);color:var(--gold2)}
+
+/* ---------- layout ---------- */
+main{max-width:var(--max);margin:0 auto;padding:0 16px 152px}
+.sec{margin-top:36px;scroll-margin-top:70px}
+.sec-head{margin:0 0 14px}
+.kicker{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--copper);margin:0 0 6px}
+.sec-head h2{font-family:"Noto Serif KR",serif;font-size:22px;line-height:1.35;margin:0;letter-spacing:-.005em;font-weight:600}
+.sec-head .sub{font-size:12.5px;color:var(--dim);margin:6px 0 0;line-height:1.65}
+.sec-note{font-size:12px;line-height:1.7;color:var(--dim);margin:10px 2px 0;padding-left:10px;border-left:2px solid #3a2f24}
+
+/* ---------- feature (자연산 모둠회) ---------- */
+.feature{background:var(--panel);border:1px solid #3a2f24;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(0,0,0,.9)}
+.feature-photo{position:relative;aspect-ratio:4/3;background:#0b0908}
+.feature-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.badge{position:absolute;left:12px;top:12px;background:linear-gradient(180deg,#f2cd92,#cf9a4f);color:#1b1206;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.feature-body{padding:18px 16px 14px}
+.feature-body h2{font-family:"Noto Serif KR",serif;font-size:24px;margin:0;letter-spacing:-.01em;font-weight:600}
+.fdesc{margin:8px 0 0;font-size:13.4px;line-height:1.72;color:#c6bcac}
+
+/* ---------- size rows ---------- */
+.sizes{margin-top:14px;border-top:1px solid var(--line2);padding-top:2px}
+.size{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 10px;padding:10px 4px;border-bottom:1px solid var(--line2);border-radius:8px}
+.size:last-child{border-bottom:0}
+.size-t{display:flex;align-items:baseline;gap:6px;min-width:0}
+.size-t b{font-size:14.5px;font-weight:700;color:#f2ece2}
+.size-t span{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.size-p{font-size:15px;font-weight:800;color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.size-p span{font-size:11px;font-weight:600;color:var(--muted);margin-left:1px}
+
+/* ---------- dish cards ---------- */
+.grid{display:grid;gap:12px}
+.dish{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.dish-photo{aspect-ratio:4/3;background:#0b0908;overflow:hidden}
+.dish-photo img{width:100%;height:100%;object-fit:cover}
+.dish-body{padding:14px 14px 12px;display:flex;flex-direction:column;flex:1}
+.dish-body h3{font-size:16px;margin:0;font-weight:700;line-height:1.42}
+.dish-desc{font-size:12.5px;line-height:1.68;color:#b3a998;margin:6px 0 0}
+.dish .sizes{margin-top:12px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+
+/* ---------- price rows ---------- */
+.rows{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line2)}
+.row:last-child{border-bottom:0}
+.row.hasimg{grid-template-columns:auto 1fr auto;gap:12px}
+.thumb{width:68px;height:68px;border-radius:11px;overflow:hidden;background:#221b15;flex:0 0 auto}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.row h3{font-size:14.5px;margin:0;font-weight:700;line-height:1.45;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.tag{font-size:10.5px;font-weight:700;color:var(--copper);border:1px solid rgba(192,138,78,.45);border-radius:999px;padding:2px 7px;letter-spacing:.03em;white-space:nowrap}
+.rtext{min-width:0}
+.rdesc{font-size:12.2px;line-height:1.65;color:#a99f90;margin:3px 0 0}
+.rright{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.rprice{font-size:14.5px;font-weight:800;color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rprice span{font-size:11px;font-weight:600;color:var(--muted);margin-left:1px}
+
+/* ---------- stepper ---------- */
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#120f0d;padding:2px}
+.qbtn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;color:var(--muted);font-weight:600;-webkit-user-select:none;user-select:none}
+.qbtn:hover{background:#241c16;color:var(--ink)}
+.qbtn:disabled{opacity:.26}
+.qnum{min-width:26px;text-align:center;font-size:13.5px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
+.stepper.on{border-color:rgba(224,178,115,.62);background:rgba(224,178,115,.1)}
+.stepper.on .qnum{color:var(--gold2)}
+.size.on,.row.on,.buy.on{background:rgba(224,178,115,.055)}
+.size.on{box-shadow:inset 3px 0 0 rgba(224,178,115,.8)}
+
+/* ---------- cards / summary ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.picked-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:2px}
+.clear{font-size:11.5px;color:var(--dim);text-decoration:underline;padding:4px 2px}
+.clear:hover{color:var(--gold2)}
+.picked-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.picked-row:last-child{border-bottom:0;padding-bottom:0}
+.picked-row b{font-size:13.8px;font-weight:700;display:block;line-height:1.5}
+.picked-row .q{font-size:11.5px;color:var(--dim)}
+.pr{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.pr strong{font-size:13.8px;color:var(--gold2);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.del{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);color:var(--dim);font-size:15px;display:grid;place-items:center;line-height:1}
+.del:hover{color:#ffb4a1;border-color:rgba(255,150,130,.45)}
+.empty{font-size:12.8px;color:var(--dim);line-height:1.75;margin:6px 0 0}
+.empty b{color:var(--gold2)}
+
+/* ---------- form ---------- */
+.form label{display:block;margin-bottom:12px}
+.form label:last-child{margin-bottom:0}
+.lb{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.lb i{font-style:normal;color:var(--dim);font-size:11px;margin-left:4px}
+.form input{width:100%;background:#0c0a09;border:1px solid var(--line);border-radius:11px;color:var(--ink);font-family:inherit;font-size:15px;padding:12px 13px;min-height:48px}
+.form input::placeholder{color:#6b6257}
+.form input:focus{border-color:rgba(224,178,115,.6);outline:none;box-shadow:0 0 0 3px rgba(224,178,115,.12)}
+.form-row{display:grid;gap:12px}
+.hint{font-size:11.5px;color:var(--dim);margin:10px 0 0;line-height:1.65}
+
+/* ---------- notes ---------- */
+.notes{list-style:none;margin:0;padding:0}
+.notes li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.75;color:#b3a897;margin-bottom:7px}
+.notes li:last-child{margin-bottom:0}
+.notes li::before{content:"";position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--copper)}
+
+/* ---------- visit ---------- */
+.visit{background:linear-gradient(160deg,#1b1512,#110f0d);border:1px solid #332a21;border-radius:18px;padding:18px 16px}
+.visit h2{font-family:"Noto Serif KR",serif;font-size:19px;margin:0 0 2px;font-weight:600}
+.visit dl{display:grid;grid-template-columns:72px 1fr;gap:9px 12px;margin:14px 0 0;font-size:13px;line-height:1.6}
+.visit dt{color:var(--copper);font-size:10.5px;letter-spacing:.08em;font-weight:700;padding-top:3px}
+.visit dd{margin:0;color:#ddd4c5}
+.visit dd a{color:var(--gold2);border-bottom:1px solid rgba(224,178,115,.4)}
+.visit-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:800;border:1px solid transparent}
+.btn.gold{background:linear-gradient(180deg,#f0c887,#cf9a4f);color:#1b1206;box-shadow:0 8px 20px -10px rgba(207,154,79,.8);flex:1 1 auto}
+.btn.line{color:var(--gold2);border-color:rgba(224,178,115,.4);flex:1 1 auto}
+
+/* ---------- footer ---------- */
+footer{max-width:var(--max);margin:0 auto;padding:26px 16px 40px;color:var(--dim);font-size:11.5px;line-height:1.8;text-align:center;border-top:1px solid var(--line2)}
+footer a{color:#c9bda9;border-bottom:1px solid rgba(224,178,115,.28)}
+.foot-brand{font-family:"Noto Serif KR",serif;font-size:13px;color:#ded4c3;letter-spacing:.04em;margin:0 0 4px}
+
+/* ---------- fixed order bar ---------- */
+.orderbar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(12,10,9,.97);border-top:1px solid #3a2f24;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+.orderbar-in{max-width:var(--max);margin:0 auto}
+.bar-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.bar-top span{font-size:11.5px;color:var(--muted)}
+.bar-top span b{color:var(--gold2);font-size:12.5px;font-variant-numeric:tabular-nums}
+.bar-top strong{font-size:16.5px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bar-top strong em{font-size:11px;color:var(--muted);font-style:normal;margin-left:5px;font-weight:600}
+.bar-btns{display:flex;gap:8px}
+.btn-copy{flex:1.7 1 0;min-height:48px;border-radius:12px;background:linear-gradient(180deg,#f0c887,#cf9a4f);color:#1b1206;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 8px 20px -10px rgba(207,154,79,.85);white-space:nowrap}
+.btn-copy.off{background:#241e18;color:#7c7264;box-shadow:none}
+.btn-call{flex:1 1 0;min-height:48px;border-radius:12px;border:1px solid rgba(224,178,115,.4);color:var(--gold2);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 8px}
+
+@media (max-width:359px){
+  .btn-copy{font-size:13.5px;gap:5px}
+  .btn-call .num{display:none}
+}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:120;display:none}
+.sheet.on{display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(6,5,4,.74)}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-width:620px;margin:0 auto;background:#141110;border-top:1px solid #3a2f24;border-radius:20px 20px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;box-shadow:0 -20px 50px rgba(0,0,0,.6);animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-panel h2{font-family:"Noto Serif KR",serif;font-size:17px;margin:0 0 6px;line-height:1.5;font-weight:600}
+.sheet-hint{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.65}
+.sheet-hint.ok{color:#a8d69c}
+#sheetText{width:100%;min-height:184px;resize:vertical;background:#0b0908;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:13px;line-height:1.8;padding:12px}
+.sheet-actions{display:flex;gap:8px;margin-top:12px}
+.btn-big{flex:1;min-height:48px;border-radius:12px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.btn-big.gold{background:linear-gradient(180deg,#f0c887,#cf9a4f);color:#1b1206}
+.btn-big.ghost{border:1px solid var(--line);color:#ddd4c5}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(126px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(6px);background:#2a211a;color:#f6eddf;border:1px solid #4a3a28;border-radius:999px;padding:9px 16px;font-size:12.5px;z-index:130;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- wider screens ---------- */
+@media (min-width:640px){
+  .grid.two{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr 1fr}
+  .hero{min-height:460px}
+  .feature-body{padding:22px 20px 18px}
+}
+@media (min-width:700px){
+  .feature{display:grid;grid-template-columns:46% 1fr}
+  .feature-photo{aspect-ratio:auto;height:100%;min-height:320px}
+  .feature-body{display:flex;flex-direction:column;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sheet-panel{animation:none}
+  .toast{transition:none}
+}
+@media print{
+  .topbar,.chips,.orderbar,.sheet,.toast{display:none!important}
+  body{background:#fff;color:#111}
+  main{padding-bottom:0}
+}
+</style>
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <img src="logo-mark-white.webp" alt="" width="23" height="24">
+      <span><b>영일대횟집</b><em>예약 손님 사전 주문</em></span>
+    </a>
+    <a class="tel" href="tel:0542420080">054-242-0080</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-img" src="hero-table-bright.jpg" srcset="hero-table-bright-480.jpg 480w, hero-table-bright-760.jpg 760w, hero-table-bright-1100.jpg 1100w" sizes="100vw" alt="영일대횟집 상차림" width="1600" height="900" fetchpriority="high" decoding="async">
+  <div class="hero-in">
+    <p class="eyebrow">PRE-ORDER · 예약 손님 전용</p>
+    <h1>미리 고르시면,<br>기다리지 않고 바로</h1>
+    <p class="hero-lede">오시기 전 미리 메뉴를 골라 알려주시면, 기다리지 않고 바로 드실 수 있게 시간에 맞춰 정성껏 준비해 드리겠습니다.</p>
+    <ol class="steps">
+      <li><span>1</span>메뉴 고르기</li>
+      <li><span>2</span>예약 정보 적기</li>
+      <li><span>3</span>복사해서 보내기</li>
+    </ol>
+  </div>
+</section>
+
+<nav class="chips" aria-label="메뉴 분류">
+  <a href="#mosum">자연산 모둠회</a>
+  <a href="#course">회 코스</a>
+  <a href="#crab">대게</a>
+  <a href="#mulhoe">물회·덮밥</a>
+  <a href="#meal">식사·추가</a>
+  <a href="#drink">주류·사케</a>
+</nav>
+
+<main>
+
+  <!-- 대표: 자연산 모둠회 -->
+  <section class="sec" id="mosum" style="margin-top:24px">
+    <div class="feature">
+      <div class="feature-photo">
+        <img src="images/menu-hoe-natural-600.jpg" srcset="menu-hoe-natural-360.jpg 360w, menu-hoe-natural-480.jpg 480w, images/menu-hoe-natural-600.jpg 600w" sizes="(max-width:699px) 100vw, 340px" alt="영일대횟집 자연산 모둠회" width="600" height="800" loading="eager" decoding="async">
+        <span class="badge">대표 추천</span>
+      </div>
+      <div class="feature-body">
+        <h2>자연산 모둠회</h2>
+        <p class="fdesc">그날 들어온 자연산 생선을 골라 담습니다. 계절과 당일 수급에 따라 구성이 조금씩 달라집니다.</p>
+        <div class="sizes">
+          <div class="size addable" data-id="mosum-s" data-name="자연산 모둠회 소 (2인)" data-price="90000">
+            <div class="size-t"><b>소</b><span>2인</span></div>
+            <div class="size-p">90,000<span>원</span></div>
+            <div class="slot"></div>
+          </div>
+          <div class="size addable" data-id="mosum-m" data-name="자연산 모둠회 중 (3인)" data-price="130000">
+            <div class="size-t"><b>중</b><span>3인</span></div>
+            <div class="size-p">130,000<span>원</span></div>
+            <div class="slot"></div>
+          </div>
+          <div class="size addable" data-id="mosum-l" data-name="자연산 모둠회 대 (4인)" data-price="160000">
+            <div class="size-t"><b>대</b><span>4인</span></div>
+            <div class="size-p">160,000<span>원</span></div>
+            <div class="slot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 회 코스 -->
+  <section class="sec" id="course">
+    <div class="sec-head">
+      <p class="kicker">SASHIMI COURSE</p>
+      <h2>회 코스</h2>
+      <p class="sub">모둠회 말고 한 가지 생선으로 드실 때 고르시면 됩니다.</p>
+    </div>
+    <div class="grid two">
+      <article class="dish">
+        <div class="dish-photo"><img src="menu-plaice.jpg" alt="영일대횟집 참가자미회" width="1100" height="1100" loading="lazy" decoding="async"></div>
+        <div class="dish-body">
+          <h3>참가자미회 코스</h3>
+          <p class="dish-desc">포항 앞바다 참가자미를 얇게 떠 담백하게 냅니다.</p>
+          <div class="sizes">
+            <div class="size addable" data-id="plaice-s" data-name="참가자미회 코스 소 (2인)" data-price="100000">
+              <div class="size-t"><b>소</b><span>2인</span></div>
+              <div class="size-p">100,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+            <div class="size addable" data-id="plaice-m" data-name="참가자미회 코스 중 (3인)" data-price="140000">
+              <div class="size-t"><b>중</b><span>3인</span></div>
+              <div class="size-p">140,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+            <div class="size addable" data-id="plaice-l" data-name="참가자미회 코스 대 (4인)" data-price="170000">
+              <div class="size-t"><b>대</b><span>4인</span></div>
+              <div class="size-p">170,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-photo"><img src="menu-dodari.jpg" srcset="menu-dodari-360.jpg 360w, menu-dodari-480.jpg 480w, menu-dodari-760.jpg 760w, menu-dodari.jpg 1100w" sizes="(max-width:639px) 100vw, 340px" alt="영일대횟집 자연산 도다리회" width="1100" height="825" loading="lazy" decoding="async"></div>
+        <div class="dish-body">
+          <h3>자연산 도다리회 코스</h3>
+          <p class="dish-desc">자연산 도다리를 쫄깃한 식감으로 즐깁니다.</p>
+          <div class="sizes">
+            <div class="size addable" data-id="dodari-s" data-name="자연산 도다리회 코스 소 (2인)" data-price="110000">
+              <div class="size-t"><b>소</b><span>2인</span></div>
+              <div class="size-p">110,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+            <div class="size addable" data-id="dodari-m" data-name="자연산 도다리회 코스 중 (3인)" data-price="150000">
+              <div class="size-t"><b>중</b><span>3인</span></div>
+              <div class="size-p">150,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+            <div class="size addable" data-id="dodari-l" data-name="자연산 도다리회 코스 대 (4인)" data-price="180000">
+              <div class="size-t"><b>대</b><span>4인</span></div>
+              <div class="size-p">180,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 대게 -->
+  <section class="sec" id="crab">
+    <div class="sec-head">
+      <p class="kicker">SNOW CRAB</p>
+      <h2>대게</h2>
+      <p class="sub">대게는 그날 들어온 중량과 시세에 따라 가격이 달라집니다.</p>
+    </div>
+    <div class="grid">
+      <article class="dish">
+        <div class="dish-photo" style="aspect-ratio:16/10"><img src="menu-daegae-course.jpg" srcset="menu-daegae-course-360.jpg 360w, menu-daegae-course-480.jpg 480w, menu-daegae-course-760.jpg 760w, menu-daegae-course.jpg 1104w" sizes="(max-width:760px) 100vw, 720px" alt="영일대 대게 스페셜 코스 상차림" width="1104" height="828" loading="lazy" decoding="async"></div>
+        <div class="dish-body">
+          <h3>대게 스페셜 코스</h3>
+          <p class="dish-desc">자연산회 · 해산물모둠 · 모둠회 · 대게 · 물회 · 매운탕을 한 상에 차립니다.</p>
+          <div class="sizes">
+            <div class="size addable" data-id="crab-2" data-name="대게 스페셜 코스 2인 (1kg)" data-price="200000">
+              <div class="size-t"><b>2인</b><span>1kg</span></div>
+              <div class="size-p">200,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+            <div class="size addable" data-id="crab-3" data-name="대게 스페셜 코스 3인 (2kg)" data-price="300000">
+              <div class="size-t"><b>3인</b><span>2kg</span></div>
+              <div class="size-p">300,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+            <div class="size addable" data-id="crab-4" data-name="대게 스페셜 코스 4인 (2kg)" data-price="350000">
+              <div class="size-t"><b>4인</b><span>2kg</span></div>
+              <div class="size-p">350,000<span>원</span></div>
+              <div class="slot"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <ul class="rows">
+        <li class="row hasimg addable" data-id="crab-market" data-name="대게 (시세 확인)" data-price="0" data-market="1">
+          <div class="thumb"><img src="menu-daegae-claw.jpg" alt="대게 다리" width="1000" height="750" loading="lazy" decoding="async"></div>
+          <div class="rtext">
+            <h3>대게 <span class="tag">시세</span></h3>
+            <p class="rdesc">중량과 그날 시세에 따라 가격이 달라집니다. 주문을 남겨 주시면 매장에서 확인해 안내드립니다.</p>
+          </div>
+          <div class="rright">
+            <span class="rprice">시세</span>
+            <div class="slot"></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 물회 -->
+  <section class="sec" id="mulhoe">
+    <div class="sec-head">
+      <p class="kicker">MULHOE · RICE BOWL</p>
+      <h2>물회 · 덮밥</h2>
+      <p class="sub">모두 덮밥으로 바꿔 드실 수 있습니다.</p>
+    </div>
+    <ul class="rows">
+      <li class="row hasimg addable" data-id="mul-yongildae" data-name="영일대물회" data-price="19000">
+        <div class="thumb"><img src="menu-mulhoe-pour.jpg" srcset="menu-mulhoe-pour-360.jpg 360w, menu-mulhoe-pour-480.jpg 480w, menu-mulhoe-pour-760.jpg 760w" sizes="68px" alt="영일대물회" width="900" height="1078" loading="lazy" decoding="async"></div>
+        <div class="rtext">
+          <h3>영일대물회</h3>
+          <p class="rdesc">살얼음 과일육수를 따로 냅니다. 고추장 양념에 비벼 드셔도 좋습니다.</p>
+        </div>
+        <div class="rright"><span class="rprice">19,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row hasimg addable" data-id="mul-natural" data-name="자연산물회" data-price="22000">
+        <div class="thumb"><img src="menu-natural-mulhoe.jpg" alt="자연산물회" width="950" height="950" loading="lazy" decoding="async"></div>
+        <div class="rtext">
+          <h3>자연산물회</h3>
+          <p class="rdesc">그날 들어온 자연산 생선으로 만듭니다.</p>
+        </div>
+        <div class="rright"><span class="rprice">22,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="mul-mongge" data-name="멍게물회" data-price="22000">
+        <div class="rtext">
+          <h3>멍게물회</h3>
+          <p class="rdesc">멍게를 더해 향긋하게 즐깁니다.</p>
+        </div>
+        <div class="rright"><span class="rprice">22,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="mul-plaice" data-name="참가자미물회" data-price="23000">
+        <div class="rtext">
+          <h3>참가자미물회</h3>
+          <p class="rdesc">포항에서 많이 찾는 참가자미 물회입니다.</p>
+        </div>
+        <div class="rright"><span class="rprice">23,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row hasimg addable" data-id="mul-special" data-name="스페셜물회" data-price="27000">
+        <div class="thumb"><img src="images/menu-mulhoe-special-600.jpg" alt="스페셜물회" width="600" height="800" loading="lazy" decoding="async"></div>
+        <div class="rtext">
+          <h3>스페셜물회</h3>
+          <p class="rdesc">회와 해산물모둠을 함께 올리고 김가루·참깨를 곁들입니다.</p>
+        </div>
+        <div class="rright"><span class="rprice">27,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row hasimg addable" data-id="mul-dodari" data-name="도다리물회" data-price="28000">
+        <div class="thumb"><img src="menu-dodari-mulhoe.jpg" alt="도다리물회" width="921" height="844" loading="lazy" decoding="async"></div>
+        <div class="rtext">
+          <h3>도다리물회</h3>
+          <p class="rdesc">자연산 도다리를 넣어 담백하게 즐깁니다.</p>
+        </div>
+        <div class="rright"><span class="rprice">28,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row hasimg addable" data-id="mul-jeonbok" data-name="전복물회" data-price="32000">
+        <div class="thumb"><img src="menu-jeonbok-mulhoe.jpg" alt="전복물회" width="1100" height="1100" loading="lazy" decoding="async"></div>
+        <div class="rtext">
+          <h3>전복물회</h3>
+          <p class="rdesc">물회에 전복 세 마리를 토핑해 올립니다.</p>
+        </div>
+        <div class="rright"><span class="rprice">32,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+    </ul>
+    <p class="sec-note">육수는 미리 붓지 말고 드실 때 부으시면 면이 불지 않습니다.</p>
+  </section>
+
+  <!-- 식사·추가 -->
+  <section class="sec" id="meal">
+    <div class="sec-head">
+      <p class="kicker">RICE &amp; EXTRA</p>
+      <h2>식사 · 추가</h2>
+    </div>
+    <div class="grid two">
+      <article class="dish">
+        <div class="dish-photo"><img src="menu-sushi.jpg" alt="모둠회초밥 12P" width="1200" height="900" loading="lazy" decoding="async"></div>
+        <div class="dish-body">
+          <h3>모둠회초밥 12P</h3>
+          <p class="dish-desc">그날 들어온 모둠회를 밥 위에 올려 12조각으로 담아냅니다.</p>
+          <div class="buy addable" data-id="sushi" data-name="모둠회초밥 12P" data-price="20000">
+            <span class="rprice">20,000<span>원</span></span>
+            <div class="slot"></div>
+          </div>
+        </div>
+      </article>
+      <article class="dish">
+        <div class="dish-photo"><img src="menu-abalone-porridge.jpg" alt="전복죽" width="1200" height="900" loading="lazy" decoding="async"></div>
+        <div class="dish-body">
+          <h3>전복죽</h3>
+          <p class="dish-desc">전복을 넣고 뭉근하게 끓여 낸 죽입니다.</p>
+          <div class="buy addable" data-id="porridge" data-name="전복죽" data-price="22000">
+            <span class="rprice">22,000<span>원</span></span>
+            <div class="slot"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <ul class="rows" style="margin-top:12px">
+      <li class="row addable" data-id="rice" data-name="공깃밥" data-price="1000">
+        <div class="rtext"><h3>공깃밥</h3><p class="rdesc">회나 매운탕에 곁들여 드시는 흰쌀밥입니다.</p></div>
+        <div class="rright"><span class="rprice">1,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="veg" data-name="비빔야채" data-price="5000">
+        <div class="rtext"><h3>비빔야채</h3><p class="rdesc">회에 곁들이는 비빔야채입니다.</p></div>
+        <div class="rright"><span class="rprice">5,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="crabfried" data-name="게장볶음밥" data-price="3000">
+        <div class="rtext"><h3>게장볶음밥 <span class="tag">대게 주문 시</span></h3><p class="rdesc">대게를 주문하실 때 함께 주문할 수 있습니다.</p></div>
+        <div class="rright"><span class="rprice">3,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="laver" data-name="도시락김" data-price="1000">
+        <div class="rtext"><h3>도시락김</h3><p class="rdesc">회를 싸 먹거나 물회에 곁들여 드시는 김입니다.</p></div>
+        <div class="rright"><span class="rprice">1,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="somyeon" data-name="소면" data-price="1000">
+        <div class="rtext"><h3>소면</h3><p class="rdesc">물회에 말아 드시는 소면입니다.</p></div>
+        <div class="rright"><span class="rprice">1,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 주류·사케 -->
+  <section class="sec" id="drink">
+    <div class="sec-head">
+      <p class="kicker">DRINKS &amp; SAKE</p>
+      <h2>주류 · 사케</h2>
+      <p class="sub">같이 드실 술도 미리 정해 두시면 준비해 두겠습니다.</p>
+    </div>
+    <ul class="rows">
+      <li class="row addable" data-id="soju" data-name="소주" data-price="5000">
+        <div class="rtext"><h3>소주</h3><p class="rdesc">참이슬 · 새로 · 진로 등</p></div>
+        <div class="rright"><span class="rprice">5,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="beer" data-name="맥주" data-price="5000">
+        <div class="rtext"><h3>맥주</h3><p class="rdesc">카스 · 테라 등</p></div>
+        <div class="rright"><span class="rprice">5,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="cheongha" data-name="청하 / 매화수" data-price="7000">
+        <div class="rtext"><h3>청하 / 매화수</h3><p class="rdesc">산뜻한 청하, 달큰한 매화수</p></div>
+        <div class="rright"><span class="rprice">7,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="soda" data-name="사이다 / 콜라 / 제로콜라 500ml" data-price="3000">
+        <div class="rtext"><h3>사이다 / 콜라 / 제로콜라 <span class="tag">500ml</span></h3><p class="rdesc">시원한 탄산음료입니다.</p></div>
+        <div class="rright"><span class="rprice">3,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="sake-gorae" data-name="고래 300ml" data-price="8000">
+        <div class="rtext"><h3>고래 <span class="tag">300ml</span></h3><p class="rdesc">작은 병 사케입니다. 회와 가볍게 한잔하기 좋습니다.</p></div>
+        <div class="rright"><span class="rprice">8,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="sake-junmai" data-name="준마이750 750ml" data-price="40000">
+        <div class="rtext"><h3>준마이750 <span class="tag">750ml</span></h3><p class="rdesc">쌀로 빚은 준마이 사케입니다. 여러 분이 나눠 드시기 좋습니다.</p></div>
+        <div class="rright"><span class="rprice">40,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+      <li class="row addable" data-id="sake-ganbare" data-name="간바레오또상 900ml" data-price="40000">
+        <div class="rtext"><h3>간바레오또상 <span class="tag">900ml</span></h3><p class="rdesc">900ml 큰 병 사케입니다. 단체 자리에서 나눠 드시기 좋습니다.</p></div>
+        <div class="rright"><span class="rprice">40,000<span>원</span></span><div class="slot"></div></div>
+      </li>
+    </ul>
+    <p class="sec-note">주류는 매장 재고에 따라 같은 가격대의 다른 제품으로 안내될 수 있습니다.</p>
+  </section>
+
+  <!-- 고른 메뉴 -->
+  <section class="sec" id="picked">
+    <div class="sec-head">
+      <p class="kicker">YOUR ORDER</p>
+      <h2>고른 메뉴</h2>
+    </div>
+    <div class="card">
+      <div class="picked-head">
+        <p class="empty" style="margin:0" id="pickedCount">아직 고른 메뉴가 없습니다.</p>
+        <button class="clear" type="button" id="clearBtn" hidden>전체 비우기</button>
+      </div>
+      <div id="pickedList"></div>
+    </div>
+  </section>
+
+  <!-- 예약 정보 -->
+  <section class="sec" id="info">
+    <div class="sec-head">
+      <p class="kicker">RESERVATION</p>
+      <h2>예약 정보</h2>
+      <p class="sub">적어 주시면 함께 복사됩니다. 비워 두셔도 됩니다.</p>
+    </div>
+    <div class="card form">
+      <div class="form-row">
+        <label>
+          <span class="lb">예약자 성함<i>선택</i></span>
+          <input type="text" id="fName" name="name" autocomplete="name" placeholder="예) 김인기" maxlength="30">
+        </label>
+        <label>
+          <span class="lb">방문 일시<i>선택</i></span>
+          <input type="datetime-local" id="fWhen" name="when">
+        </label>
+      </div>
+      <label>
+        <span class="lb">인원<i>선택</i></span>
+        <input type="number" id="fParty" name="party" inputmode="numeric" min="1" max="60" placeholder="예) 4">
+      </label>
+    </div>
+  </section>
+
+  <!-- 안내 -->
+  <section class="sec" id="guide">
+    <div class="sec-head">
+      <p class="kicker">BEFORE YOU SEND</p>
+      <h2>보내기 전에</h2>
+    </div>
+    <div class="card">
+      <ul class="notes">
+        <li>가격은 부가세 포함이며, 수급과 시세에 따라 달라질 수 있습니다.</li>
+        <li>대게는 중량과 그날 시세에 따라 가격이 달라져 매장에서 확인 후 안내드립니다.</li>
+        <li>메뉴를 고르신 뒤 복사해서 문자·카카오톡으로 보내주시면, 예약 시간에 맞춰 준비해 드립니다.</li>
+        <li>주류는 재고에 따라 같은 가격대의 다른 제품으로 안내될 수 있습니다.</li>
+        <li>예약 변경이나 취소는 054-242-0080으로 연락 주세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 매장 정보 -->
+  <section class="sec" id="visit">
+    <div class="visit">
+      <p class="kicker">VISIT</p>
+      <h2>영일대횟집</h2>
+      <dl>
+        <dt>주소</dt><dd>포항시 북구 해안로 227-1 <span style="color:#9b9182">(영일대해수욕장 앞)</span></dd>
+        <dt>영업시간</dt><dd>10:30 – 21:30 · 라스트오더 20:30</dd>
+        <dt>전화</dt><dd><a href="tel:0542420080">054-242-0080</a></dd>
+        <dt>좌석</dt><dd>홀 15테이블 · 룸 6~12명 · 2층 단체석 최대 60명</dd>
+        <dt>주차</dt><dd>가게 앞 주차 · 맞은편 두무치 공영주차장</dd>
+      </dl>
+      <div class="visit-actions">
+        <a class="btn gold" href="tel:0542420080">📞 매장 전화 054-242-0080</a>
+        <a class="btn line" href="https://map.naver.com/p/entry/place/37725868" target="_blank" rel="noopener noreferrer">길찾기</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="foot-brand">영일대횟집 · Yeongildae Hoetjip</p>
+  <p>포항시 북구 해안로 227-1 · <a href="tel:0542420080">054-242-0080</a></p>
+  <p><a href="menu.html">전체 메뉴·가격 보기</a> · <a href="https://pohang-travel.vercel.app" target="_blank" rel="noopener noreferrer">포항 여행 가이드</a></p>
+  <p>© 2026 Yeongildae Hoetjip, Pohang</p>
+</footer>
+
+<div class="orderbar">
+  <div class="orderbar-in">
+    <div class="bar-top">
+      <span><b id="cnt">0</b>개 선택</span>
+      <strong id="total" aria-live="polite">0원</strong>
+    </div>
+    <div class="bar-btns">
+      <button class="btn-copy off" id="copyBtn" type="button">📋 선택 메뉴 복사하기</button>
+      <a class="btn-call" href="tel:0542420080" aria-label="매장 전화 054-242-0080"><span aria-hidden="true">📞</span><span class="num">054-242-0080</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel">
+    <h2 id="sheetTitle">이 내용을 문자·카톡에 붙여넣어 보내 주세요</h2>
+    <p class="sheet-hint" id="sheetHint">복사되었습니다. 문자나 카카오톡에 붙여넣기 하시면 됩니다.</p>
+    <label class="sr" for="sheetText">보낼 주문 내용</label>
+    <textarea id="sheetText" readonly></textarea>
+    <div class="sheet-actions">
+      <button class="btn-big gold" id="sheetCopy" type="button">다시 복사하기</button>
+      <button class="btn-big ghost" type="button" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<noscript>
+  <div style="max-width:760px;margin:0 auto;padding:16px 16px 120px;font-size:13.5px;line-height:1.8;color:#cfc4b3">
+    수량 선택과 복사 기능을 쓰시려면 브라우저의 자바스크립트를 켜 주세요.<br>
+    전화로도 미리 주문하실 수 있습니다. <a href="tel:0542420080" style="color:#f2d3a2">054-242-0080</a>
+  </div>
+</noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  var WD = ["일","월","화","수","목","금","토"];
+  var cart = new Map();   // id -> {name, price, qty, market}
+
+  function fmt(n){ return Number(n).toLocaleString("ko-KR"); }
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+
+  /* ---------- stepper 주입 ---------- */
+  $$(".addable").forEach(function(host){
+    var slot = host.querySelector(".slot");
+    if(!slot) return;
+    var name = host.dataset.name || "메뉴";
+    slot.innerHTML =
+      '<div class="stepper" role="group" aria-label="' + name + ' 수량">' +
+        '<button type="button" class="qbtn" data-act="minus" aria-label="' + name + ' 수량 줄이기" disabled>−</button>' +
+        '<span class="qnum" aria-live="off">0</span>' +
+        '<button type="button" class="qbtn" data-act="plus" aria-label="' + name + ' 수량 늘리기">+</button>' +
+      '</div>';
+  });
+
+  /* ---------- 수량 변경 ---------- */
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest(".qbtn");
+    if(!btn) return;
+    var host = btn.closest(".addable");
+    if(!host) return;
+    var id = host.dataset.id;
+    var cur = cart.has(id) ? cart.get(id).qty : 0;
+    var next = btn.dataset.act === "plus" ? Math.min(cur + 1, 20) : Math.max(cur - 1, 0);
+    setQty(host, id, next);
+  });
+
+  function setQty(host, id, qty){
+    if(qty <= 0){
+      cart.delete(id);
+    }else{
+      cart.set(id, {
+        name: host.dataset.name,
+        price: Number(host.dataset.price) || 0,
+        market: host.dataset.market === "1",
+        qty: qty
+      });
+    }
+    paint(host, qty);
+    render();
+  }
+
+  function paint(host, qty){
+    var st = host.querySelector(".stepper");
+    if(st) st.classList.toggle("on", qty > 0);
+    var num = host.querySelector(".qnum");
+    if(num) num.textContent = qty;
+    var minus = host.querySelector('[data-act="minus"]');
+    if(minus) minus.disabled = qty <= 0;
+    host.classList.toggle("on", qty > 0);
+  }
+
+  /* ---------- 합계·요약 ---------- */
+  function totals(){
+    var count = 0, amount = 0, market = false;
+    cart.forEach(function(it){
+      count += it.qty;
+      if(it.market) market = true;
+      else amount += it.price * it.qty;
+    });
+    return {count: count, amount: amount, market: market};
+  }
+
+  function render(){
+    var t = totals();
+    $("#cnt").textContent = t.count;
+    $("#total").innerHTML = t.count === 0
+      ? "0원"
+      : fmt(t.amount) + "원" + (t.market ? '<em>+ 대게 시세</em>' : "");
+    $("#copyBtn").classList.toggle("off", t.count === 0);
+
+    var list = $("#pickedList");
+    var empty = $("#pickedCount");
+    var clear = $("#clearBtn");
+
+    if(cart.size === 0){
+      list.innerHTML = "";
+      empty.textContent = "아직 고른 메뉴가 없습니다.";
+      clear.hidden = true;
+      return;
+    }
+
+    var html = "";
+    cart.forEach(function(it, id){
+      var price = it.market ? "시세" : fmt(it.price * it.qty) + "원";
+      html += '<div class="picked-row">' +
+        '<div><b>' + it.name + '</b><span class="q">' + it.qty + '개</span></div>' +
+        '<div class="pr"><strong>' + price + '</strong>' +
+        '<button class="del" type="button" data-del="' + id + '" aria-label="' + it.name + ' 빼기">×</button></div>' +
+      '</div>';
+    });
+    list.innerHTML = html;
+    empty.textContent = t.count + "개 고르셨습니다.";
+    clear.hidden = false;
+  }
+
+  document.addEventListener("click", function(e){
+    var del = e.target.closest("[data-del]");
+    if(!del) return;
+    var id = del.dataset.del;
+    var host = document.querySelector('.addable[data-id="' + id + '"]');
+    if(host) setQty(host, id, 0);
+    else { cart.delete(id); render(); }
+  });
+
+  $("#clearBtn").addEventListener("click", function(){
+    cart.clear();
+    $$(".addable").forEach(function(host){ paint(host, 0); });
+    render();
+    toast("선택을 비웠습니다.");
+  });
+
+  /* ---------- 주문 문구 ---------- */
+  function datetimeText(v){
+    if(!v) return "";
+    var d = new Date(v);
+    if(isNaN(d.getTime())) return v;
+    var hh = d.getHours(), mm = d.getMinutes();
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + WD[d.getDay()] + ") " +
+      (hh < 10 ? "0" + hh : hh) + ":" + (mm < 10 ? "0" + mm : mm);
+  }
+
+  function buildMessage(){
+    var t = totals();
+    var L = ["[영일대횟집 사전 주문]", ""];
+
+    cart.forEach(function(it){
+      L.push("· " + it.name + " " + it.qty + "개 · " + (it.market ? "시세" : fmt(it.price) + "원"));
+    });
+
+    L.push("");
+    if(t.amount > 0){
+      L.push("합계 " + fmt(t.amount) + "원" + (t.market ? " (대게 시세 별도)" : ""));
+    }else{
+      L.push("금액: 대게 시세로 매장에서 확인 후 안내드립니다.");
+    }
+
+    var name = $("#fName").value.trim();
+    var when = datetimeText($("#fWhen").value);
+    var party = $("#fParty").value.trim();
+
+    if(name || when || party){
+      L.push("");
+      if(name) L.push("예약자: " + name);
+      if(when) L.push("방문 일시: " + when);
+      if(party) L.push("인원: " + party + "명");
+    }
+
+    L.push("");
+    L.push("위와 같이 미리 준비 부탁드립니다. 감사합니다.");
+    L.push("영일대횟집 054-242-0080");
+    return L.join("\n");
+  }
+
+  /* ---------- 클립보드 ---------- */
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(err){ return false; }
+  }
+
+  /* ---------- 시트 ---------- */
+  var sheet = $("#sheet");
+  var sheetText = $("#sheetText");
+  var sheetHint = $("#sheetHint");
+  var lastFocus = null;
+
+  function openSheet(text, copied){
+    sheetText.value = text;
+    sheetHint.textContent = copied
+      ? "복사되었습니다. 문자나 카카오톡에 붙여넣기 하시면 됩니다."
+      : "자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.";
+    sheetHint.classList.toggle("ok", !!copied);
+    lastFocus = document.activeElement;
+    sheet.classList.add("on");
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){
+      if(!copied){ sheetText.focus(); sheetText.select(); }
+      else { $("#sheetCopy").focus(); }
+    }, 30);
+  }
+
+  function closeSheet(){
+    sheet.classList.remove("on");
+    document.body.style.overflow = "";
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  $$("[data-close]").forEach(function(el){ el.addEventListener("click", closeSheet); });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && sheet.classList.contains("on")) closeSheet();
+  });
+
+  $("#copyBtn").addEventListener("click", function(){
+    var t = totals();
+    if(t.count === 0){
+      toast("먼저 메뉴를 골라 주세요.");
+      var first = document.getElementById("mosum");
+      if(first) first.scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    var text = buildMessage();
+    copyText(text).then(function(ok){ openSheet(text, ok); });
+  });
+
+  $("#sheetCopy").addEventListener("click", function(){
+    copyText(sheetText.value).then(function(ok){
+      if(ok){
+        sheetHint.textContent = "복사되었습니다. 붙여넣기 하시면 됩니다.";
+        sheetHint.classList.add("ok");
+        toast("복사 완료");
+      }else{
+        sheetHint.textContent = "복사가 막혀 있어요. 아래 내용을 길게 눌러 복사해 주세요.";
+        sheetHint.classList.remove("ok");
+        sheetText.focus(); sheetText.select();
+      }
+    });
+  });
+
+  /* ---------- 토스트 ---------- */
+  var toastEl = $("#toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2200);
+  }
+
+  /* ---------- 시작 ---------- */
+  render();
+
+  /* 예약 정보가 바뀌면 안내 */
+  ["fName","fWhen","fParty"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("change", function(){
+      if(cart.size) toast("예약 정보가 복사 내용에 함께 담깁니다.");
+    });
+  });
+})();
+</script>
+</body>
+</html>
