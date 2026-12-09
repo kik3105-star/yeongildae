@@ -34,13 +34,10 @@
 <meta name="twitter:image" content="https://xn--vk1bj47ar6aj6djsz.kr/og-cover.jpg">
 <link href="https://xn--vk1bj47ar6aj6djsz.kr/" rel="canonical"/>
 <link rel="alternate" type="application/rss+xml" title="영일대횟집 포항점 RSS" href="https://xn--vk1bj47ar6aj6djsz.kr/rss.xml"/>
-<link rel="preload" as="image" href="hero-clip-poster.webp" fetchpriority="high">
-<link rel="preload" as="image" href="logo-mark-white.png" fetchpriority="high">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <style>
-/* self-hosted subset fonts (원본 웹폰트 4종 → 사이트 실제 사용 글자만 2종+1) */
+/* self-hosted subset fonts (원본 웹폰트 4종 → 사이트 실제 사용 글자만 2종+1)
+   Pretendard는 CDN 동적 서브셋(요청 26건·약 900KB) 대신 홈페이지 사용 글자만 담은 로컬 서브셋 1개(약 106KB)로 교체 */
+@font-face{font-family:"Pretendard Variable";font-style:normal;font-weight:45 920;font-display:swap;src:url(fonts/pretendard-home.woff2) format("woff2")}
 @font-face{font-family:"Noto Serif KR";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-serif-kr-400.woff2) format("woff2")}
 @font-face{font-family:"Noto Serif KR";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/noto-serif-kr-600.woff2) format("woff2")}
 @font-face{font-family:"Nanum Pen Script";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nanum-pen-script.woff2) format("woff2")}
@@ -1983,9 +1980,19 @@ footer{padding:56px 0 44px;border-top:1px solid var(--line-soft);background:#0c0
     if(v.paused){ v.play().catch(function(){}); } else { v.pause(); }
   }
   if(btn){ btn.addEventListener('click', function(e){ e.preventDefault(); play(); }); }
-  /* 첫 화면 글자가 먼저 그려진 뒤 영상을 받아 자동 재생한다(대표 영상이 첫인상) */
-  if(document.readyState === 'complete'){ setTimeout(play, 200); }
-  else { window.addEventListener('load', function(){ setTimeout(play, 200); }); }
+  /* 대표 영상(약 770KB)은 화면에 가까워질 때만 받아 자동 재생한다.
+     데스크톱처럼 처음부터 보이는 자리면 바로, 모바일에서 아래에 있으면 스크롤 후 시작. */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){ io.disconnect(); if(!started){ play(); } break; }
+      }
+    }, {threshold:0.35});
+    io.observe(v);
+  } else {
+    if(document.readyState === 'complete'){ setTimeout(play, 200); }
+    else { window.addEventListener('load', function(){ setTimeout(play, 200); }); }
+  }
   v.addEventListener('click', toggle);
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){ if(started) v.pause(); }

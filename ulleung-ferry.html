@@ -69,7 +69,8 @@ summary .faq-q{font-weight:inherit;font-size:inherit}
 .mqb a{display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;color:#e8e0d4;border-right:1px solid #221e19}
 .mqb a:nth-child(2){background:#c3a05a;color:#180f04}
 .mqb a:last-child{border-right:0}
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+</style><style>/* Pretendard: CDN 동적 서브셋(요청 수십 건) 대신 사이트 사용 글자만 담은 로컬 서브셋 1개로 교체 */
+@font-face{font-family:"Pretendard Variable";font-style:normal;font-weight:45 920;font-display:swap;src:url(fonts/pretendard-subset.woff2) format("woff2")}</style>
 <!-- Vercel Web Analytics -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

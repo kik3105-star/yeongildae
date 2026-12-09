@@ -15,7 +15,8 @@
 <link rel="manifest" href="/writer.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>/* Pretendard: CDN 동적 서브셋(요청 수십 건) 대신 사이트 사용 글자만 담은 로컬 서브셋 1개로 교체 */
+@font-face{font-family:"Pretendard Variable";font-style:normal;font-weight:45 920;font-display:swap;src:url(fonts/pretendard-subset.woff2) format("woff2")}</style>
 <style>
 :root{
   --bg:#100e0c; --bg2:#161210; --card:#1b1613; --card2:#221b16;
