@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<title>영일대횟집 · 키워드 페이지 23개 점검</title>
+<style>
+  :root{
+    --navy:#0d2540;
+    --ink:#152536;
+    --gray:#66757f;
+    --line:#e3e8ee;
+    --ok:#0f8a4a;
+    --okbg:#e6f6ed;
+    --no:#c2261f;
+    --nobg:#fdecea;
+    --bg:#f5f7fa;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;width:100%;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;}
+  body{padding:0 0 28px;}
+  header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;
+    padding:14px 16px 12px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  h1{margin:0;font-size:19px;line-height:1.35;font-weight:800;letter-spacing:-.02em;}
+  .sum{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;}
+  .sum b{font-size:20px;}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.4;}
+  .pill.ok{background:var(--okbg);color:var(--ok);}
+  .pill.no{background:var(--nobg);color:var(--no);}
+  .pill.wait{background:#e8edf3;color:var(--navy);}
+  main{width:100%;padding:12px 10px 0;}
+  ol{list-style:none;margin:0;padding:0;}
+  li{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;
+    padding:12px 12px 11px;box-shadow:0 1px 2px rgba(13,37,64,.05);}
+  .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .num{flex:0 0 auto;min-width:30px;height:30px;padding:0 7px;border-radius:8px;background:var(--navy);color:#fff;
+    font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .kw{flex:1 1 auto;min-width:0;font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.02em;word-break:keep-all;}
+  .badge{flex:0 0 auto;font-size:14px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+  .badge.ok{background:var(--okbg);color:var(--ok);border:1px solid #bfe6d0;}
+  .badge.no{background:var(--nobg);color:var(--no);border:1px solid #f6cdc9;}
+  .badge.wait{background:#eef1f5;color:var(--gray);border:1px solid var(--line);}
+  .live{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--gray);word-break:keep-all;}
+  .live span.lbl{display:block;font-size:12px;font-weight:700;color:#93a1ad;letter-spacing:.02em;margin-bottom:2px;}
+  .live .t{color:var(--ink);font-weight:600;}
+  .live .fail{color:var(--no);font-weight:700;}
+  .open{display:block;margin-top:10px;padding:11px 12px;border-radius:9px;background:#12365c;color:#fff;
+    text-decoration:none;font-size:16px;font-weight:800;text-align:center;}
+  .open:active{background:#081f36;}
+  .pathline{font-size:12px;color:#93a1ad;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  footer{padding:6px 16px 0;text-align:center;}
+  .checked{font-size:14px;color:var(--gray);}
+  .checked b{color:var(--ink);font-weight:700;}
+  .refresh{margin:12px auto 0;display:block;width:100%;max-width:420px;padding:14px;border-radius:10px;
+    border:1px solid var(--line);background:#fff;color:var(--navy);font-size:16px;font-weight:800;}
+  .note{margin:14px 4px 0;font-size:13px;line-height:1.5;color:#8a97a2;text-align:center;}
+  @media (min-width:560px){
+    main{padding:16px 16px 0;max-width:640px;margin:0 auto;}
+    h1{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>영일대횟집 · 키워드 페이지 23개 점검</h1>
+  <div class="sum">
+    <span>결과</span>
+    <span class="pill wait" id="sumPill">확인 중…</span>
+    <span style="font-size:14px;opacity:.85"><b id="sumOk" style="font-size:17px">0</b> / 23 OK</span>
+  </div>
+</header>
+
+<main>
+  <ol id="list"></ol>
+</main>
+
+<footer>
+  <div class="checked">마지막 확인: <b id="stamp">—</b></div>
+  <button class="refresh" type="button" onclick="run()">다시 확인</button>
+  <p class="note">회색 글씨는 그 페이지에 지금 실제로 들어 있는 title입니다.<br>초록 <b>OK</b> = 키워드가 title에 그대로 들어 있음 · 빨강 <b>확인</b> = 아직 없음</p>
+</footer>
+
+<script>
+(function(){
+  var PAGES = [
+    ["index.html", "포항 영일대 횟집"],
+    ["menu.html", "포항 횟집 메뉴 가격"],
+    ["preorder.html", "포항 횟집 사전 주문"],
+    ["group-dining.html", "포항 단체 회식 룸"],
+    ["local-favorite.html", "포항 현지인 맛집"],
+    ["crab-special.html", "포항 대게 가격"],
+    ["mulhoe.html", "포항 물회 맛집"],
+    ["plaice.html", "포항 참가자미회"],
+    ["wild-flounder.html", "포항 도다리회"],
+    ["seafood.html", "포항 자연산 활어회"],
+    ["yeongildae-beach.html", "포항 영일대해수욕장 맛집"],
+    ["hwanho-park.html", "포항 환호공원 맛집"],
+    ["spacewalk.html", "포항 스페이스워크"],
+    ["jukdo-market.html", "포항 죽도시장 맛집"],
+    ["lahan-hotel.html", "라한호텔 포항 맛집"],
+    ["ocean-hills.html", "포항 오션힐스CC 식사"],
+    ["marine-corps.html", "포항 해병대 수료식 맛집"],
+    ["botanical-garden.html", "포항 환호공원 식물원"],
+    ["ulleung-ferry.html", "포항 울릉도 배편 시간"],
+    ["pohang-bukgu.html", "포항 북구 여행 코스"],
+    ["pohang-places-to-visit.html", "포항 가볼만한곳"],
+    ["pohang-travel-course.html", "포항 여행 코스 추천"],
+    ["yellowtail.html", "영일대 대방어 맛집"]
+  ];
+
+  var listEl = document.getElementById("list");
+  var sumOk = document.getElementById("sumOk");
+  var sumPill = document.getElementById("sumPill");
+  var stamp = document.getElementById("stamp");
+  var state = [];
+
+  function norm(s){ return (s || "").replace(/\s+/g, "").toLowerCase(); }
+
+  function decode(s){
+    return String(s)
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ")
+      .replace(/&#(\d+);/g, function(_, d){ try { return String.fromCharCode(parseInt(d, 10)); } catch(e){ return _; } });
+  }
+
+  function build(){
+    listEl.innerHTML = "";
+    PAGES.forEach(function(p, i){
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<div class="top">' +
+          '<div class="num">' + (i + 1) + '</div>' +
+          '<div class="kw"></div>' +
+          '<div class="badge wait" data-badge>확인 중</div>' +
+        '</div>' +
+        '<p class="live"><span class="lbl">지금 라이브 title</span><span class="t" data-live>불러오는 중…</span></p>' +
+        '<div class="pathline">' + p[0] + '</div>' +
+        '<a class="open" href="' + p[0] + '">열기 →</a>';
+      li.querySelector(".kw").textContent = p[1];
+      listEl.appendChild(li);
+      state.push({ path: p[0], kw: p[1], row: li });
+    });
+  }
+
+  function setRow(item, ok, title){
+    var badge = item.row.querySelector("[data-badge]");
+    var live = item.row.querySelector("[data-live]");
+    var liveWrap = item.row.querySelector(".live");
+    if (title === null) {
+      badge.className = "badge no";
+      badge.textContent = "확인 실패";
+      live.className = "fail";
+      live.textContent = "확인 실패";
+      liveWrap.style.display = "";
+      return;
+    }
+    live.className = "t";
+    live.textContent = title || "(title 없음)";
+    badge.className = "badge " + (ok ? "ok" : "no");
+    badge.textContent = ok ? "OK" : "확인";
+  }
+
+  function check(item){
+    var url = item.path + "?_cb=" + Date.now();
+    return fetch(url, { cache: "no-store", credentials: "same-origin" })
+      .then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function(html){
+        var m = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        var title = m ? decode(m[1]).replace(/\s+/g, " ").trim() : "";
+        var ok = title ? norm(title).indexOf(norm(item.kw)) !== -1 : false;
+        setRow(item, ok, title);
+        return ok;
+      })
+      .catch(function(){ setRow(item, false, null); return false; })
+      .then(function(ok){
+        item.ok = ok;
+        var n = state.filter(function(s){ return s.ok === true; }).length;
+        sumOk.textContent = n;
+      });
+  }
+
+  function run(){
+    state = [];
+    sumOk.textContent = "0";
+    sumPill.className = "pill wait";
+    sumPill.textContent = "확인 중…";
+    stamp.textContent = "—";
+    build();
+
+    // 4개씩 나눠서 확인 (폰에서 23개를 한꺼번에 부르지 않게)
+    var idx = 0;
+    function next(){
+      if (idx >= state.length) {
+        var okCount = state.filter(function(s){ return s.ok === true; }).length;
+        var badCount = state.length - okCount;
+        sumPill.className = "pill " + (badCount === 0 ? "ok" : "no");
+        sumPill.textContent = badCount === 0 ? "전부 OK" : (badCount + "개 확인 필요");
+        var d = new Date();
+        function z(n){ return (n < 10 ? "0" : "") + n; }
+        stamp.textContent = d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate())
+          + " " + z(d.getHours()) + ":" + z(d.getMinutes()) + ":" + z(d.getSeconds());
+        return;
+      }
+      var batch = state.slice(idx, idx + 4);
+      idx += 4;
+      Promise.all(batch.map(check)).then(function(){ setTimeout(next, 60); });
+    }
+    next();
+  }
+
+  run();
+})();
+</script>
+</body>
+</html>
