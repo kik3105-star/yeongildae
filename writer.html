@@ -739,7 +739,8 @@ function clean(s){
     .replace(/신대구/g,'')
     .replace(/100%\s*자연산/g,'자연산 위주로')
     .replace(/양식(으로|인|회)?\s*(드립니다|입니다|만)/g,'자연산 위주로')
-    .replace(/연중무휴/g,'매일')
+    .replace(/연중무휴/g,'')
+    .replace(/매일\s*(?=\d{1,2}:\d{2})/g,'')
     .replace(/\n{3,}/g,'\n\n')
     .trim();
 }
