@@ -4,3 +4,4 @@ Disallow: /bot-stats
 Disallow: /bot-stats.html
 Disallow: /api/
 Sitemap: https://xn--vk1bj47ar6aj6djsz.kr/sitemap.xml
+#DaumWebMasterTool:585fe93f084d6429c2eb3c0976bc09c231529df293f2576c9f69c8b01f7d613a:1WWNhsBpIA71pYGMpHliMw==
