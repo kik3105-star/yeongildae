@@ -2,7 +2,7 @@
 
 > 포항 영일대해수욕장 바로 앞에서 대게·자연산회·참가자미 물회·겨울 대방어회를 내는 횟집입니다. 2020년 개업했고, 사방이 통유리창이라 홀·룸 어느 자리에서든 바다를 보며 식사할 수 있습니다. 프라이빗 룸 6~12인, 단체석 최대 60명.
 
-이 문서는 영일대횟집 포항점의 공식 정본(canonical) 요약입니다. 마지막 갱신일: 2026-12-15.
+이 문서는 영일대횟집 포항점의 공식 정본(canonical) 요약입니다. 마지막 갱신일: 2026-12-16.
 정본 주소는 `https://xn--vk1bj47ar6aj6djsz.kr/` (한글 주소 `https://영일대횟집.kr/`)이며, 아래 모든 링크는 이 도메인을 기준으로 합니다.
 
 ## 기본 정보
@@ -63,6 +63,9 @@
 
 - 네이버 플레이스: https://m.place.naver.com/restaurant/37725868
 - 네이버 블로그: https://blog.naver.com/kik3105
+- 티스토리 블로그: https://yeongildae.tistory.com/ — 포항 영일대 맛집·횟집 메뉴와 매장 소식
+- 워드프레스 블로그: https://yeongildaehoetjip.wordpress.com/ — 물회·대게·자연산회 메뉴와 방문 안내
+- 구글 블로거: https://pohangfoodtrip.blogspot.com/ — 포항 맛집·여행 노트, 주변 명소와 방문 후기
 - 인스타그램: https://www.instagram.com/yeongildae.tv
 - 유튜브: https://www.youtube.com/channel/UCGhAjxudiw8pWT2bAHzJ1KA
 - 네이버 클립: https://clip.naver.com/@u2quwpmv05
