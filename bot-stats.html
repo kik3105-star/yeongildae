@@ -46,6 +46,8 @@
   .row .val{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:13px;text-align:right;min-width:64px}
   .row .val b{font-size:14px}
   .row .val em{display:block;font-style:normal;font-size:11px;color:var(--dim2)}
+  .row.zero .name,.row.zero .val{color:var(--dim2)}
+  .row.zero .bar i{min-width:0}
   .botrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.05)}
   .botrow:last-child{border-bottom:0}
   .botrow .nm{flex:1;display:flex;align-items:center;gap:6px;min-width:0;font-size:13.5px}
@@ -167,8 +169,11 @@
   <h2>일별 추이 <span>최근 14일</span></h2>
   <div class="panel"><div class="trend" id="trend"></div></div>
 
-  <h2>인기 크롤링 페이지 <span>Bot 요청 기준</span></h2>
-  <div class="panel" id="paths"></div>
+  <h2>페이지별 크롤링 <span id="pages-sub">사이트맵 기준</span></h2>
+  <div class="panel" id="pages"></div>
+
+  <h2>페이지 외 요청 <span id="other-paths-sub">robots.txt·sitemap.xml 등</span></h2>
+  <div class="panel" id="other-paths"></div>
 
   <h2>최근 방문</h2>
   <div class="panel"><ul class="recent" id="recent"></ul></div>
@@ -183,6 +188,7 @@
 <footer id="foot">
   · 이 페이지는 검색엔진에 노출되지 않습니다(noindex).<br/>
   · 기록은 영일대횟집.kr 도착 요청의 User-Agent로 판별하며, 이미지·폰트·CSS 요청은 세지 않습니다.<br/>
+  · 페이지별 크롤링 목록은 sitemap.xml의 공개 페이지 전체(방문 0회 포함)이며, robots.txt·sitemap.xml 등은 페이지 외 요청으로 따로 셉니다.<br/>
   · User-Agent 기준으로 검색엔진 / AI 실시간 인용 / AI 학습·연구 / SNS 미리보기 / 기타로 나눕니다.<br/>
   · 2026-12-02부터 클로드·퍼플렉시티·구글·애플의 세부 봇을 따로 기록합니다. 그 이전 기록은 통합 키로 남아 용도 합계에 그대로 들어갑니다.<br/>
   · 통계는 Upstash Redis(Vercel Storage)에 저장됩니다.
@@ -366,15 +372,35 @@
       return '<div class="col" title="'+md+' · '+x.n+'회"><em>'+x.n+'</em><i style="height:'+Math.max(2,h)+'px"></i><b><span class="full">'+md+'</span><span class="short">'+dayOnly+'</span></b></div>';
     }).join('');
 
-    var pathPairs = (d.paths || []).map(function(p){ return {k:p.k, n:p.n}; });
-    var pmax = Math.max.apply(null, pathPairs.map(function(p){ return p.n; }).concat([1]));
-    document.getElementById('paths').innerHTML = pathPairs.length ? pathPairs.map(function(p){
-      return '<div class="row">'+
-        '<div class="name" title="'+esc(p.k)+'"><span class="txt">'+esc(pathLabel(p.k))+'</span></div>'+
-        '<div class="bar"><i style="width:'+Math.max(2, Math.round(p.n/pmax*100))+'%"></i></div>'+
-        '<div class="val">'+num(p.n)+'</div>'+
-        '</div>';
-    }).join('') : '<div class="empty">아직 기록이 없습니다.</div>';
+    function pathRows(pairs){
+      var max = Math.max.apply(null, pairs.map(function(p){ return p.n; }).concat([1]));
+      return pairs.map(function(p){
+        var zero = !p.n;
+        return '<div class="row'+(zero ? ' zero' : '')+'">'+
+          '<div class="name" title="'+esc(p.k)+'"><span class="txt">'+esc(pathLabel(p.k))+'</span></div>'+
+          '<div class="bar"><i style="width:'+(zero ? 0 : Math.max(2, Math.round(p.n/max*100)))+'%"></i></div>'+
+          '<div class="val">'+num(p.n)+'</div>'+
+          '</div>';
+      }).join('');
+    }
+
+    // 페이지 목록은 API가 sitemap.xml 기준 전체 목록(0회 포함)으로 내려줍니다.
+    var sitePages = (d.pages && d.pages.length ? d.pages : (d.paths || [])).map(function(p){ return {k:p.k, n:p.n}; });
+    var pagesSub = document.getElementById('pages-sub');
+    var pagesEl = document.getElementById('pages');
+    if(sitePages.length){
+      var totalPages = d.pageCount || sitePages.length;
+      var seenPages = d.pages ? (d.pagesSeen != null ? d.pagesSeen : sitePages.filter(function(p){ return p.n > 0; }).length) : sitePages.filter(function(p){ return p.n > 0; }).length;
+      pagesSub.textContent = d.pages ? ('사이트맵 ' + totalPages + '개 전체 · 봇 방문 ' + seenPages + '개') : 'Bot 요청 기준';
+      pagesEl.innerHTML = pathRows(sitePages);
+    } else {
+      pagesSub.textContent = '';
+      pagesEl.innerHTML = '<div class="empty">아직 기록이 없습니다.</div>';
+    }
+
+    var otherPaths = (d.otherPaths || []).map(function(p){ return {k:p.k, n:p.n}; });
+    document.getElementById('other-paths-sub').textContent = (d.otherPathCount > 20) ? ('상위 20개 / 전체 ' + d.otherPathCount + '개') : 'robots.txt·sitemap.xml 등';
+    document.getElementById('other-paths').innerHTML = otherPaths.length ? pathRows(otherPaths) : '<div class="empty">아직 기록이 없습니다.</div>';
 
     var recent = document.getElementById('recent');
     if(d.recent && d.recent.length){

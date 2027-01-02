@@ -5,6 +5,7 @@
  */
 
 import { PURPOSES, BOTS, purposeOf, knownBot } from '../lib/bot-catalog.js';
+import { SITE_PAGES } from '../lib/site-pages.js';
 
 const P = 'yl:bot';
 
@@ -146,6 +147,14 @@ export default async function handler(req, res) {
     bots: catalog.filter((b) => b.purpose === p.k),
   }));
 
+  // ── 페이지별 크롤링 현황 ─────────────────────────────────
+  // 목록은 sitemap.xml에서 생성한 SITE_PAGES와 100% 같게 내려줍니다(방문 0회 페이지 포함).
+  // robots.txt·sitemap.xml·없어진 주소 등 사이트맵 밖 요청은 otherPaths로 따로 냅니다.
+  const pageSet = new Set(SITE_PAGES);
+  const pathPairs = sortedPairs(pathMap);
+  const pages = SITE_PAGES.map((p) => ({ k: p, n: pathMap[p] || 0 }));
+  const otherPathPairs = pathPairs.filter((p) => !pageSet.has(p.k));
+
   const recent = recentRaw
     .map((line) => {
       try {
@@ -171,7 +180,12 @@ export default async function handler(req, res) {
     daily,
     days,
     firstDay,
-    paths: sortedPairs(pathMap).slice(0, 12),
+    pages,
+    pageCount: SITE_PAGES.length,
+    pagesSeen: pages.filter((p) => p.n > 0).length,
+    otherPaths: otherPathPairs.slice(0, 20),
+    otherPathCount: otherPathPairs.length,
+    paths: pathPairs.slice(0, 12),
     pathSum: sum(pathMap),
     recent,
     purposes,
